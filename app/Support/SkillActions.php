@@ -51,6 +51,10 @@ class SkillActions
         // Enlaces del bloque «Siguiente paso» bajo el prompt: si sirve para
         // que quien llega desde Google vea una segunda ficha.
         'siguiente' => 'Ir a una ficha o guía de «Siguiente paso»',
+        // «Sigue con» al volver a la pestaña tras usar el prompt (2026-11-29).
+        'vuelta_visto' => 'Ver «Sigue con» al volver de la IA',
+        'vuelta_clic' => 'Ir a una ficha o guía desde «Sigue con»',
+        'vuelta_cerrar' => 'Cerrar «Sigue con»',
         // Embudo de «Guardar» sin cuenta (App\Support\PendingSave), desde el
         // 2026-11-26. Los tres últimos los apunta el servidor, no el navegador.
         'guardar_sin_cuenta' => 'Pulsar «Guardar» sin cuenta',

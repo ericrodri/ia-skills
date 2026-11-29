@@ -228,4 +228,17 @@ class SearchImprovementsTest extends TestCase
 
         $this->assertSame(1, (int) DB::table('skill_actions')->where('action', 'siguiente')->value('hits'));
     }
+
+    public function test_cuenta_el_sigue_con_al_volver_de_la_ia(): void
+    {
+        $skill = Skill::factory()->create();
+
+        foreach (['vuelta_visto', 'vuelta_clic', 'vuelta_cerrar'] as $action) {
+            $this->withHeaders(['User-Agent' => self::BROWSER])
+                ->post(route('analytics.action'), ['s' => $skill->slug, 'a' => $action])
+                ->assertNoContent();
+        }
+
+        $this->assertSame(3, (int) DB::table('skill_actions')->where('skill_id', $skill->id)->whereIn('action', ['vuelta_visto', 'vuelta_clic', 'vuelta_cerrar'])->sum('hits'));
+    }
 }
