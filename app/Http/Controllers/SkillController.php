@@ -18,6 +18,7 @@ use App\Support\SkillMarkdown;
 use App\Support\SkillSearch;
 use App\Support\SkillTemplates;
 use App\Support\ThemePack;
+use App\Support\WelcomePack;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
@@ -297,6 +298,10 @@ class SkillController extends Controller
             fn (array $tool) => $tool['slug'] !== ($toolTip['slug'] ?? null),
         ));
 
+        $packOffer = $this->packOffer($skill);
+        // Si se registra después, el pack de bienvenida es el de esta ficha.
+        WelcomePack::remember($request, $packOffer['source'] ?? null);
+
         return Inertia::render('Skills/Show', [
             'skill' => $skill,
             'versions' => $this->versionHistory($skill),
@@ -323,7 +328,7 @@ class SkillController extends Controller
             'affiliateTools' => $affiliateTools,
             'toolTip' => $toolTip,
             'affiliateDisclosure' => Affiliates::DISCLOSURE,
-            'packOffer' => $this->packOffer($skill),
+            'packOffer' => $packOffer,
             'share' => $this->shareData($skill, $user?->id === $skill->user_id, $viaLink),
         ]);
     }

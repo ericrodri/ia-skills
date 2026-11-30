@@ -50,6 +50,9 @@ class User extends Authenticatable implements MustVerifyEmail
             'api_token_last_used_at' => 'datetime',
             'notify_by_email' => 'boolean',
             'newsletter_opt_in' => 'boolean',
+            'last_seen_at' => 'datetime',
+            'seen_days' => 'integer',
+            'welcome_sent_at' => 'datetime',
         ];
     }
 

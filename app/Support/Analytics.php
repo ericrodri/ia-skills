@@ -195,6 +195,7 @@ class Analytics
             'mcp' => McpUsage::report($from, $to),
             'skillActions' => SkillActions::report($from, $to),
             'searchMisses' => SearchMisses::report($from, $to),
+            'accounts' => AccountActivity::report($from, $to),
         ];
     }
 

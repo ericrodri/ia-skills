@@ -25,6 +25,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             \App\Http\Middleware\HandleInertiaRequests::class,
             \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
+            // Si las cuentas vuelven (App\Support\AccountActivity).
+            \App\Http\Middleware\TrackAccountActivity::class,
         ]);
 
         // La baja del newsletter la puede enviar el propio cliente de correo

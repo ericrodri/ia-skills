@@ -212,6 +212,20 @@ const mcpCards = [
                 </div>
             </section>
 
+            <!-- Cuentas: si vuelven (App\Support\AccountActivity) -->
+            <section v-if="report.accounts" class="rounded-2xl border border-gray-100 dark:border-gray-800 p-5">
+                <h2 class="font-semibold text-gray-900 dark:text-white">Cuentas</h2>
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                    Si la gente usa su cuenta después de crearla: en la web con la sesión iniciada o desde el conector. Registro desde el 30 de noviembre de 2026; las cuentas anteriores solo cuentan desde entonces.
+                </p>
+                <dl class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
+                    <div><dt class="text-gray-500 dark:text-gray-400">Nuevas</dt><dd class="text-xl font-semibold tabular-nums text-gray-900 dark:text-white">{{ n(report.accounts.new) }}</dd></div>
+                    <div><dt class="text-gray-500 dark:text-gray-400" title="De las nuevas, las que han vuelto otro día">Han vuelto otro día</dt><dd class="text-xl font-semibold tabular-nums text-gray-900 dark:text-white">{{ n(report.accounts.returned) }}</dd></div>
+                    <div><dt class="text-gray-500 dark:text-gray-400" title="De las nuevas, a las que se mandó el pack de bienvenida">Con pack de bienvenida</dt><dd class="text-xl font-semibold tabular-nums text-gray-900 dark:text-white">{{ n(report.accounts.welcomed) }}</dd></div>
+                    <div><dt class="text-gray-500 dark:text-gray-400" title="Cuentas de cualquier fecha con actividad en el periodo">Activas</dt><dd class="text-xl font-semibold tabular-nums text-gray-900 dark:text-white">{{ n(report.accounts.active) }}</dd></div>
+                </dl>
+            </section>
+
             <!-- Uso de las fichas: botones pulsados (App\Support\SkillActions) -->
             <section class="rounded-2xl border border-gray-100 dark:border-gray-800 p-5">
                 <h2 class="font-semibold text-gray-900 dark:text-white">Uso de las fichas</h2>

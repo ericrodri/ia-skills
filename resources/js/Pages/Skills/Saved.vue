@@ -3,7 +3,14 @@ import { Head, Link } from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/AppLayout.vue'
 import SkillCard from '@/Components/SkillCard.vue'
 
-defineProps({ skills: { type: Object, default: null }, hasApiToken: Boolean })
+defineProps({
+    skills: { type: Object, default: null },
+    hasApiToken: Boolean,
+    // Pack de regalo de la cuenta nueva (App\Support\WelcomePack): { pack, choices } o null.
+    welcome: { type: Object, default: null },
+})
+
+const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1)
 </script>
 
 <template>
@@ -47,6 +54,34 @@ defineProps({ skills: { type: Object, default: null }, hasApiToken: Boolean })
             <!-- Estado autenticado -->
             <template v-else>
                 <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Skills guardadas</h1>
+
+                <!-- Regalo de bienvenida: el pack de lo que miraba al registrarse.
+                     Los packs son Blade con enlace firmado: <a>, no <Link>. -->
+                <div v-if="welcome" class="mb-6 rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-900/20 px-4 py-4">
+                    <div class="flex items-start gap-3">
+                        <span class="text-lg shrink-0 mt-0.5" aria-hidden="true">🎁</span>
+                        <div class="flex-1 min-w-0">
+                            <template v-if="welcome.pack">
+                                <p class="text-sm font-semibold text-gray-900 dark:text-white">Tu regalo de bienvenida</p>
+                                <p class="text-sm text-gray-600 dark:text-gray-300 mt-0.5">{{ capitalize(welcome.pack.title) }}, con el prompt completo de cada una. Puedes guardarlo como PDF.</p>
+                                <a :href="welcome.pack.url" target="_blank" rel="noopener" class="btn-primary mt-3 px-4 py-2 text-sm">Abrir el pack</a>
+                                <details v-if="welcome.choices.length" class="mt-3 text-xs text-gray-600 dark:text-gray-400">
+                                    <summary class="cursor-pointer hover:text-gray-900 dark:hover:text-white">¿Prefieres el de otra profesión?</summary>
+                                    <div class="mt-2 flex flex-wrap gap-2">
+                                        <a v-for="c in welcome.choices" :key="c.name" :href="c.url" target="_blank" rel="noopener" class="rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-1 hover:border-brand-400 hover:text-brand-700 dark:hover:text-brand-300">{{ c.name }}</a>
+                                    </div>
+                                </details>
+                            </template>
+                            <template v-else>
+                                <p class="text-sm font-semibold text-gray-900 dark:text-white">Tu regalo: las 20 mejores skills de tu profesión</p>
+                                <p class="text-sm text-gray-600 dark:text-gray-300 mt-0.5">Con el prompt completo de cada una. Elige la tuya:</p>
+                                <div class="mt-3 flex flex-wrap gap-2 text-xs">
+                                    <a v-for="c in welcome.choices" :key="c.name" :href="c.url" target="_blank" rel="noopener" class="rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-1 text-gray-700 dark:text-gray-300 hover:border-brand-400 hover:text-brand-700 dark:hover:text-brand-300">{{ c.name }}</a>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
 
                 <!--
                     El conector MCP es la vía principal: con la sesión iniciada en

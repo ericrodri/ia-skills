@@ -5,11 +5,13 @@ namespace App\Http\Controllers;
 use App\Models\Profession;
 use App\Support\Collections;
 use App\Support\ProfessionContent;
+use App\Support\ProfessionPack;
 use App\Support\ProfessionTasks;
 use App\Support\RelatedContent;
 use App\Support\Seo;
 use App\Support\SiteData;
 use App\Support\SkillSearch;
+use App\Support\WelcomePack;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -86,6 +88,9 @@ class ProfessionController extends Controller
         }
 
         $skills = $query->paginate(20)->withQueryString();
+
+        // Si se registra después, el pack de bienvenida es el de esta profesión.
+        WelcomePack::remember($request, ProfessionPack::source($profession));
 
         $content = ProfessionContent::for($profession->slug);
         $guides = $this->guidesFor($profession->slug);

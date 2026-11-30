@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Support\AccountActivity;
 use App\Support\McpConnector;
 use App\Support\McpUsage;
 use App\Support\OAuth;
@@ -89,6 +90,10 @@ class McpConnectorController extends Controller
 
     private function serve(Request $request, ?User $user): JsonResponse|Response
     {
+        if ($user) {
+            AccountActivity::touch($user);
+        }
+
         $payload = $request->json()->all();
 
         if (! is_array($payload) || $payload === []) {

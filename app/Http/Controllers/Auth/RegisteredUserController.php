@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Support\BotGuard;
 use App\Support\PendingSave;
+use App\Support\WelcomePack;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -66,6 +67,8 @@ class RegisteredUserController extends Controller
         Auth::login($user);
 
         PendingSave::apply($request, $user, 'registro_guardar');
+        // El pack de regalo se le manda al confirmar el email (VerifyEmailController).
+        WelcomePack::assign($request, $user);
 
         // Si se registró a mitad de conectar Claude, vuelve a la pantalla de permiso.
         return AuthenticatedSessionController::toIntended(route('skills.saved', absolute: false));

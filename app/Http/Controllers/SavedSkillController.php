@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Skill;
+use App\Support\WelcomePack;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -51,6 +52,8 @@ class SavedSkillController extends Controller
         return Inertia::render('Skills/Saved', [
             'skills' => $skills,
             'hasApiToken' => (bool) $request->user()->api_token,
+            // Aquí aterriza la cuenta nueva: el pack de regalo (App\Support\WelcomePack).
+            'welcome' => WelcomePack::offer($request->user(), $skills->total() > 0),
         ]);
     }
 }
