@@ -2451,5 +2451,165 @@
                 "a": "Solo con su permiso, porque es su imagen. Y si en tu foto de pequeño salen hermanos, primos o compañeros de clase, recórtalos o pregúntales antes de publicarla."
             }
         ]
+    },
+    "prompt-para-mejorar-tus-prompts-en-chatgpt-claude-o-gemini": {
+        "answer": "Pega tu prompt en ChatGPT, Claude o Gemini y pide que, antes de reescribirlo, te haga las preguntas que faltan: para quién es, qué datos tienes, qué formato quieres y qué no debe hacer. Con tus respuestas lo reescribe por partes (papel, contexto, tarea, formato y reglas) y te explica cada cambio.",
+        "steps": [
+            "Copia el prompt que no te funciona y, si lo has probado, la respuesta que no te sirvió.",
+            "Pega el prompt de esta ficha en ChatGPT, Claude o Gemini con tu prompt al final.",
+            "Contesta las preguntas que te haga: son los datos que le faltaban.",
+            "Prueba el prompt nuevo con un caso real y compáralo con el antiguo.",
+            "Guarda la versión que funcione con los [corchetes] para reutilizarla."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo mejorar un prompt de ChatGPT?",
+                "a": "Dale el contexto que le falta: para quién es el resultado, qué datos tienes, qué formato y qué extensión quieres y qué no debe hacer. La forma más rápida es pedirle a la propia IA que te haga esas preguntas antes de reescribir el prompt, que es lo que hace el de esta ficha."
+            },
+            {
+                "q": "¿Sirve el mismo prompt para ChatGPT, Claude y Gemini?",
+                "a": "Sí. Las tres entienden bien un prompt con contexto, tarea, formato y reglas claras. Puedes indicar en qué herramienta lo vas a usar para que ajuste detalles, pero la estructura es la misma."
+            },
+            {
+                "q": "¿Qué partes debe tener un buen prompt?",
+                "a": "Qué papel adopta la IA, el contexto, la tarea concreta, los datos de entrada, el formato de salida y las reglas de lo que no debe hacer. Un ejemplo del resultado que quieres ayuda mucho cuando las respuestas salen genéricas."
+            },
+            {
+                "q": "¿Por qué la IA me da respuestas genéricas?",
+                "a": "Casi siempre porque el prompt no dice para quién es ni qué datos usar, y la IA rellena con lo más habitual. Añade tu caso concreto, el público y un ejemplo de lo que esperas."
+            },
+            {
+                "q": "¿Se pueden mejorar también los prompts para imágenes?",
+                "a": "Sí. Usa la variante para imágenes de esta ficha: añade sujeto, escena, luz, estilo, encuadre y formato. Si la herramienta funciona mejor en inglés, pide también la versión traducida."
+            }
+        ]
+    },
+    "prompt-para-mejorar-la-redaccion-de-un-texto-con-chatgpt-o-gemini-sin-que-suene-a-ia": {
+        "answer": "Pega tu texto en ChatGPT o Gemini con instrucciones concretas: ordenar las ideas, frases más cortas y quitar repeticiones, sin cambiar datos ni añadir ideas. La clave para que no suene a IA es prohibirle las frases hechas típicas y pedirle que conserve tus expresiones.",
+        "steps": [
+            "Copia el texto que quieres mejorar: un correo, un trabajo o un post.",
+            "Pega el prompt de esta ficha en ChatGPT o Gemini e indica para quién es, el tono y la extensión.",
+            "Pega tu texto al final y envía.",
+            "Compara datos, fechas y nombres con el original.",
+            "Si ya no suena a ti, pide que toque solo lo imprescindible."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo mejorar la redacción de un texto con IA?",
+                "a": "Pega el texto en ChatGPT o Gemini y dile quién lo va a leer, qué tono quieres y qué extensión. Pide que ordene las ideas y acorte las frases, pero que no cambie datos ni añada ideas. Así mejora la forma sin tocar lo que dices."
+            },
+            {
+                "q": "¿Cómo hago que el texto no suene a IA?",
+                "a": "Prohíbele las frases hechas habituales («en el mundo actual», «cabe destacar», «no solo… sino también») y pídele que mantenga tus expresiones propias. Después léelo en voz alta: si hay algo que tú no dirías, cámbialo."
+            },
+            {
+                "q": "¿Qué diferencia hay entre corregir y mejorar la redacción?",
+                "a": "Corregir arregla faltas, tildes y puntuación sin tocar nada más. Mejorar la redacción también reordena, acorta y aclara las frases. Si solo quieres quitar faltas, usa un prompt de corrección ortográfica."
+            },
+            {
+                "q": "¿Sirve para mejorar un correo?",
+                "a": "Sí. Usa la variante para correos: pide un asunto claro, la petición en las dos primeras líneas y un cierre con lo que necesitas y para cuándo."
+            },
+            {
+                "q": "¿Puedo pegar textos con datos de clientes o de mi empresa?",
+                "a": "Solo si tienes permiso para usar la herramienta con esa información. Si no, quita nombres, cifras y datos personales antes de pegar el texto y vuelve a ponerlos después."
+            }
+        ]
+    },
+    "prompt-para-mejorar-un-dibujo-con-ia-sin-perder-tu-estilo": {
+        "answer": "Haz una foto al dibujo con buena luz, súbela a ChatGPT o Gemini y pide que repase las líneas siguiendo el trazo original, quite manchas y marcas de goma y lo coloree, sin cambiar formas, caras ni estilo. Lo que más ayuda: decir expresamente que debe seguir siendo un dibujo y que no corrija la anatomía.",
+        "steps": [
+            "Haz una foto al dibujo de frente, con luz de día y sin sombras, o escanéalo.",
+            "Súbela a ChatGPT o Gemini y pega el prompt de esta ficha.",
+            "Elige si lo quieres en color, en blanco y negro o solo con líneas para colorear.",
+            "Compara el resultado con el original y pide que corrija lo que haya cambiado.",
+            "Para imprimirlo muy grande o usarlo como logo, pásalo después a vector."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo mejorar un dibujo con IA?",
+                "a": "Sube una foto del dibujo a ChatGPT o Gemini y pide que lo pase a limpio: líneas definidas, sin manchas y con color, conservando las formas y tu estilo. Si no lo dices, la IA tiende a convertirlo en otra ilustración más «perfecta»."
+            },
+            {
+                "q": "¿Se puede mejorar un dibujo con IA gratis?",
+                "a": "Puedes probarlo en las versiones gratuitas de ChatGPT y Gemini, que aceptan imágenes. Cuántas imágenes puedes generar depende de tu cuenta y las condiciones cambian a menudo, así que consúltalas en cada aplicación."
+            },
+            {
+                "q": "¿Por qué la IA cambia mi dibujo?",
+                "a": "Porque no retoca la imagen: la vuelve a dibujar. Pídele que calque el trazo original línea a línea y que no corrija proporciones ni perspectiva. Si aun así cambia mucho, sube una foto más nítida."
+            },
+            {
+                "q": "¿Puedo mejorar el dibujo de mi hijo?",
+                "a": "Sí. Usa la variante de dibujo infantil para que conserve sus proporciones y sus «errores», que son lo que hace que lo reconozca como suyo. Si quieres convertirlo en algo real o en un muñeco, hay otras fichas para eso."
+            },
+            {
+                "q": "¿Puedo dejarlo listo para colorear?",
+                "a": "Sí. Pide solo líneas negras limpias sobre fondo blanco, sin grises ni sombras, y en formato A4 vertical para imprimirlo."
+            }
+        ]
+    },
+    "prompt-para-mejorar-una-foto-de-la-luna-hecha-con-el-movil": {
+        "answer": "Sube la foto original a Gemini o ChatGPT y pide solo tres cosas: bajar las luces para recuperar el detalle, quitar el ruido del cielo y una nitidez suave. Lo importante es prohibirle que añada cráteres o texturas: si la luna salió como un círculo blanco, la IA no puede recuperar lo que no se grabó, solo inventarlo.",
+        "steps": [
+            "Usa la foto original del móvil, no una captura ni la que se envió por WhatsApp.",
+            "Súbela a Gemini o ChatGPT y pega el prompt de esta ficha.",
+            "Compara el resultado con el original y descarta los detalles que no estaban.",
+            "Si la luna salió completamente blanca, repite la foto bajando la exposición.",
+            "Para la próxima, apoya el móvil y usa el zoom óptico, no el digital."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo mejorar una foto de la luna con IA?",
+                "a": "Pide a Gemini o ChatGPT que recupere el detalle bajando las luces, que quite el ruido del cielo y que dé una nitidez suave, sin añadir cráteres ni texturas. Funciona si en la foto ya se ven manchas; si es un círculo blanco, no hay detalle que recuperar."
+            },
+            {
+                "q": "¿Por qué la luna sale blanca en las fotos del móvil?",
+                "a": "Porque el móvil mide la luz de toda la escena, que es casi negra, y sobreexpone la luna, que es muy brillante. Toca la luna en la pantalla y baja la exposición hasta que aparezcan las manchas."
+            },
+            {
+                "q": "¿La IA inventa los cráteres de la luna?",
+                "a": "Puede hacerlo. Cuando la foto tiene poco detalle, la IA rellena con lo que «sabe» que tiene la luna y el resultado deja de ser tu foto. Por eso el prompt le prohíbe añadir detalles y le pide que diga qué parte ha reconstruido."
+            },
+            {
+                "q": "¿Cómo hacer una buena foto de la luna con el móvil?",
+                "a": "Apoya el móvil o usa un trípode con temporizador, baja la exposición tocando la luna, usa el zoom óptico de tu modelo y prueba en fase creciente o menguante, cuando la luz rasante marca mejor los cráteres."
+            },
+            {
+                "q": "¿Puedo publicarla como foto mía?",
+                "a": "Si la edición es suave (luz, ruido y nitidez), sigue siendo tu foto retocada. Si la IA ha reconstruido detalles, lo honesto es decir que está mejorada con IA."
+            }
+        ]
+    },
+    "prompt-para-mejorar-una-presentacion-de-powerpoint-que-ya-tienes-con-ia": {
+        "answer": "Sube el .pptx o un PDF de la presentación a ChatGPT, Claude o Gemini y pide una revisión diapositiva a diapositiva: un título que diga la conclusión, como máximo tres puntos de texto y qué gráfico o imagen poner. Dale el público, el tiempo y el mensaje principal para que sepa qué sobra.",
+        "steps": [
+            "Quita de la presentación los datos confidenciales que no debas compartir.",
+            "Sube el .pptx o el PDF a ChatGPT, Claude o Gemini, o pega el texto de cada diapositiva.",
+            "Pega el prompt de esta ficha con el público, el tiempo y el mensaje principal.",
+            "Aplica en PowerPoint los títulos y textos nuevos de la tabla.",
+            "Revisa cada cifra con tus datos antes de presentar."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo mejorar una presentación de PowerPoint con IA?",
+                "a": "Sube el archivo a ChatGPT, Claude o Gemini y pide una tabla con cada diapositiva: el problema, un título nuevo que diga la conclusión, el texto reducido y qué visual poner. Indica quién la verá y cuánto tiempo tienes para que ajuste la extensión."
+            },
+            {
+                "q": "¿La IA cambia el diseño del archivo?",
+                "a": "Con este prompt, no: revisa el contenido y te propone el texto y los visuales de cada diapositiva. Los cambios de diseño los aplicas tú en PowerPoint, Google Slides o Canva."
+            },
+            {
+                "q": "¿Cuánto texto debe tener cada diapositiva?",
+                "a": "Como regla práctica, un título que diga la conclusión y como máximo tres puntos cortos. El resto va a las notas del orador, que es lo que tú cuentas mientras se ve la diapositiva."
+            },
+            {
+                "q": "¿Puedo subir una presentación con datos de mi empresa?",
+                "a": "Solo si tienes permiso para usar esa herramienta con información de la empresa. Si no, quita las cifras sensibles o sustitúyelas por [DATO] antes de subirla."
+            },
+            {
+                "q": "¿Y si tengo menos tiempo para presentarla?",
+                "a": "Usa la variante «Recortar»: dile el tiempo nuevo y te propondrá qué diapositivas quitar o fusionar sin perder el mensaje principal."
+            }
+        ]
     }
 }
