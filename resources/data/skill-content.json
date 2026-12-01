@@ -2611,5 +2611,261 @@
                 "a": "Usa la variante «Recortar»: dile el tiempo nuevo y te propondrá qué diapositivas quitar o fusionar sin perder el mensaje principal."
             }
         ]
+    },
+    "prompt-para-tu-foto-de-los-anos-80-con-ia-como-te-verias-en-los-80": {
+        "answer": "Sube una foto tuya a Gemini o ChatGPT y pide un retrato de estudio de los años 80: peinado con volumen, ropa de la época, fondo de degradado o de láser y aspecto de foto de carrete con grano. Lo que más ayuda es decir que conserve tu cara y cambie solo el pelo, la ropa y el fondo.",
+        "steps": [
+            "Elige una foto tuya reciente, de frente y con buena luz.",
+            "Súbela a Gemini o ChatGPT y pega el prompt de esta ficha.",
+            "Elige peinado, ropa, fondo y pose entre las opciones.",
+            "Compara la cara con tu foto y pide correcciones si no te pareces.",
+            "Prueba la variante de anuario o la de grupo con tus amigos."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo hacer la foto de los 80 con IA?",
+                "a": "Sube tu foto a Gemini o ChatGPT y pide que te convierta en un retrato de estudio de los años 80, con peinado, ropa y fondo de la época y aspecto de foto de carrete. Indica que conserve tu cara exactamente y que cambie solo el pelo, la ropa y el fondo."
+            },
+            {
+                "q": "¿Se puede hacer gratis?",
+                "a": "Puedes probarlo en las versiones gratuitas de Gemini y ChatGPT, que editan fotos en la conversación. Cuántas imágenes puedes crear depende de tu cuenta y las condiciones cambian a menudo, así que consúltalas en cada aplicación."
+            },
+            {
+                "q": "¿Cómo consigo que parezca una foto real de los 80?",
+                "a": "Pide grano de carrete, colores algo saturados, enfoque suave y luz frontal de estudio. Si sale demasiado nítida, pide expresamente «aspecto de foto revelada»; si parece un disfraz, pide que sea menos exagerado."
+            },
+            {
+                "q": "¿Puedo hacerla con mi pareja o mis amigos?",
+                "a": "Sí: sube una foto de cada persona y pide un retrato de grupo de los 80 conservando todas las caras. Pídeles permiso antes de usar sus fotos y antes de publicar el resultado."
+            },
+            {
+                "q": "¿Sirve para otras décadas?",
+                "a": "Sí. Cambia «años 80» por «años 70» o «años 90» y ajusta el peinado y la ropa a esa época."
+            }
+        ]
+    },
+    "prompt-para-hacer-un-video-de-dos-personas-abrazandose-a-partir-de-una-foto-con-ia": {
+        "answer": "Sube a un generador de vídeo que acepte una imagen inicial una foto en la que salgan las dos personas y pide que se miren, se acerquen y se abracen en una sola toma, conservando caras, ropa y fondo. Funciona mejor con una foto nítida en la que las caras se vean grandes.",
+        "steps": [
+            "Busca una foto nítida de las dos personas, juntas y con las caras bien visibles.",
+            "Si no tenéis una foto juntos, crea antes una foto conjunta en una conversación aparte.",
+            "Ábrela en un generador de vídeo que acepte una imagen inicial y pega el prompt.",
+            "Revisa que las caras no cambien y repite con la corrección que corresponda.",
+            "Pide permiso a la otra persona antes de compartir el vídeo."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo hacer con IA que dos personas se abracen?",
+                "a": "Usa un generador de vídeo que acepte una foto como primer fotograma, súbela y describe el movimiento: se miran, sonríen, se acercan y se abrazan en una sola toma. Pide que conserve las caras, la ropa y el fondo de la foto durante todo el vídeo."
+            },
+            {
+                "q": "¿Qué herramienta puedo usar?",
+                "a": "Cualquier generador de vídeo que admita una imagen inicial, como la app de Gemini, Kling o Hailuo. Suelen tener cupos pequeños o ser de pago, así que repasa el texto antes de lanzarlo."
+            },
+            {
+                "q": "¿Y si no tengo una foto en la que salgamos juntos?",
+                "a": "Crea primero una foto conjunta a partir de dos fotos separadas, en una conversación aparte, y usa esa imagen como punto de partida del vídeo."
+            },
+            {
+                "q": "¿Por qué se deforman los brazos o las caras?",
+                "a": "El abrazo es un movimiento difícil para estas herramientas. Pide un abrazo sencillo con los brazos visibles, usa una foto con las caras grandes y nítidas, y genera varias versiones para quedarte con la mejor."
+            },
+            {
+                "q": "¿Puedo hacerlo con un familiar que ha fallecido?",
+                "a": "Sí, como recuerdo personal. Une antes las dos fotos en una escena serena, haz un abrazo tranquilo y enséñaselo a la familia antes de compartirlo. Es una recreación y no debe presentarse como un vídeo real."
+            }
+        ]
+    },
+    "prompt-para-hacer-que-una-foto-hable-con-ia-con-tu-voz": {
+        "answer": "Prepara un guion corto con ChatGPT o Gemini, grábalo con tu voz y súbelo junto a tu foto a una herramienta que anime fotos a partir de un audio, como HeyGen, Hedra o D-ID. Funciona mejor con una foto de frente, la cara grande y la boca sin tapar. Hazlo solo con tu cara y tu voz, o con permiso expreso.",
+        "steps": [
+            "Escribe el guion con el paso 1 del prompt: frases cortas y fáciles de decir.",
+            "Graba el audio con el móvil en una habitación sin eco.",
+            "Elige una foto de frente, con buena luz y la boca visible.",
+            "Sube la foto y el audio al generador y pega el paso 2.",
+            "Si lo publicas, indica que está hecho con IA."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo hacer que una foto hable con IA?",
+                "a": "Necesitas una herramienta que anime una foto a partir de un audio o un texto, como HeyGen, Hedra o D-ID. Sube la foto y un audio grabado con tu voz, y la herramienta mueve los labios y la cara al ritmo de lo que dices."
+            },
+            {
+                "q": "¿Se puede hacer con ChatGPT o Gemini?",
+                "a": "Sirven para escribir el guion, pero la animación con los labios sincronizados se hace en herramientas específicas de vídeo con avatares. Algunas permiten generar la voz a partir del texto si no quieres grabarte."
+            },
+            {
+                "q": "¿Qué foto funciona mejor?",
+                "a": "Una foto de frente, con la cara grande en el encuadre, buena luz, la boca cerrada o con una sonrisa ligera y sin pelo ni gafas de sol tapando la cara."
+            },
+            {
+                "q": "¿Puedo hacer hablar la foto de otra persona?",
+                "a": "Solo con su permiso expreso y sin ponerle palabras que no diría. Hacer hablar a alguien sin su consentimiento puede ser ilegal y es una técnica que se usa en estafas."
+            },
+            {
+                "q": "¿Por qué los labios no coinciden con el audio?",
+                "a": "Suele deberse a un audio con ruido o música de fondo, o a frases muy rápidas. Graba en un sitio silencioso, habla despacio y usa una foto más nítida."
+            }
+        ]
+    },
+    "prompt-para-ver-como-seria-vuestro-hijo-con-ia-a-partir-de-las-fotos-de-la-pareja": {
+        "answer": "Sube a Gemini o ChatGPT una foto de cada miembro de la pareja y pide un retrato realista de un hijo a la edad que elijas, mezclando los rasgos de los dos. Pide también que diga qué rasgo ha tomado de cada uno. Es un juego: no predice cómo será un hijo real.",
+        "steps": [
+            "Elige una foto de cada uno, de frente, con buena luz y sin filtros.",
+            "Súbelas a Gemini o ChatGPT y pega el prompt de esta ficha.",
+            "Elige la edad, si es niño o niña y la escena.",
+            "Si se parece solo a uno de los dos, pide un resultado más equilibrado.",
+            "Prueba las variantes: foto de familia o un hermano."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo ver cómo sería mi hijo con IA?",
+                "a": "Sube a Gemini o ChatGPT una foto tuya y otra de tu pareja y pide un retrato realista de un hijo, indicando la edad y si es niño o niña. Pide que mezcle de forma natural los rasgos de los dos y que diga qué ha tomado de cada uno."
+            },
+            {
+                "q": "¿Es fiable?",
+                "a": "No. Es un juego: la genética no funciona como una mezcla de fotos y un hijo real puede parecerse más a uno de los dos, a un abuelo o a nadie en concreto."
+            },
+            {
+                "q": "¿Se puede hacer gratis?",
+                "a": "Puedes probarlo en las versiones gratuitas de Gemini y ChatGPT, que aceptan varias fotos en la conversación. El número de imágenes depende de tu cuenta y las condiciones cambian a menudo."
+            },
+            {
+                "q": "¿Por qué el niño parece un adulto en pequeño?",
+                "a": "Pide proporciones reales de un niño de esa edad: cabeza más grande en relación con el cuerpo, rasgos más suaves y piel con textura natural."
+            },
+            {
+                "q": "¿Puedo hacerlo con fotos de otras personas?",
+                "a": "Solo con su permiso. Son sus caras y sus datos: no subas fotos de otras parejas o conocidos sin preguntarles."
+            }
+        ]
+    },
+    "prompt-para-crear-una-situacion-de-aprendizaje-con-ia-segun-la-lomloe": {
+        "answer": "Pega en Claude, ChatGPT o Gemini el curso, la materia, el tema, las sesiones y, sobre todo, las competencias específicas, los criterios de evaluación y los saberes básicos de tu decreto autonómico. Con eso la IA diseña el reto, el producto final, las actividades por sesiones, las medidas DUA y la rúbrica sin inventarse la normativa.",
+        "steps": [
+            "Copia del decreto de tu comunidad las competencias, los criterios y los saberes de tu curso y materia.",
+            "Pega el prompt en Claude, ChatGPT o Gemini con los datos de tu grupo.",
+            "Revisa que los criterios coincidan con los que pegaste y con su numeración.",
+            "Ajusta las actividades al tiempo real de tus sesiones.",
+            "Pásala a la plantilla de tu centro con la variante correspondiente."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo hacer una situación de aprendizaje con IA?",
+                "a": "Dale a la IA el curso, la materia, el tema, el número de sesiones y los elementos curriculares de tu decreto, y pide la estructura completa: reto, producto final, competencias, criterios, saberes, actividades por sesiones, atención a la diversidad y rúbrica."
+            },
+            {
+                "q": "¿Qué apartados debe tener una situación de aprendizaje?",
+                "a": "Habitualmente: título y contexto, producto final, justificación, competencias específicas, criterios de evaluación, saberes básicos, descriptores operativos, secuencia de actividades, atención a la diversidad y evaluación. Tu comunidad o tu centro pueden pedir una plantilla con apartados propios."
+            },
+            {
+                "q": "¿Por qué tengo que pegar los criterios del decreto?",
+                "a": "Porque cada comunidad autónoma concreta los suyos y la IA, de memoria, puede equivocarse en la redacción o la numeración. Si se los pegas, el prompt le obliga a usar solo esos."
+            },
+            {
+                "q": "¿Sirve para Infantil, Primaria, ESO y Bachillerato?",
+                "a": "Sí. Indica la etapa, el curso y la materia o el área, y pega los elementos curriculares que correspondan. Las actividades se ajustan a la edad del alumnado."
+            },
+            {
+                "q": "¿Puedo usar la plantilla de mi centro?",
+                "a": "Sí: pega la plantilla y pide que la rellene con la situación de aprendizaje respetando sus apartados. Revisa el resultado antes de incluirlo en la programación."
+            }
+        ]
+    },
+    "prompt-para-buscar-trabajo-con-chatgpt-plan-ofertas-y-mensajes-a-empresas": {
+        "answer": "Pega tu currículum en ChatGPT, Claude o Gemini con lo que buscas, dónde y cuánto tiempo tienes. Pide los puestos que encajan contigo, dónde buscar, palabras clave para las alertas, un plan semanal, mensajes para contactos y empresas y una tabla de seguimiento. Comprueba cada oferta en su web.",
+        "steps": [
+            "Quita del currículum el DNI, la dirección, el teléfono y la fecha de nacimiento.",
+            "Pega el prompt con tu situación y tu CV en texto.",
+            "Crea alertas en los portales con las palabras clave que te proponga.",
+            "Sigue el plan semanal y anota cada candidatura en la tabla de seguimiento.",
+            "Adapta los mensajes a cada persona o empresa antes de enviarlos."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo usar ChatGPT para buscar trabajo?",
+                "a": "Úsalo para organizar la búsqueda: qué puestos encajan contigo, dónde buscar, qué palabras clave poner en las alertas, un plan semanal y mensajes para contactos y empresas. Dale tu currículum y tu situación para que no sean consejos genéricos."
+            },
+            {
+                "q": "¿ChatGPT puede encontrar ofertas de empleo?",
+                "a": "Solo si usa búsqueda en internet, y aun así puede equivocarse o mostrar ofertas caducadas. Úsalo para saber dónde y cómo buscar, y comprueba cada oferta en la web de la empresa o del portal."
+            },
+            {
+                "q": "¿Qué hago si envío currículums y no me responden?",
+                "a": "Usa la variante «Llevo meses sin respuesta»: la IA revisa por qué puedes no pasar el primer filtro. Suele ayudar combinar portales con mensajes directos a personas de las empresas que te interesan."
+            },
+            {
+                "q": "¿Cómo escribo a una empresa que no tiene ofertas publicadas?",
+                "a": "Con un mensaje corto, de menos de 120 palabras: quién eres, qué puedes aportar a esa empresa en concreto y una petición sencilla, como una conversación breve. El prompt te da un modelo para adaptar."
+            },
+            {
+                "q": "¿Es seguro pegar mi currículum?",
+                "a": "Quita antes los datos que no hacen falta para el análisis: DNI, dirección, teléfono y fecha de nacimiento. Con la experiencia y la formación es suficiente."
+            }
+        ]
+    },
+    "prompt-para-traducir-un-texto-del-ingles-al-espanol-que-suene-natural": {
+        "answer": "Pega el texto en ChatGPT, Claude o Gemini e indica la variante (España, México o neutro), para quién es y el registro. Pide que traduzca el sentido y no palabra por palabra, que evite calcos del inglés y adapte fechas, números y unidades. Pide también la lista de decisiones dudosas para revisarlas.",
+        "steps": [
+            "Elige la variante de español y el registro, de tú o de usted.",
+            "Pega el prompt y el texto en inglés; si es largo, por partes.",
+            "Revisa la lista de decisiones dudosas que te devuelve.",
+            "Si suena a traducción, pide que lo reescriba como un texto original.",
+            "Para documentos oficiales, pásalo a un traductor profesional."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo traducir con ChatGPT para que suene natural?",
+                "a": "Indica la variante de español, para quién es el texto y el registro, y pide que traduzca el sentido y no palabra por palabra. Prohíbele los calcos más habituales del inglés, como el abuso de la voz pasiva o de los posesivos."
+            },
+            {
+                "q": "¿Es mejor ChatGPT, Claude o Gemini para traducir?",
+                "a": "Los tres traducen bien del inglés al español. Lo que más cambia el resultado es el prompt: la variante, el registro y las instrucciones sobre calcos y formato."
+            },
+            {
+                "q": "¿Cómo traduzco un documento largo?",
+                "a": "Por partes de unas dos páginas, para que no se salte frases. Al final pide que compare párrafo a párrafo con el original y te diga si falta algo."
+            },
+            {
+                "q": "¿Sirve para traducciones oficiales?",
+                "a": "No como versión final. Para contratos, documentos médicos o trámites oficiales usa la IA como borrador y encarga la traducción a un profesional, o a un traductor jurado si te lo exigen."
+            },
+            {
+                "q": "¿Puedo mantener términos técnicos?",
+                "a": "Sí: añade un glosario con la traducción que quieres para cada término y pide que lo respete siempre."
+            }
+        ]
+    },
+    "prompt-para-hacer-un-video-bailando-a-partir-de-una-foto-con-ia": {
+        "answer": "Sube una foto de cuerpo entero a un generador de vídeo que acepte una imagen inicial y describe el baile: estilo, ritmo y pasos sencillos. Pide que conserve cara, cuerpo, ropa y fondo, con cámara fija y sin cortes. Funciona mejor con una foto con espacio alrededor y los brazos separados del cuerpo.",
+        "steps": [
+            "Elige una foto de cuerpo entero, con espacio alrededor y buena luz.",
+            "Ábrela en un generador de vídeo que acepte una imagen inicial y pega el prompt.",
+            "Elige el estilo de baile y el ritmo.",
+            "Si se deforman las piernas o la cara, pide movimientos más pequeños.",
+            "Añade la música después en un editor de vídeo."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo hacer un vídeo bailando con IA a partir de una foto?",
+                "a": "Sube una foto de cuerpo entero a un generador de vídeo que acepte una imagen inicial y describe el estilo de baile y el ritmo. Pide que conserve la cara, la ropa y el fondo, con cámara fija y sin cortes."
+            },
+            {
+                "q": "¿Qué herramienta puedo usar?",
+                "a": "Cualquier generador de vídeo que admita una imagen como primer fotograma, como la app de Gemini, Kling o Hailuo. Suelen tener cupos pequeños o ser de pago."
+            },
+            {
+                "q": "¿Por qué se deforman las piernas y los brazos?",
+                "a": "Los movimientos rápidos de cuerpo entero son difíciles para estas herramientas. Usa una foto con los brazos separados del cuerpo, pide pasos sencillos y que baile en el sitio."
+            },
+            {
+                "q": "¿Puedo ponerle una canción?",
+                "a": "El generador no sabe qué canción vas a poner. Genera el vídeo sin música y añádela después en un editor, eligiendo un ritmo parecido al del baile."
+            },
+            {
+                "q": "¿Puedo hacerlo con la foto de otra persona?",
+                "a": "Solo con su permiso, nunca con la de un menor que no sea tuyo y nunca para ridiculizar a nadie."
+            }
+        ]
     }
 }
