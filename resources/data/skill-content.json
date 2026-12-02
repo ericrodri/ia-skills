@@ -2835,5 +2835,261 @@
                 "a": "Sí. Cambia «años 80» por «años 70» o «años 90» y ajusta el peinado y la ropa a esa época."
             }
         ]
+    },
+    "prompt-para-resumir-un-video-de-youtube-con-gemini-o-chatgpt": {
+        "answer": "Pega el enlace del vídeo en Gemini, o la transcripción en ChatGPT, y pide un resumen con las ideas principales y el minuto de cada una. La transcripción está debajo del vídeo, en la descripción, en «Mostrar transcripción». Pide que use solo lo que se dice en el vídeo y que avise si no puede abrirlo.",
+        "steps": [
+            "Copia el enlace del vídeo o, en YouTube, abre la descripción y pulsa «Mostrar transcripción».",
+            "Pega el prompt de esta ficha en Gemini o ChatGPT y di para qué quieres el resumen.",
+            "Añade el enlace o pega la transcripción al final.",
+            "Comprueba en el vídeo los datos y cifras que vayas a usar.",
+            "Si es muy largo, pide primero un índice por bloques y resume solo los que te interesen."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo resumir un vídeo de YouTube con IA?",
+                "a": "Pega el enlace en Gemini o la transcripción en ChatGPT y pide las ideas principales con el minuto de cada una, los datos que da y si merece la pena verlo entero. Pide que use solo lo que se dice en el vídeo."
+            },
+            {
+                "q": "¿ChatGPT puede resumir vídeos de YouTube?",
+                "a": "No siempre puede abrir el enlace. Lo fiable es pegarle la transcripción del vídeo, que copias desde YouTube en «Mostrar transcripción», debajo de la descripción. Gemini suele poder trabajar con el enlace de un vídeo público."
+            },
+            {
+                "q": "¿Dónde está la transcripción de un vídeo de YouTube?",
+                "a": "En el ordenador, abre la descripción del vídeo y busca el botón «Mostrar transcripción» al final. Se abre un panel con el texto y las marcas de tiempo que puedes seleccionar y copiar. No todos los vídeos la tienen."
+            },
+            {
+                "q": "¿Se puede resumir un vídeo de YouTube gratis?",
+                "a": "Sí: las versiones gratuitas de Gemini y ChatGPT sirven para resumir una transcripción. Los límites de uso dependen de tu cuenta y cambian a menudo."
+            },
+            {
+                "q": "¿Por qué el resumen no coincide con el vídeo?",
+                "a": "Porque la IA no ha podido verlo y ha resumido por el título o por lo que sabe del tema. Pídele que indique de qué parte de la transcripción sale cada punto; si no puede, pégale la transcripción."
+            }
+        ]
+    },
+    "prompt-para-escribir-un-discurso-con-ia-para-una-boda-una-despedida-o-un-cumpleanos": {
+        "answer": "Dale a ChatGPT la ocasión, quién eres, el tono, la duración y, sobre todo, anécdotas reales, y pide un discurso de unas 130 palabras por minuto, con frases cortas y un brindis al final. Prohíbele inventar anécdotas y las frases de tarjeta, y léelo en voz alta con cronómetro antes del día.",
+        "steps": [
+            "Apunta tres o cuatro anécdotas o detalles reales de la persona.",
+            "Pega el prompt de esta ficha en ChatGPT, Claude o Gemini y rellena ocasión, tono y duración.",
+            "Revisa que no haya inventado nada y cambia lo que no dirías tú.",
+            "Léelo en voz alta con cronómetro y ajusta la duración.",
+            "Imprímelo en letra grande o llévalo en el móvil con las pausas marcadas."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo escribir un discurso con IA?",
+                "a": "Dale la ocasión, tu relación con la persona, el tono, la duración y varias anécdotas reales. Pide frases cortas para leer en voz alta, un hilo que una las anécdotas y un brindis al final. Las anécdotas son lo que evita que suene a plantilla."
+            },
+            {
+                "q": "¿Cuánto debe durar un discurso de boda?",
+                "a": "Entre 2 y 4 minutos suele ser suficiente; a partir de 5 la gente se dispersa. A unas 130 palabras por minuto, un discurso de 3 minutos tiene unas 400 palabras."
+            },
+            {
+                "q": "¿Cómo hago que no suene a IA?",
+                "a": "Usa tus anécdotas y tus expresiones, pide que quite las frases que valdrían para cualquiera y léelo en voz alta: lo que no dirías tú, cámbialo."
+            },
+            {
+                "q": "¿Sirve para un brindis en la cena de Navidad de empresa?",
+                "a": "Sí. Usa la variante de brindis corto e indica que el público son compañeros de trabajo: pide humor que no deje mal a nadie y una duración de menos de un minuto."
+            },
+            {
+                "q": "¿Puede mejorar un discurso que ya he escrito?",
+                "a": "Sí. Pega el tuyo y pide que mejore el ritmo y lo ajuste a la duración que necesitas, sin cambiar tus anécdotas ni tus palabras clave."
+            }
+        ]
+    },
+    "prompt-para-hacer-un-organigrama-con-ia-y-pasarlo-a-powerpoint-drawio-o-canva": {
+        "answer": "Pega en ChatGPT la lista de personas con su puesto y de quién depende cada una, y pide el organigrama por niveles más el formato de tu herramienta: código Mermaid para draw.io o mermaid.live, o el texto con tabulaciones para el SmartArt de PowerPoint. Pide que señale personas sin jefe o con dos jefes en lugar de corregirlas.",
+        "steps": [
+            "Haz una lista con nombre, puesto y de quién depende cada persona.",
+            "Pega el prompt de esta ficha en ChatGPT, Claude o Gemini e indica en qué herramienta lo vas a hacer.",
+            "Revisa la lista por niveles y resuelve los problemas que te señale.",
+            "Pega el código Mermaid en mermaid.live o draw.io, o el texto en el SmartArt de PowerPoint.",
+            "Ajusta colores y tamaños en la herramienta y revisa los nombres antes de compartirlo."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo hacer un organigrama con IA?",
+                "a": "Dale a la IA la lista de personas, sus puestos y de quién depende cada una, y pide el organigrama en el formato de tu herramienta: código Mermaid para draw.io o mermaid.live, o texto con tabulaciones para el SmartArt de PowerPoint."
+            },
+            {
+                "q": "¿ChatGPT puede dibujar un organigrama?",
+                "a": "Puede generar una imagen, pero los textos suelen salir con errores. Es más fiable pedirle el código Mermaid y pegarlo en mermaid.live o draw.io, que lo dibujan con los nombres exactos."
+            },
+            {
+                "q": "¿Cómo pego el organigrama en PowerPoint?",
+                "a": "Inserta un SmartArt de tipo jerarquía u organigrama, abre su panel de texto y pega el texto con tabulaciones que te da la IA: cada tabulación baja un nivel."
+            },
+            {
+                "q": "¿Puedo hacerlo a partir de un Excel?",
+                "a": "Sí. Copia las columnas nombre, puesto y «depende de» y pégalas en el prompt tal cual."
+            },
+            {
+                "q": "¿Se puede hacer gratis?",
+                "a": "Sí: las versiones gratuitas de ChatGPT, Claude o Gemini sirven para generar el código, y mermaid.live y draw.io son gratuitas."
+            }
+        ]
+    },
+    "prompt-para-encontrar-ideas-de-regalo-con-ia-amigo-invisible-navidad-y-reyes": {
+        "answer": "Describe a ChatGPT a la persona con detalles concretos, la ocasión y el presupuesto, y pide 10 ideas variadas en una tabla con el porqué de cada una, incluidas experiencias y regalos hechos por ti. Prohíbele pasarse del presupuesto y recomendar marcas: que te diga qué buscar.",
+        "steps": [
+            "Apunta aficiones, rutinas y cosas que la persona haya dicho que le faltan.",
+            "Pega el prompt de esta ficha en ChatGPT, Claude o Gemini con la ocasión y el presupuesto.",
+            "Elige entre las 3 que te recomiende o pide más ideas de la que más te guste.",
+            "Busca el regalo en tiendas y comprueba precio y plazo de entrega.",
+            "Usa la nota y la idea de presentación para acompañarlo."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo usar ChatGPT para el amigo invisible?",
+                "a": "Dale lo que sepas de la persona, el presupuesto fijado y si la conoces poco, y pide ideas en una tabla con el porqué de cada una. Si la conoces poco, pide que evite regalos personales o que puedan incomodar."
+            },
+            {
+                "q": "¿Qué le regalo a alguien que no conozco mucho?",
+                "a": "Algo útil o una experiencia sencilla que encaje con lo poco que sabes: una afición, su forma de ir al trabajo o algo que haya comentado. Pide a la IA que relacione cada idea con ese detalle."
+            },
+            {
+                "q": "¿La IA conoce los precios de las tiendas?",
+                "a": "No de forma fiable: los precios son orientativos. Comprueba siempre el precio, la disponibilidad y el plazo de entrega en la tienda."
+            },
+            {
+                "q": "¿Sirve para regalos de Reyes para niños?",
+                "a": "Sí. Indica la edad, qué le gusta y qué tiene ya, y pide ideas por edad, incluidas experiencias y juegos para compartir en familia."
+            },
+            {
+                "q": "¿Puede darme ideas de regalos hechos a mano?",
+                "a": "Sí: usa la variante «Sin gastar» para regalos hechos por ti, de cocina o de tiempo juntos."
+            }
+        ]
+    },
+    "prompt-para-hacer-la-carta-a-los-reyes-magos-o-a-papa-noel-con-tu-hijo-con-ia": {
+        "answer": "Escribe la carta con tu hijo delante y pide a ChatGPT o Gemini que la redacte con sus palabras, sin añadir regalos ni frases de adulto. Después pide una plantilla A4 con el título, renglones para escribir y dibujos en el borde sin colorear, y si quieres, una respuesta de los Reyes o de Papá Noel para el día 6 o el 25.",
+        "steps": [
+            "Pregunta a tu hijo qué quiere pedir y qué ha hecho bien este año, y apunta sus palabras.",
+            "Pega el prompt de esta ficha en ChatGPT o Gemini con su edad y lo que ha dicho.",
+            "Genera la plantilla ilustrada y revisa que el título esté bien escrito.",
+            "Imprímela en A4 para que la copie y coloree los dibujos.",
+            "Guarda la carta de respuesta para el día 6 de enero o el 25 de diciembre."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo hacer la carta a los Reyes Magos con IA?",
+                "a": "Pide a ChatGPT o Gemini que escriba la carta con las palabras de tu hijo y su edad, y que cree una plantilla ilustrada para imprimir con renglones y dibujos para colorear. Así la IA ayuda, pero la carta sigue siendo del niño."
+            },
+            {
+                "q": "¿Puedo hacer la plantilla de la carta para imprimir?",
+                "a": "Sí. Pide una imagen vertical A4 con el título, renglones anchos en blanco y dibujos solo en los bordes con líneas negras, para que el niño los coloree."
+            },
+            {
+                "q": "¿Puede escribir la respuesta de los Reyes o de Papá Noel?",
+                "a": "Sí: una carta corta que mencione algo concreto de la carta del niño y le anime, sin prometer regalos que no vayan a llegar."
+            },
+            {
+                "q": "¿Hace falta subir una foto del niño?",
+                "a": "No. La carta y la plantilla se hacen solo con texto; no hace falta compartir fotos de tu hijo."
+            },
+            {
+                "q": "¿Por qué el título sale con letras raras?",
+                "a": "Los generadores de imágenes a veces escriben mal. Pide que lo repita, o pide la plantilla sin título y escríbelo a mano."
+            }
+        ]
+    },
+    "prompt-para-crear-una-plantilla-de-excel-con-formulas-con-chatgpt": {
+        "answer": "Explica a ChatGPT para qué es la hoja, qué datos vas a meter, qué quieres que calcule y si usas Excel o Google Sheets y en qué idioma. Pide las columnas, cada fórmula con la celda donde va, las listas desplegables y cinco filas de ejemplo para comprobar que funciona.",
+        "steps": [
+            "Decide qué quieres controlar y qué cálculos necesitas.",
+            "Pega el prompt de esta ficha en ChatGPT, Claude o Gemini con tu programa y su idioma.",
+            "Crea las columnas y copia cada fórmula en la celda que te indica.",
+            "Prueba con las filas de ejemplo y comprueba que sale el resultado esperado.",
+            "Si una fórmula da error, pega el error y la fórmula y pide la corrección."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo crear una plantilla de Excel con ChatGPT?",
+                "a": "Dile para qué es, qué datos vas a introducir, qué quieres que calcule y qué programa usas en qué idioma. Pide las columnas, las fórmulas con la celda donde va cada una, las validaciones y filas de ejemplo para probarla."
+            },
+            {
+                "q": "¿Por qué la fórmula que me da ChatGPT no funciona en Excel?",
+                "a": "Normalmente porque está en inglés o usa comas: en Excel en español las funciones van en español (SUMA, SI) y los argumentos se separan con punto y coma. Pídele que la reescriba para tu idioma."
+            },
+            {
+                "q": "¿Sirve para Google Sheets?",
+                "a": "Sí. Indica Google Sheets en el prompt para que adapte las fórmulas, las validaciones y los pasos a ese programa."
+            },
+            {
+                "q": "¿Puede crear el archivo de Excel directamente?",
+                "a": "Algunas versiones de ChatGPT, Claude o Gemini pueden generar un archivo descargable, según tu plan. Si no, te da la estructura y las fórmulas para crearlo tú en pocos minutos."
+            },
+            {
+                "q": "¿Puedo pegar mis datos reales?",
+                "a": "Para diseñar la plantilla no hace falta: usa datos de ejemplo. Si tienes que pegar datos reales, quita antes nombres, DNI y datos personales."
+            }
+        ]
+    },
+    "prompt-para-crear-un-juego-sencillo-con-ia-que-funcione-en-el-navegador-sin-saber-programar": {
+        "answer": "Pide a Claude, ChatGPT o Gemini un juego en un único archivo HTML, sin librerías ni imágenes externas, indicando el tipo de juego, el tema, para quién es y los controles. Si tu herramienta tiene vista previa (Artifacts o Canvas) juegas al momento; si no, guarda el código como .html y ábrelo en el navegador.",
+        "steps": [
+            "Decide el tipo de juego, el tema y para quién es.",
+            "Pega el prompt de esta ficha en Claude, ChatGPT o Gemini con tus preguntas o tu idea.",
+            "Prueba el juego en la vista previa o guarda el código en un archivo .html y ábrelo.",
+            "Pide cambios de uno en uno: velocidad, colores, preguntas o niveles.",
+            "Pruébalo en el móvil y en el ordenador antes de compartirlo."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo crear un juego con IA sin saber programar?",
+                "a": "Pide a una IA como Claude, ChatGPT o Gemini un juego sencillo en un único archivo HTML, con el tipo de juego, el tema y los controles. Pruébalo en la vista previa de la herramienta o guardando el código como .html, y ve pidiendo cambios."
+            },
+            {
+                "q": "¿Se pueden hacer juegos con ChatGPT?",
+                "a": "Sí, juegos sencillos que funcionan en el navegador: preguntas, memoria, esquivar obstáculos o plataformas básicas. Con Canvas, según tu plan, puedes ver el resultado sin salir de la conversación."
+            },
+            {
+                "q": "¿Cómo abro el juego en el ordenador?",
+                "a": "Copia el código en un editor de texto, guárdalo con la extensión .html (por ejemplo, juego.html) y ábrelo con doble clic: se abrirá en el navegador."
+            },
+            {
+                "q": "¿Puedo hacer un juego de preguntas para mis alumnos?",
+                "a": "Sí. Pide que las preguntas vayan en una lista al principio del código para cambiarlas cada semana, y prueba el juego antes de llevarlo a clase."
+            },
+            {
+                "q": "¿Puedo hacer un juego de un personaje famoso?",
+                "a": "No es buena idea: los personajes y nombres de juegos conocidos tienen dueño. Pide un diseño original con formas, colores o emojis."
+            }
+        ]
+    },
+    "prompt-para-hacer-un-presupuesto-para-un-cliente-con-chatgpt-partidas-iva-y-condiciones": {
+        "answer": "Pega en ChatGPT tus notas del trabajo, tus precios, los impuestos que aplicas y tus condiciones de pago, y pide una tabla por partidas con base imponible, impuestos y total, qué incluye y qué no, plazo y validez. Prohíbele inventar precios y revisa las sumas con calculadora.",
+        "steps": [
+            "Apunta las tareas del trabajo, tus precios y tus condiciones de pago.",
+            "Pega el prompt de esta ficha en ChatGPT, Claude o Gemini con esos datos.",
+            "Revisa cada importe y el total con calculadora.",
+            "Completa tus datos y los del cliente y pásalo a tu plantilla o a PDF.",
+            "Envíalo con el correo que te propone y anota la fecha de validez."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo hacer un presupuesto con ChatGPT?",
+                "a": "Dale tus notas del trabajo, tus precios, los impuestos que aplicas y tus condiciones, y pide una tabla por partidas con base imponible, impuestos, total, qué incluye y qué no, y la validez. Revisa siempre las sumas."
+            },
+            {
+                "q": "¿Qué debe incluir un presupuesto?",
+                "a": "Tus datos y los del cliente, número y fecha, las partidas con cantidad y precio, base imponible, impuestos y total, qué incluye y qué no, plazo, forma de pago y validez."
+            },
+            {
+                "q": "¿La IA sabe qué IVA o retención tengo que poner?",
+                "a": "No conoce tu situación: el tipo de IVA y si llevas retención de IRPF dependen de tu actividad y de tu cliente. Confírmalo con tu gestoría y dile a la IA qué aplicar."
+            },
+            {
+                "q": "¿Puedo dar varias opciones de precio?",
+                "a": "Sí. Usa la variante de tres opciones (básica, recomendada y completa) para que el cliente elija sin tener que negociar cada partida."
+            },
+            {
+                "q": "¿Sirve para reformas y oficios?",
+                "a": "Sí. Describe el trabajo por tareas, con horas y material, y pide que agrupe las partidas por fases y deje claro lo que no incluye, como material extra o desplazamientos."
+            }
+        ]
     }
 }
