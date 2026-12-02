@@ -2612,38 +2612,6 @@
             }
         ]
     },
-    "prompt-para-tu-foto-de-los-anos-80-con-ia-como-te-verias-en-los-80": {
-        "answer": "Sube una foto tuya a Gemini o ChatGPT y pide un retrato de estudio de los años 80: peinado con volumen, ropa de la época, fondo de degradado o de láser y aspecto de foto de carrete con grano. Lo que más ayuda es decir que conserve tu cara y cambie solo el pelo, la ropa y el fondo.",
-        "steps": [
-            "Elige una foto tuya reciente, de frente y con buena luz.",
-            "Súbela a Gemini o ChatGPT y pega el prompt de esta ficha.",
-            "Elige peinado, ropa, fondo y pose entre las opciones.",
-            "Compara la cara con tu foto y pide correcciones si no te pareces.",
-            "Prueba la variante de anuario o la de grupo con tus amigos."
-        ],
-        "faq": [
-            {
-                "q": "¿Cómo hacer la foto de los 80 con IA?",
-                "a": "Sube tu foto a Gemini o ChatGPT y pide que te convierta en un retrato de estudio de los años 80, con peinado, ropa y fondo de la época y aspecto de foto de carrete. Indica que conserve tu cara exactamente y que cambie solo el pelo, la ropa y el fondo."
-            },
-            {
-                "q": "¿Se puede hacer gratis?",
-                "a": "Puedes probarlo en las versiones gratuitas de Gemini y ChatGPT, que editan fotos en la conversación. Cuántas imágenes puedes crear depende de tu cuenta y las condiciones cambian a menudo, así que consúltalas en cada aplicación."
-            },
-            {
-                "q": "¿Cómo consigo que parezca una foto real de los 80?",
-                "a": "Pide grano de carrete, colores algo saturados, enfoque suave y luz frontal de estudio. Si sale demasiado nítida, pide expresamente «aspecto de foto revelada»; si parece un disfraz, pide que sea menos exagerado."
-            },
-            {
-                "q": "¿Puedo hacerla con mi pareja o mis amigos?",
-                "a": "Sí: sube una foto de cada persona y pide un retrato de grupo de los 80 conservando todas las caras. Pídeles permiso antes de usar sus fotos y antes de publicar el resultado."
-            },
-            {
-                "q": "¿Sirve para otras décadas?",
-                "a": "Sí. Cambia «años 80» por «años 70» o «años 90» y ajusta el peinado y la ropa a esa época."
-            }
-        ]
-    },
     "prompt-para-hacer-un-video-de-dos-personas-abrazandose-a-partir-de-una-foto-con-ia": {
         "answer": "Sube a un generador de vídeo que acepte una imagen inicial una foto en la que salgan las dos personas y pide que se miren, se acerquen y se abracen en una sola toma, conservando caras, ropa y fondo. Funciona mejor con una foto nítida en la que las caras se vean grandes.",
         "steps": [
@@ -2740,38 +2708,6 @@
             }
         ]
     },
-    "prompt-para-crear-una-situacion-de-aprendizaje-con-ia-segun-la-lomloe": {
-        "answer": "Pega en Claude, ChatGPT o Gemini el curso, la materia, el tema, las sesiones y, sobre todo, las competencias específicas, los criterios de evaluación y los saberes básicos de tu decreto autonómico. Con eso la IA diseña el reto, el producto final, las actividades por sesiones, las medidas DUA y la rúbrica sin inventarse la normativa.",
-        "steps": [
-            "Copia del decreto de tu comunidad las competencias, los criterios y los saberes de tu curso y materia.",
-            "Pega el prompt en Claude, ChatGPT o Gemini con los datos de tu grupo.",
-            "Revisa que los criterios coincidan con los que pegaste y con su numeración.",
-            "Ajusta las actividades al tiempo real de tus sesiones.",
-            "Pásala a la plantilla de tu centro con la variante correspondiente."
-        ],
-        "faq": [
-            {
-                "q": "¿Cómo hacer una situación de aprendizaje con IA?",
-                "a": "Dale a la IA el curso, la materia, el tema, el número de sesiones y los elementos curriculares de tu decreto, y pide la estructura completa: reto, producto final, competencias, criterios, saberes, actividades por sesiones, atención a la diversidad y rúbrica."
-            },
-            {
-                "q": "¿Qué apartados debe tener una situación de aprendizaje?",
-                "a": "Habitualmente: título y contexto, producto final, justificación, competencias específicas, criterios de evaluación, saberes básicos, descriptores operativos, secuencia de actividades, atención a la diversidad y evaluación. Tu comunidad o tu centro pueden pedir una plantilla con apartados propios."
-            },
-            {
-                "q": "¿Por qué tengo que pegar los criterios del decreto?",
-                "a": "Porque cada comunidad autónoma concreta los suyos y la IA, de memoria, puede equivocarse en la redacción o la numeración. Si se los pegas, el prompt le obliga a usar solo esos."
-            },
-            {
-                "q": "¿Sirve para Infantil, Primaria, ESO y Bachillerato?",
-                "a": "Sí. Indica la etapa, el curso y la materia o el área, y pega los elementos curriculares que correspondan. Las actividades se ajustan a la edad del alumnado."
-            },
-            {
-                "q": "¿Puedo usar la plantilla de mi centro?",
-                "a": "Sí: pega la plantilla y pide que la rellene con la situación de aprendizaje respetando sus apartados. Revisa el resultado antes de incluirlo en la programación."
-            }
-        ]
-    },
     "prompt-para-buscar-trabajo-con-chatgpt-plan-ofertas-y-mensajes-a-empresas": {
         "answer": "Pega tu currículum en ChatGPT, Claude o Gemini con lo que buscas, dónde y cuánto tiempo tienes. Pide los puestos que encajan contigo, dónde buscar, palabras clave para las alertas, un plan semanal, mensajes para contactos y empresas y una tabla de seguimiento. Comprueba cada oferta en su web.",
         "steps": [
@@ -2865,6 +2801,38 @@
             {
                 "q": "¿Puedo hacerlo con la foto de otra persona?",
                 "a": "Solo con su permiso, nunca con la de un menor que no sea tuyo y nunca para ridiculizar a nadie."
+            }
+        ]
+    },
+    "prompt-para-convertir-tu-foto-en-un-retrato-de-los-anos-80-con-ia": {
+        "answer": "Sube una foto tuya a Gemini o ChatGPT y pide un retrato de estudio de los años 80: peinado con volumen, ropa de la época, fondo de degradado o de láser y aspecto de foto de carrete con grano. Lo que más ayuda es decir que conserve tu cara y cambie solo el pelo, la ropa y el fondo.",
+        "steps": [
+            "Elige una foto tuya reciente, de frente y con buena luz.",
+            "Súbela a Gemini o ChatGPT y pega el prompt de esta ficha.",
+            "Elige peinado, ropa, fondo y pose entre las opciones.",
+            "Compara la cara con tu foto y pide correcciones si no te pareces.",
+            "Prueba la variante de anuario o la de grupo con tus amigos."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo hacer la foto de los 80 con IA?",
+                "a": "Sube tu foto a Gemini o ChatGPT y pide que te convierta en un retrato de estudio de los años 80, con peinado, ropa y fondo de la época y aspecto de foto de carrete. Indica que conserve tu cara exactamente y que cambie solo el pelo, la ropa y el fondo."
+            },
+            {
+                "q": "¿Se puede hacer gratis?",
+                "a": "Puedes probarlo en las versiones gratuitas de Gemini y ChatGPT, que editan fotos en la conversación. Cuántas imágenes puedes crear depende de tu cuenta y las condiciones cambian a menudo, así que consúltalas en cada aplicación."
+            },
+            {
+                "q": "¿Cómo consigo que parezca una foto real de los 80?",
+                "a": "Pide grano de carrete, colores algo saturados, enfoque suave y luz frontal de estudio. Si sale demasiado nítida, pide expresamente «aspecto de foto revelada»; si parece un disfraz, pide que sea menos exagerado."
+            },
+            {
+                "q": "¿Puedo hacerla con mi pareja o mis amigos?",
+                "a": "Sí: sube una foto de cada persona y pide un retrato de grupo de los 80 conservando todas las caras. Pídeles permiso antes de usar sus fotos y antes de publicar el resultado."
+            },
+            {
+                "q": "¿Sirve para otras décadas?",
+                "a": "Sí. Cambia «años 80» por «años 70» o «años 90» y ajusta el peinado y la ropa a esa época."
             }
         ]
     }
