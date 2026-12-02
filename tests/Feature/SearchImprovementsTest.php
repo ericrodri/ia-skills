@@ -233,12 +233,12 @@ class SearchImprovementsTest extends TestCase
     {
         $skill = Skill::factory()->create();
 
-        foreach (['vuelta_visto', 'vuelta_clic', 'vuelta_cerrar'] as $action) {
+        foreach (['vuelta_visto', 'vuelta_clic', 'vuelta_cerrar', 'vuelta_arreglo'] as $action) {
             $this->withHeaders(['User-Agent' => self::BROWSER])
                 ->post(route('analytics.action'), ['s' => $skill->slug, 'a' => $action])
                 ->assertNoContent();
         }
 
-        $this->assertSame(3, (int) DB::table('skill_actions')->where('skill_id', $skill->id)->whereIn('action', ['vuelta_visto', 'vuelta_clic', 'vuelta_cerrar'])->sum('hits'));
+        $this->assertSame(4, (int) DB::table('skill_actions')->where('skill_id', $skill->id)->whereIn('action', ['vuelta_visto', 'vuelta_clic', 'vuelta_cerrar', 'vuelta_arreglo'])->sum('hits'));
     }
 }

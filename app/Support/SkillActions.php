@@ -55,6 +55,9 @@ class SkillActions
         'vuelta_visto' => 'Ver «Sigue con» al volver de la IA',
         'vuelta_clic' => 'Ir a una ficha o guía desde «Sigue con»',
         'vuelta_cerrar' => 'Cerrar «Sigue con»',
+        // Desde el 2026-12-02 el panel ofrece antes las correcciones de «SI NO
+        // SALE BIEN» para pegar en la conversación.
+        'vuelta_arreglo' => 'Copiar una corrección del panel al volver de la IA',
         // Embudo de «Guardar» sin cuenta (App\Support\PendingSave), desde el
         // 2026-11-26. Los tres últimos los apunta el servidor, no el navegador.
         'guardar_sin_cuenta' => 'Pulsar «Guardar» sin cuenta',

@@ -35,6 +35,42 @@ function join(lines) {
     return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim()
 }
 
+// Primer texto entre comillas angulares, respetando las anidadas:
+// «Añade el texto «Feliz año»» → Añade el texto «Feliz año».
+function firstQuote(text) {
+    const start = text.indexOf('«')
+    if (start < 0) return null
+    let depth = 0
+    for (let i = start; i < text.length; i++) {
+        if (text[i] === '«') depth++
+        else if (text[i] === '»' && --depth === 0) return text.slice(start + 1, i).trim()
+    }
+    return null
+}
+
+/**
+ * Las correcciones de «SI NO SALE BIEN» que se pueden pegar tal cual en la
+ * conversación con la IA: «- No te pareces: «Usa mi cara exacta…».» →
+ * { problem: 'No te pareces', fix: 'Usa mi cara exacta…' }. Las que no traen
+ * una frase entre comillas son consejos para la persona y se omiten.
+ *
+ * @returns {Array<{ problem: string, fix: string }>}
+ */
+export function promptFixes(prompt) {
+    const part = sections((prompt ?? '').trim()).find(p => p.header && /^SI NO SALE BIEN\b/.test(p.header))
+    if (!part) return []
+    return part.lines
+        .map(line => line.trim())
+        .filter(line => line.startsWith('- ') && line.includes(':'))
+        .map(line => {
+            const body = line.slice(2)
+            const fix = firstQuote(body)
+            const problem = body.slice(0, body.indexOf(':')).trim()
+            return fix && fix.length >= 15 && problem.length <= 60 && !problem.includes('«') ? { problem, fix } : null
+        })
+        .filter(Boolean)
+}
+
 /**
  * @param {string} prompt  El prompt ya rellenado.
  * @returns {{ main: string, english: string|null, full: string, split: boolean }}

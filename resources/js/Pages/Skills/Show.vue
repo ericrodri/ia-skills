@@ -8,7 +8,7 @@ import axios from 'axios'
 import { lineDiff } from '@/utils/lineDiff'
 import { promptFields, fillPrompt, promptSegments } from '@/utils/promptFields'
 import { manualCopyPart } from '@/utils/manualCopy'
-import { promptParts } from '@/utils/promptParts'
+import { promptFixes, promptParts } from '@/utils/promptParts'
 import { markPressed } from '@/utils/affiliate'
 
 import { computed } from 'vue'
@@ -87,16 +87,29 @@ function closePackOffer() {
     track('pack_cerrar')
 }
 
-// «Sigue con» al volver. Quien llega por una ficha copia el prompt, se va a la
-// IA y, si vuelve a esta pestaña, encuentra la página como la dejó: el bloque
+// Panel al volver. Quien llega por una ficha copia el prompt, se va a la IA y,
+// si vuelve a esta pestaña, encuentra la página como la dejó: el bloque
 // «Siguiente paso» queda miles de píxeles más abajo en el móvil y solo el 9 %
-// veía otra página (28-11). Al volver tras usar el prompt (8 s o más fuera),
-// se ofrecen esas mismas fichas una vez por visita.
+// veía otra página (28-11). Al volver tras usar el prompt (8 s o más fuera) se
+// muestra una vez por visita.
+// Del 29-11 al 02-12 solo ofrecía otras fichas («¿Ya lo tienes? Sigue con
+// esto»): 2 clics en 125 vistas. Quien vuelve suele hacerlo porque el
+// resultado no le convence, así que ahora ofrece primero las correcciones de
+// «SI NO SALE BIEN» listas para pegar en la conversación (vuelta_arreglo).
 const showComeback = ref(false)
 let usedPrompt = false
 let hiddenAt = 0
 let comebackShown = false
-const hasNextStep = computed(() => props.nextStep.skills.length > 0 || !!props.nextStep.guide)
+const fixes = computed(() => promptFixes(filledPrompt.value).slice(0, 3))
+const comebackSkills = computed(() => props.nextStep.skills.slice(0, fixes.value.length ? 2 : 3))
+const hasNextStep = computed(() => fixes.value.length > 0 || props.nextStep.skills.length > 0 || !!props.nextStep.guide)
+const fixCopied = ref(-1)
+function copyFix(i) {
+    navigator.clipboard.writeText(fixes.value[i].fix)
+    fixCopied.value = i
+    setTimeout(() => { if (fixCopied.value === i) fixCopied.value = -1 }, 2000)
+    track('vuelta_arreglo')
+}
 function markUsed() { usedPrompt = true }
 function onVisibility() {
     if (document.visibilityState === 'hidden') {
@@ -1000,7 +1013,7 @@ function submitComment() {
                 </aside>
             </div>
         </div>
-        <!-- «Sigue con» al volver de la IA (showComeback). En el móvil, encima de la barra fija. -->
+        <!-- Panel al volver de la IA (showComeback): correcciones y «Sigue con». En el móvil, encima de la barra fija. -->
         <Transition
             enter-active-class="transition duration-200 ease-out"
             enter-from-class="opacity-0 translate-y-3"
@@ -1011,16 +1024,37 @@ function submitComment() {
                 v-if="showComeback"
                 role="dialog"
                 aria-labelledby="comeback-title"
-                class="fixed z-40 inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-96 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-xl p-4"
+                class="fixed z-40 inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-96 max-h-[70vh] overflow-y-auto rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-xl p-4"
             >
                 <div class="flex items-start justify-between gap-3">
-                    <h2 id="comeback-title" class="text-sm font-semibold text-gray-900 dark:text-gray-100">¿Ya lo tienes? Sigue con esto</h2>
+                    <h2 id="comeback-title" class="text-sm font-semibold text-gray-900 dark:text-gray-100">
+                        {{ fixes.length ? '¿No te ha salido como querías?' : '¿Ya lo tienes? Sigue con esto' }}
+                    </h2>
                     <button type="button" @click="closeComeback" aria-label="Cerrar" class="-mt-1 -mr-1 w-8 h-8 shrink-0 flex items-center justify-center rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
-                <ul v-if="nextStep.skills.length" class="mt-2 divide-y divide-gray-100 dark:divide-gray-800">
-                    <li v-for="s in nextStep.skills" :key="s.slug">
+                <template v-if="fixes.length">
+                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Copia la corrección y pégala en la misma conversación:</p>
+                    <ul class="mt-2 space-y-2">
+                        <li v-for="(f, i) in fixes" :key="i">
+                            <button
+                                type="button"
+                                @click="copyFix(i)"
+                                class="w-full text-left rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 hover:border-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/20"
+                            >
+                                <span class="flex items-center justify-between gap-2">
+                                    <span class="text-sm font-medium text-gray-800 dark:text-gray-200">{{ f.problem }}</span>
+                                    <span class="shrink-0 text-xs font-semibold text-brand-600 dark:text-brand-400">{{ fixCopied === i ? '¡Copiado!' : 'Copiar' }}</span>
+                                </span>
+                                <span class="mt-0.5 block text-xs text-gray-500 dark:text-gray-400 line-clamp-2">{{ f.fix }}</span>
+                            </button>
+                        </li>
+                    </ul>
+                    <p v-if="comebackSkills.length || nextStep.guide" class="mt-3 text-xs font-medium text-gray-500 dark:text-gray-400">¿Ya lo tienes? Sigue con:</p>
+                </template>
+                <ul v-if="comebackSkills.length" class="mt-1 divide-y divide-gray-100 dark:divide-gray-800">
+                    <li v-for="s in comebackSkills" :key="s.slug">
                         <Link :href="route('skills.show', s.slug)" @click="track('vuelta_clic')" class="flex gap-2 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400">
                             <span class="text-brand-500 shrink-0" aria-hidden="true">→</span>
                             <span>{{ s.title }}</span>
@@ -1029,7 +1063,7 @@ function submitComment() {
                 </ul>
                 <!-- Guías = Blade: <a>, no <Link> -->
                 <a
-                    v-if="nextStep.guide"
+                    v-if="nextStep.guide && !(fixes.length && comebackSkills.length >= 2)"
                     :href="nextStep.guide.url"
                     @click="track('vuelta_clic')"
                     class="mt-2 block rounded-lg bg-gray-50 dark:bg-gray-800/60 px-3 py-2.5 hover:bg-brand-50 dark:hover:bg-brand-900/20"
