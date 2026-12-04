@@ -3091,5 +3091,229 @@
                 "a": "Sí. Describe el trabajo por tareas, con horas y material, y pide que agrupe las partidas por fases y deje claro lo que no incluye, como material extra o desplazamientos."
             }
         ]
+    },
+    "prompt-para-hacer-el-menu-de-navidad-con-chatgpt-cantidades-lista-de-la-compra-y-que-cocinar-antes": {
+        "answer": "Dile a ChatGPT qué celebras, cuántos sois, las alergias, el presupuesto y cuánto tiempo y cocina tienes, y pide un menú con cantidades por persona, la lista de la compra por secciones y un plan de qué dejar hecho los días antes. Pide rangos de precio, no precios exactos.",
+        "steps": [
+            "Apunta cuántos adultos y niños sois y quién tiene alergias o una dieta especial.",
+            "Pega el prompt de esta ficha en ChatGPT, Gemini o Claude con esos datos, tu presupuesto y tu tiempo.",
+            "Revisa la tabla de cantidades y ajústala a lo que se come en tu casa.",
+            "Compra con la lista por secciones: primero lo que aguanta y, la víspera, lo fresco.",
+            "Sigue el plan por días y pide la receta paso a paso de los platos que no conozcas."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo hacer el menú de Navidad con ChatGPT?",
+                "a": "Dale el número de invitados, las alergias, los platos que no pueden faltar, el presupuesto y el tiempo que tienes, y pide un menú con cantidades por persona, lista de la compra y un plan de qué cocinar antes."
+            },
+            {
+                "q": "¿Cuánta comida hay que preparar por persona en Navidad?",
+                "a": "Depende de si hay aperitivo y de cuántos platos sirvas. Pide a la IA una tabla por persona y total, y que la ajuste si hay aperitivos: es el error más habitual que sobre la mitad de la comida."
+            },
+            {
+                "q": "¿Puede hacer un menú sin gluten o vegetariano?",
+                "a": "Sí: indícalo en el apartado de alergias y dietas y pide una alternativa en cada plato. Si alguien es celíaco o tiene una alergia grave, comprueba las etiquetas de los productos, porque la IA no las ve."
+            },
+            {
+                "q": "¿Qué se puede dejar preparado antes de Nochebuena?",
+                "a": "Caldos, salsas, guisos, algunos postres y masas suelen poder hacerse o congelarse días antes. Pide a la IA el plan por días con lo que aguanta en la nevera y lo que conviene congelar."
+            },
+            {
+                "q": "¿Sirve para Nochevieja y Reyes?",
+                "a": "Sí. Cambia la celebración en el prompt: para Nochevieja suele funcionar mejor un menú de picoteo y para Reyes, una comida con el roscón como postre."
+            }
+        ]
+    },
+    "prompt-para-saber-que-cocinar-con-lo-que-tienes-en-la-nevera-con-chatgpt": {
+        "answer": "Escribe a ChatGPT lo que tienes en la nevera y la despensa, o súbele una foto, y pide tres recetas que puedas hacer solo con eso, con cantidades, pasos y tiempo, empezando por lo que está a punto de caducar. Si usas foto, confirma primero la lista de ingredientes que ha visto.",
+        "steps": [
+            "Haz una lista de lo que tienes o una foto de la nevera abierta.",
+            "Pega el prompt de esta ficha en ChatGPT, Gemini o Claude y di cuánto tiempo tienes y para cuántos cocinas.",
+            "Si has mandado foto, corrige la lista de ingredientes que te devuelve.",
+            "Elige una de las tres recetas y sigue los pasos.",
+            "Pide qué hacer con lo que sobre para no tirar comida."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo saber qué cocinar con lo que tengo en la nevera?",
+                "a": "Dale a ChatGPT la lista de ingredientes o una foto de la nevera y pide recetas que puedas hacer solo con eso, con cantidades y pasos. Pide que use primero lo que está a punto de caducar."
+            },
+            {
+                "q": "¿ChatGPT puede ver una foto de mi nevera?",
+                "a": "Sí, ChatGPT, Gemini y Claude aceptan fotos. Pide que primero te diga qué ve y corrige lo que haya confundido antes de pedir las recetas."
+            },
+            {
+                "q": "¿Puede hacerme el menú de la semana con lo que tengo?",
+                "a": "Sí. Usa la variante «Para la semana»: organiza las cenas con lo que tienes y te dice qué comprar para completarlas."
+            },
+            {
+                "q": "¿Me puedo fiar de si un alimento está bueno?",
+                "a": "No. La IA no ve el estado de la comida. Fíate de la fecha de caducidad, del olor y del aspecto."
+            },
+            {
+                "q": "¿Hay alguna aplicación para esto?",
+                "a": "No hace falta: cualquier asistente de IA con el prompt de esta ficha te da recetas con tus ingredientes. Las versiones gratuitas sirven."
+            }
+        ]
+    },
+    "prompt-para-escribir-la-bio-de-instagram-con-chatgpt-que-haces-para-quien-y-por-que-seguirte": {
+        "answer": "Dile a ChatGPT qué haces, para quién, qué te diferencia y qué quieres que haga quien llega a tu perfil, y pide cinco bios de menos de 150 caracteres con el nombre de perfil y qué poner en el enlace. Prohíbele frases vacías y datos inventados.",
+        "steps": [
+            "Apunta en una frase qué haces, para quién y qué te diferencia.",
+            "Pega el prompt de esta ficha en ChatGPT, Gemini o Claude con esos datos y tu bio actual.",
+            "Elige una de las cinco bios y ajústala con tus palabras.",
+            "Pégala en Instagram y comprueba que no pasa de 150 caracteres.",
+            "Cambia también el nombre de perfil y el enlace según lo que te propone."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo hacer una buena bio de Instagram con ChatGPT?",
+                "a": "Dale qué haces, para quién, qué te diferencia y qué quieres que haga la gente, y pide varias opciones de menos de 150 caracteres. Pide que la primera línea diga qué haces y para quién."
+            },
+            {
+                "q": "¿Cuántos caracteres tiene la bio de Instagram?",
+                "a": "150 caracteres, contando espacios, emojis y saltos de línea. La IA no siempre cuenta bien: compruébalo al pegarla."
+            },
+            {
+                "q": "¿Qué poner en la bio de Instagram de un negocio?",
+                "a": "Qué vendes, dónde, qué te diferencia y cómo comprar o reservar, con el enlace o el botón de contacto. Usa la variante de negocio local para añadir zona y horario."
+            },
+            {
+                "q": "¿El nombre de perfil ayuda a que me encuentren?",
+                "a": "Sí: el campo «Nombre» aparece en las búsquedas de Instagram. Añadir una palabra de lo que haces junto a tu nombre ayuda a que te encuentren por ese tema."
+            },
+            {
+                "q": "¿Pongo emojis en la bio?",
+                "a": "Pocos y con sentido, para separar ideas o marcar el contacto. Muchos emojis hacen la bio más difícil de leer."
+            }
+        ]
+    },
+    "prompt-para-animar-un-logo-con-ia-intro-de-pocos-segundos-para-videos-y-redes": {
+        "answer": "Sube tu logo en PNG sobre fondo liso a un generador de vídeo que parta de una imagen, como Veo en Gemini o Flow, Kling o Runway, y pide una animación de 4 a 8 segundos que acabe con el logo exacto y quieto. Si tiene texto, anima solo el símbolo y añade el nombre en un editor de vídeo.",
+        "steps": [
+            "Prepara el logo en PNG grande, centrado y sobre un fondo de un solo color.",
+            "Abre un generador de vídeo que acepte una imagen de partida y súbelo.",
+            "Pega la versión en inglés del prompt de esta ficha con la duración, el formato y el estilo.",
+            "Revisa que las letras y los colores no hayan cambiado y que el final sea el logo quieto.",
+            "Si el texto sale mal, anima solo el símbolo y añade el nombre en CapCut o Canva."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo animar un logo con IA?",
+                "a": "Sube el logo a un generador de vídeo que admita una imagen de partida y pide una animación corta que acabe con el logo exacto y quieto. Prohíbe cambiar letras, colores y forma."
+            },
+            {
+                "q": "¿Se puede animar un logo con Gemini?",
+                "a": "Gemini puede generar vídeo a partir de una imagen con Veo, según tu plan y tu país. También puedes usar Flow, de Google, u otros generadores como Kling o Runway."
+            },
+            {
+                "q": "¿Por qué la IA deforma las letras de mi logo?",
+                "a": "Los generadores de vídeo redibujan cada fotograma y las letras son lo que peor mantienen. Anima solo el símbolo y añade el texto después en un editor de vídeo."
+            },
+            {
+                "q": "¿Puedo sacar la animación con fondo transparente?",
+                "a": "Normalmente no: estos generadores dan vídeo con fondo. Elige un fondo liso del color de tus vídeos o de tu marca."
+            },
+            {
+                "q": "¿Cuánto debe durar la intro de un logo?",
+                "a": "Entre 3 y 8 segundos. En Reels y TikTok, cuanto más corta mejor, porque la gente pasa de vídeo en los primeros segundos."
+            }
+        ]
+    },
+    "prompt-para-mejorar-o-modernizar-un-logo-con-ia-sin-perder-su-esencia": {
+        "answer": "Sube tu logo a ChatGPT o Gemini, di qué quieres mantener y qué no te gusta, y pide primero un diagnóstico y luego tres propuestas: un retoque ligero, una actualización y una versión simplificada. Pide colores planos y el nombre escrito exactamente.",
+        "steps": [
+            "Ten a mano el logo actual en la mejor calidad que tengas.",
+            "Pega el prompt de esta ficha en ChatGPT o Gemini con la imagen, lo que se mantiene y lo que falla.",
+            "Lee el diagnóstico antes de mirar las propuestas.",
+            "Elige una propuesta y pide la versión en una tinta y el icono para redes.",
+            "Vectoriza la versión final o pásasela a un diseñador para los usos impresos."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo mejorar un logo con IA?",
+                "a": "Sube el logo a ChatGPT o Gemini, explica qué quieres mantener y qué falla, y pide un diagnóstico y tres propuestas de distinta intensidad. Así eliges cuánto cambiar sin perder lo reconocible."
+            },
+            {
+                "q": "¿La IA puede modernizar un logo sin cambiarlo del todo?",
+                "a": "Sí, si le dices qué elementos son intocables. La propuesta de retoque ligero mantiene la forma y el símbolo y cambia solo detalles como la letra o el grosor."
+            },
+            {
+                "q": "¿Y si mi logo solo se ve pixelado?",
+                "a": "Entonces no necesitas rediseñarlo: usa la ficha para arreglar un logo pixelado o borroso, que lo redibuja nítido sin cambiar el diseño."
+            },
+            {
+                "q": "¿Me da el logo en vectorial?",
+                "a": "No: ChatGPT y Gemini generan imágenes. Para rótulos e imprenta tienes que vectorizarlo o encargárselo a un diseñador."
+            },
+            {
+                "q": "¿Puedo registrar un logo hecho con IA?",
+                "a": "Depende de cada caso y de cuánto hayas intervenido en el diseño. Antes de registrarlo o usarlo en grande, comprueba que no se parece a otra marca y consulta a un profesional."
+            }
+        ]
+    },
+    "prompt-para-encontrar-ideas-de-negocio-con-chatgpt-segun-lo-que-sabes-hacer-tu-tiempo-y-tu-dinero": {
+        "answer": "Dale a ChatGPT lo que sabes hacer, el tiempo y el dinero que puedes poner, dónde estás y qué descartas, y pide 8 ideas con lo que costaría empezar, el mayor riesgo y una prueba barata para comprobar en dos semanas si alguien paga. Prohíbele promesas de ingresos.",
+        "steps": [
+            "Apunta tus habilidades, tu tiempo libre y el dinero que puedes arriesgar.",
+            "Pega el prompt de esta ficha en ChatGPT, Gemini o Claude y responde a sus preguntas.",
+            "Quédate con dos ideas usando la tabla comparativa.",
+            "Haz la prueba barata de la primera durante dos semanas.",
+            "Antes de invertir, pásala por una crítica sincera y consulta a una gestoría."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo encontrar ideas de negocio con ChatGPT?",
+                "a": "Dale tus habilidades, el tiempo y el dinero que tienes y lo que descartas, y pide ideas con coste de arranque, riesgo y una prueba barata para cada una. Sin esos datos solo te dará ideas genéricas."
+            },
+            {
+                "q": "¿Qué negocio puedo empezar con poco dinero?",
+                "a": "Los servicios basados en lo que ya sabes hacer suelen ser los más baratos de empezar. Indica en el prompt el dinero que puedes arriesgar y la IA descartará lo que no encaje."
+            },
+            {
+                "q": "¿Cómo sé si una idea de negocio funciona?",
+                "a": "Consigue que alguien pague antes de invertir. Cada idea del prompt incluye una prueba de dos semanas para comprobarlo; después pásala por una crítica sincera."
+            },
+            {
+                "q": "¿La IA puede decirme cuánto voy a ganar?",
+                "a": "No con fiabilidad: no conoce tu mercado ni tu competencia. Toma las cifras como orientativas y compruébalas con clientes reales."
+            },
+            {
+                "q": "¿Tengo que darme de alta como autónomo?",
+                "a": "Depende de la actividad, de lo que factures y de si es habitual. La IA te avisará de que puede hacer falta, pero confírmalo con una gestoría."
+            }
+        ]
+    },
+    "prompt-para-dar-a-conocer-tu-negocio-local-con-chatgpt-plan-de-30-dias-con-poco-presupuesto": {
+        "answer": "Dile a ChatGPT qué negocio tienes, dónde, a qué clientes quieres llegar, qué te diferencia, tu presupuesto y tu tiempo, y pide un plan de 4 semanas con tareas cortas y los textos ya escritos: ficha de Google, redes, WhatsApp, colaboraciones y cartel. Prohíbele reseñas falsas y compra de seguidores.",
+        "steps": [
+            "Apunta qué te diferencia, a quién quieres llegar y cuánto puedes gastar este mes.",
+            "Pega el prompt de esta ficha en ChatGPT, Gemini o Claude con esos datos.",
+            "Empieza por las 3 acciones que el plan pone primero.",
+            "Usa los textos que te da y ajústalos con tus palabras.",
+            "Cada semana apunta cuántos clientes nuevos llegan y cómo te conocieron."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo dar a conocer un negocio local con poco dinero?",
+                "a": "Cuida la ficha de Google, pide reseñas a clientes contentos, colabora con otros negocios del barrio y publica con regularidad. Pide a la IA un plan de 30 días ajustado a tu presupuesto y tu tiempo, con los textos escritos."
+            },
+            {
+                "q": "¿Qué es lo primero que debe hacer un negocio local?",
+                "a": "Tener completa y al día la ficha de Google (Perfil de Empresa): horario, fotos, teléfono y reseñas. Es lo que ve casi todo el que te busca en el móvil."
+            },
+            {
+                "q": "¿Puedo pedir a la IA que escriba reseñas para mi negocio?",
+                "a": "No: publicar reseñas falsas engaña a los clientes, va contra las normas de Google y puede ser sancionable. Pide en cambio cómo pedir reseñas reales a tus clientes."
+            },
+            {
+                "q": "¿Funciona WhatsApp para promocionar un negocio?",
+                "a": "Sí, con clientes que te han dado su número y aceptan recibir mensajes. Pide a la IA mensajes cortos y espaciados para no resultar pesado."
+            },
+            {
+                "q": "¿Cómo sé si el plan funciona?",
+                "a": "Pregunta a cada cliente nuevo cómo te conoció y apúntalo, junto con llamadas y reservas. Al cabo de un mes sabrás qué acción trae clientes y cuál dejar."
+            }
+        ]
     }
 }
