@@ -118,4 +118,37 @@ class SkillActionsTest extends TestCase
                 ->has('guides', 2)
                 ->where('guides', fn ($guides) => ! collect($guides)->contains('slug', 'borrar-personas-de-una-foto-con-ia')));
     }
+
+    public function test_la_guia_enlaza_primero_las_fichas_de_su_tema_aunque_sean_de_otra_profesion(): void
+    {
+        $diseno = Profession::factory()->create(['slug' => 'diseno']);
+        $freelancers = Profession::factory()->create(['slug' => 'freelancers']);
+
+        // La guía del menú de Navidad busca «planific» en autónomos; su
+        // ficha es de diseño y no tiene votos.
+        $menu = Skill::factory()->for($diseno)->create(['title' => 'Prompt para hacer el menú de Navidad con ChatGPT', 'vote_score' => 0]);
+        foreach (range(1, 6) as $i) {
+            Skill::factory()->for($freelancers)->create(['title' => "Planificar la semana {$i}", 'vote_score' => 50]);
+        }
+
+        // borrar-personas-de-una-foto busca en diseño y marketing: las dos
+        // fichas de autónomos solo pueden entrar por su tema. «Quitar» vale
+        // por «borrar»; «unir a dos personas en una foto» no es de la guía.
+        $quitar = Skill::factory()->for($freelancers)->create(['title' => 'Prompt para quitar personas de una foto con ChatGPT', 'vote_score' => 0]);
+        $unir = Skill::factory()->for($freelancers)->create(['title' => 'Prompt para unir a dos personas en una foto con IA', 'vote_score' => 90]);
+
+        $this->assertSame($menu->slug, RelatedContent::skillsForGuide('menu-de-navidad-con-ia')[0]['slug']);
+        $this->assertNotContains($menu->slug, array_column(RelatedContent::skillsForGuide('menu-semanal-con-ia'), 'slug'));
+
+        $borrar = array_column(RelatedContent::skillsForGuide('borrar-personas-de-una-foto-con-ia'), 'slug');
+        $this->assertSame($quitar->slug, $borrar[0]);
+        $this->assertNotContains($unir->slug, $borrar);
+
+        // La guía más concreta se queda la ficha.
+        $youtube = Skill::factory()->for($freelancers)->create(['title' => 'Prompt para resumir un vídeo de YouTube con Gemini', 'vote_score' => 0]);
+        $this->assertSame($youtube->slug, RelatedContent::skillsForGuide('resumir-videos-de-youtube-con-ia')[0]['slug']);
+        $this->assertNotContains($youtube->slug, array_column(RelatedContent::skillsForGuide('crear-videos-con-ia'), 'slug'));
+
+        $this->get(route('guides.show', 'menu-de-navidad-con-ia'))->assertOk()->assertSee($menu->title);
+    }
 }

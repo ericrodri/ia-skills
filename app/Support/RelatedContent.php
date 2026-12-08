@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\Skill;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -291,19 +292,25 @@ class RelatedContent
     {
         [$professions, $term] = self::GUIDES[$guideSlug] ?? [[], null];
 
-        return Cache::remember("related.guide-skills.{$guideSlug}", now()->addHours(self::CACHE_HOURS), function () use ($professions, $term, $limit) {
+        return Cache::remember("related.guide-skills.v2.{$guideSlug}", now()->addHours(self::CACHE_HOURS), function () use ($guideSlug, $professions, $term, $limit) {
             $base = fn () => Skill::published()
                 ->with('profession:id,name,slug')
                 ->when($professions !== [], fn ($q) => $q->whereHas('profession', fn ($p) => $p->whereIn('slug', $professions)));
 
-            $matches = collect();
+            // Las guías genéricas (sin término) no tienen fichas propias:
+            // «aprender IA desde cero» no es la guía de «aprender un idioma
+            // desde cero».
+            $matches = $term === null ? collect() : self::promptsForGuide($guideSlug)->take($limit);
 
-            if ($term !== null) {
-                $matches = $base()
-                    ->where(fn ($q) => self::whereContains($q, $term))
-                    ->orderByDesc('vote_score')
-                    ->limit($limit)
-                    ->get();
+            if ($term !== null && $matches->count() < $limit) {
+                $matches = $matches->concat(
+                    $base()
+                        ->whereNotIn('id', $matches->pluck('id'))
+                        ->where(fn ($q) => self::whereContains($q, $term))
+                        ->orderByDesc('vote_score')
+                        ->limit($limit - $matches->count())
+                        ->get()
+                );
             }
 
             if ($matches->count() < $limit) {
@@ -325,6 +332,82 @@ class RelatedContent
             ])->values()->all();
         });
     }
+
+    /**
+     * Fichas «Prompt para…» que tratan justo de lo que trata una guía, de
+     * cualquier profesión. El término de GUIDES busca en las profesiones de
+     * la guía y se queda corto con estas fichas, repartidas entre diseño,
+     * autónomos y marketing: la guía del menú de Navidad buscaba «planific»
+     * en autónomos y no enlazaba la ficha del menú de Navidad, que es de
+     * diseño.
+     *
+     * Una ficha es de la guía si su título contiene todas las palabras del
+     * slug de la guía (sinónimos incluidos: «quitar personas de una foto» es
+     * de borrar-personas-de-una-foto; «unir a dos personas en una foto», no).
+     * Con más de tres palabras basta con tres cuartas partes, siempre que
+     * esté la más rara. Primero las que comparten más palabras y, a
+     * igualdad, las más votadas.
+     *
+     * @return Collection<int, Skill>
+     */
+    private static function promptsForGuide(string $guideSlug): Collection
+    {
+        $index = self::guideSlugStems();
+        $stems = $index[$guideSlug] ?? [];
+
+        if ($stems === []) {
+            return collect();
+        }
+
+        $frequency = array_count_values(array_merge(...array_values($index)));
+        $rarest = min(array_map(fn (string $w) => $frequency[$w], $stems));
+
+        // «foto» o «vídeo» solas no dicen el tema: crear-imagenes-con-ia
+        // se quedaría con cualquier ficha de fotos.
+        if ($rarest > 5) {
+            return collect();
+        }
+
+        $required = array_filter($stems, fn (string $w) => $frequency[$w] === $rarest);
+        $needed = count($stems) <= 3 ? count($stems) : (int) ceil(count($stems) * 3 / 4);
+
+        // Si la ficha encaja en una guía más concreta, es de esa: «resumir un
+        // vídeo de YouTube» va en resumir-videos-de-youtube, no en
+        // crear-videos.
+        $narrower = array_filter(
+            $index,
+            fn (array $s, string $slug) => $slug !== $guideSlug && count($s) > count($stems) && array_diff($stems, $s) === [],
+            ARRAY_FILTER_USE_BOTH,
+        );
+
+        return Skill::published()
+            ->with('profession:id,name,slug')
+            ->where('title', 'like', 'Prompt %')
+            ->get(['id', 'slug', 'title', 'description', 'vote_score', 'profession_id'])
+            ->map(fn (Skill $skill) => ['skill' => $skill, 'words' => self::keywords($skill->title)])
+            ->filter(fn (array $c) => array_diff($required, $c['words']) === []
+                && count(array_intersect($stems, $c['words'])) >= $needed
+                && ! collect($narrower)->contains(fn (array $s) => array_diff($s, $c['words']) === []))
+            ->map(fn (array $c) => ['skill' => $c['skill'], 'shared' => count(array_intersect($stems, $c['words']))])
+            ->sort(fn (array $a, array $b) => [$b['shared'], $b['skill']->vote_score] <=> [$a['shared'], $a['skill']->vote_score])
+            ->pluck('skill')
+            ->values();
+    }
+
+    /**
+     * Palabras del slug de cada guía, calculadas una vez por petición.
+     *
+     * @return array<string, array<int, string>>
+     */
+    private static function guideSlugStems(): array
+    {
+        return self::$guideSlugStems ??= collect(Guides::all())
+            ->mapWithKeys(fn (array $g) => [$g['slug'] => self::keywords(str_replace('-', ' ', $g['slug']))])
+            ->all();
+    }
+
+    /** @var array<string, array<int, string>>|null */
+    private static ?array $guideSlugStems = null;
 
     /**
      * Vecinas de una ficha dentro de su profesión.
@@ -374,6 +457,7 @@ class RelatedContent
     private const SYNONYMS = [
         'quitar' => 'borrar', 'eliminar' => 'borrar',
         'imagen' => 'foto', 'fotografia' => 'foto',
+        'decoracion' => 'decorar',
     ];
 
     /**
