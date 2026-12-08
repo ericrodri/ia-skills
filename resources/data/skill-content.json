@@ -3315,5 +3315,133 @@
                 "a": "Pregunta a cada cliente nuevo cómo te conoció y apúntalo, junto con llamadas y reservas. Al cabo de un mes sabrás qué acción trae clientes y cuál dejar."
             }
         ]
+    },
+    "prompt-para-hacer-fotos-de-embarazo-con-ia-a-partir-de-tu-foto-sesion-premama-sin-que-cambie-tu-cara": {
+        "answer": "Sube a Gemini o ChatGPT una foto nítida en la que se vean tu cara y la tripa, y pide una foto de sesión premamá con el escenario, la ropa y la pose que quieras. Prohíbe cambiar la cara, el pelo y el tamaño de la tripa, y pide aspecto de foto real.",
+        "steps": [
+            "Elige una foto nítida, con buena luz, en la que se vean tu cara y la tripa.",
+            "Si salen tu pareja o tus hijos, prepara una foto de cada uno.",
+            "Pega el prompt de esta ficha en Gemini o ChatGPT con las fotos y elige escenario, ropa y pose.",
+            "Compara el resultado con tu foto: cara, pelo y tripa deben ser los tuyos.",
+            "Pide más poses con la misma ropa y luz si quieres una serie."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo hacer fotos de embarazo con IA?",
+                "a": "Sube una foto tuya a Gemini o ChatGPT y pide una foto de sesión premamá con el escenario, la ropa y la pose que quieras. La clave es prohibir que cambie tu cara y el tamaño de la tripa."
+            },
+            {
+                "q": "¿Puedo salir con mi pareja o mis hijos?",
+                "a": "Sí. Sube una foto de cada persona y pide que cada una conserve su cara. Con más de tres personas es más fácil que la IA mezcle rasgos: revisa cada cara."
+            },
+            {
+                "q": "¿Gemini o ChatGPT para fotos premamá?",
+                "a": "Los dos sirven. Gemini (Nano Banana) suele respetar mejor la cara al editar una foto; si uno no la respeta, prueba con el otro y con la versión en inglés del prompt."
+            },
+            {
+                "q": "¿Puedo hacer el anuncio del embarazo?",
+                "a": "Sí: usa la variante del anuncio para añadir una pizarra o unos zapatitos con el texto y la fecha. Revisa que el texto esté escrito letra a letra como lo pediste."
+            },
+            {
+                "q": "¿Es seguro subir fotos de mi embarazo a la IA?",
+                "a": "Las fotos quedan en tu cuenta del servicio según su política de privacidad. Si no quieres que se usen para entrenar, revisa la configuración de privacidad de Gemini o ChatGPT antes de subirlas."
+            }
+        ]
+    },
+    "prompt-para-ver-tu-casa-con-decoracion-navidena-con-ia-a-partir-de-una-foto-salon-mesa-o-entrada": {
+        "answer": "Haz una foto de tu salón, tu mesa o tu entrada y súbela a Gemini o ChatGPT pidiendo la misma habitación con decoración navideña en el estilo que quieras, sin cambiar los muebles. Después pide la lista de la compra con cantidades y un presupuesto aproximado.",
+        "steps": [
+            "Haz una foto del espacio de frente, con buena luz y sin mucho desorden.",
+            "Pega el prompt de esta ficha en Gemini o ChatGPT con la foto y elige el estilo.",
+            "Comprueba que los muebles, las paredes y el encuadre son los de tu casa.",
+            "Pide tres estilos si dudas y quédate con uno.",
+            "Compra con la lista y el presupuesto que te da, y haz a mano lo que puedas."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo ver mi casa decorada de Navidad con IA?",
+                "a": "Sube una foto de la habitación a Gemini o ChatGPT y pide la misma habitación con decoración navideña en un estilo concreto, sin cambiar los muebles. Pide después la lista de lo que hay que comprar."
+            },
+            {
+                "q": "¿Qué IA sirve para decorar una habitación a partir de una foto?",
+                "a": "Gemini (Nano Banana) y ChatGPT editan fotos de habitaciones. Gemini suele respetar mejor la habitación original; si uno cambia los muebles, prueba con el otro."
+            },
+            {
+                "q": "¿Puedo decorar la mesa de Nochebuena con IA?",
+                "a": "Sí: haz una foto de la mesa y usa la variante de la mesa de Nochebuena, con el número de comensales. Te dará la imagen y la lista de mantel, vajilla y centro de mesa."
+            },
+            {
+                "q": "¿Sirve para el escaparate de mi negocio?",
+                "a": "Sí. Indica el producto que debe verse y el texto que quieres poner, y pide que deje sitio para él. Añade el texto después en un editor si la IA lo escribe mal."
+            },
+            {
+                "q": "¿Los precios que da son fiables?",
+                "a": "Son orientativos: la IA no conoce los precios de tu tienda. Úsalos para no pasarte del presupuesto y compara antes de comprar."
+            }
+        ]
+    },
+    "prompt-para-hacer-un-trivial-con-chatgpt-preguntas-personalizadas-para-jugar-en-familia-con-amigos-o-en-clase": {
+        "answer": "Dile a ChatGPT la ocasión, quién juega, las categorías y la dificultad, y pide preguntas con cuatro opciones, la respuesta aparte, un dato curioso y unas reglas sencillas. Para preguntas sobre tu familia, dale tú los datos y prohíbele inventarlos.",
+        "steps": [
+            "Elige categorías y, si hay una de la familia o el grupo, apunta anécdotas reales.",
+            "Pega el prompt de esta ficha en ChatGPT, Gemini o Claude con esos datos.",
+            "Revisa las respuestas que te parezcan dudosas antes de jugar.",
+            "Imprímelo como tarjetas o pide la versión para jugar en el navegador.",
+            "Juega con las reglas que te propone y guarda la ronda final para el final."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo hacer un trivial con ChatGPT?",
+                "a": "Dile la ocasión, la edad de los jugadores, las categorías, el número de preguntas y la dificultad, y pide preguntas con cuatro opciones y la respuesta aparte. Pide que solo use preguntas con respuesta comprobable."
+            },
+            {
+                "q": "¿Puede hacer preguntas sobre mi familia?",
+                "a": "Sí, si le das tú los datos: anécdotas, fechas o gustos que conozcáis todos. Pídele que no invente nada y que no haga preguntas que puedan molestar."
+            },
+            {
+                "q": "¿Las respuestas del trivial son fiables?",
+                "a": "En general sí, pero la IA falla a veces con fechas, cifras y récords. Pide que marque las respuestas dudosas y compruébalas antes de jugar."
+            },
+            {
+                "q": "¿Se puede jugar desde el móvil?",
+                "a": "Sí: usa la variante del navegador y la IA te dará un archivo HTML con preguntas, botones y marcador. Ábrelo en el móvil o en la tele con el navegador."
+            },
+            {
+                "q": "¿Sirve para repasar en clase?",
+                "a": "Sí. Pon como categoría el tema de clase y la edad de los alumnos, y pide preguntas basadas en el temario que le pegues."
+            }
+        ]
+    },
+    "prompt-para-contestar-un-mensaje-dificil-con-chatgpt-whatsapp-correo-o-redes-sin-arrepentirte-despues": {
+        "answer": "Pega en ChatGPT el mensaje recibido, sin nombres ni teléfonos, y explica quién lo manda, qué ha pasado y qué quieres conseguir. Pide tres respuestas de distinto tono, lo que conviene no decir y si es mejor llamar o esperar. Léela tú antes de enviarla.",
+        "steps": [
+            "Copia el mensaje y quita nombres completos, teléfonos y direcciones.",
+            "Pega el prompt de esta ficha en ChatGPT, Gemini o Claude con el contexto y lo que quieres conseguir.",
+            "Elige una de las tres respuestas y cámbiala para que suene a ti.",
+            "Si estás enfadado, espera un rato antes de enviarla.",
+            "Si hay amenazas o un conflicto legal, guarda los mensajes y consulta antes de responder."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo responder un mensaje difícil con ChatGPT?",
+                "a": "Pega el mensaje sin datos personales, explica quién lo manda, qué ha pasado y qué quieres conseguir, y pide varias respuestas de distinto tono. Elige una y cámbiala para que suene a ti."
+            },
+            {
+                "q": "¿Cómo contestar un mensaje sin parecer borde?",
+                "a": "Pide a la IA una versión firme pero educada: reconoce lo que dice la otra persona, deja claro tu punto en la primera frase y propone un siguiente paso, sin ironía ni reproches."
+            },
+            {
+                "q": "¿Puede ayudarme a decir que no?",
+                "a": "Sí. Usa la variante de decir que no: la IA te propone una negativa clara sin excusas falsas y cuidando la relación."
+            },
+            {
+                "q": "¿Es seguro pegar un WhatsApp en ChatGPT?",
+                "a": "Quita antes los nombres completos, teléfonos y direcciones, porque son datos de otra persona. Con el texto del mensaje y el contexto es suficiente."
+            },
+            {
+                "q": "¿Y si el mensaje es una reseña negativa de mi negocio?",
+                "a": "Usa la variante de comentario público: la respuesta debe pensar en quien la lea después. Agradece, reconoce lo que sea cierto y ofrece resolverlo en privado."
+            }
+        ]
     }
 }
