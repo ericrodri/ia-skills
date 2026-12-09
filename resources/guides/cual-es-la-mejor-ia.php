@@ -4,7 +4,9 @@ return [
     'title' => '¿Cuál es la mejor IA en 2026? Comparativa según lo que necesitas',
     'navTitle' => 'Cuál es la mejor IA',
     'seoTitle' => '¿Cuál es la mejor IA? Las mejores IA de 2026 por uso',
-    'description' => 'ChatGPT, Gemini, Claude, Copilot o Perplexity, y las mejores IA para imágenes, vídeo, voz y música: cuál elegir según lo que necesitas, con precios.',
+    // «cual es la mejor ia»: 3.844 impresiones, puesto 8,2 y 0,3 % de CTR en 28 días
+    // a 08-12-2026. La descripción da ya la respuesta en el resultado de Google.
+    'description' => 'Respuesta corta: ChatGPT o Gemini para empezar gratis, Claude si escribes mucho y Perplexity para buscar con fuentes. La mejor IA por tarea, con precios.',
     'excerpt' => 'Preguntar cuál es la mejor IA es como preguntar cuál es el mejor coche: depende de para qué. Esta guía te dice qué asistente encaja con cada tarea y cómo comprobarlo tú mismo en media hora.',
     'category' => 'Herramientas',
     'published' => '2026-10-04',

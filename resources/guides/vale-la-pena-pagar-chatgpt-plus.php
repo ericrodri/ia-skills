@@ -9,8 +9,8 @@ return [
     'category' => 'Herramientas',
     'published' => '2026-10-04',
     'updated' => '2026-11-18',
-    'readingMinutes' => 7,
-    'words' => 1211,
+    'readingMinutes' => 8,
+    'words' => 1281,
     'about' => 'Planes de pago de asistentes de inteligencia artificial: ChatGPT Plus, Gemini y Claude',
     'related' => ['cual-es-la-mejor-ia', 'herramientas-de-ia-gratis', 'medir-si-la-ia-ahorra-tiempo', 'como-usar-chatgpt', 'claude-vs-chatgpt-para-trabajar', 'chatgpt-vs-gemini'],
     'toc' => [

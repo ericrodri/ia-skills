@@ -9,13 +9,14 @@ return [
     'excerpt' => 'Gemini contesta con texto, dice que no puede ayudarte con eso o te devuelve a otra persona en lugar de tu foto. Son tres problemas distintos, y cada uno tiene su arreglo.',
     'category' => 'Herramientas',
     'published' => '2026-11-03',
-    'updated' => '2026-11-03',
-    'readingMinutes' => 9,
-    'words' => 1489,
+    'updated' => '2026-12-09',
+    'readingMinutes' => 11,
+    'words' => 1814,
     'about' => 'Problemas al crear y editar imágenes con Gemini y cómo resolverlos',
     'related' => ['como-usar-gemini', 'editar-fotos-con-ia', 'prompts-para-editar-fotos-con-ia', 'crear-imagenes-con-ia', 'chatgpt-no-funciona', 'chatgpt-vs-gemini'],
     'toc' => [
         'sintomas' => 'Qué te pasa exactamente',
+        'mensajes' => 'Los mensajes de Gemini y qué significan',
         'texto' => 'Contesta con texto en lugar de hacer la imagen',
         'cuenta' => 'Tu cuenta no tiene la función',
         'limite' => 'Has llegado al límite del día',
@@ -25,6 +26,8 @@ return [
     ],
     'faq' => [
         '¿Por qué Gemini no me genera imágenes?' => 'Las causas más habituales son cuatro: no ha entendido que querías una imagen y contesta con texto; tu cuenta no tiene la función, por ejemplo una cuenta de empresa o de centro educativo en la que el administrador la ha desactivado, o una cuenta sin sesión iniciada; has agotado las imágenes del día de tu plan; o la petición choca con sus normas de uso. Empieza por pedirlo de forma explícita, «crea una imagen de…», y comprueba que has iniciado sesión con tu cuenta personal.',
+        // Se busca el aviso literal (24 impresiones, puesto 10 a 08-12-2026).
+        '¿Qué significa «debido a intereses de proveedores de contenido de terceros» en Gemini?' => 'Google no lo detalla, pero suele salir cuando la imagen pedida se parece demasiado a algo que pertenece a otros, como un personaje de película o videojuego, una marca, el estilo reconocible de un estudio o una persona famosa. Repetir la petición no sirve: quita esos nombres, describe algo propio y, si subiste una imagen con un logotipo o un personaje, prueba sin ella.',
         '¿Por qué Gemini no me deja editar fotos?' => 'Gemini edita fotos que subes, pero tiene más restricciones que al crear imágenes desde cero: rechaza modificar fotos de menores, de personas famosas o cambios que puedan usarse para suplantar o desnudar a alguien. Las cuentas de menores de edad también tienen la edición limitada. Si la foto es tuya y el cambio es inocente, reformula la petición describiendo el cambio concreto en lugar de pedir que transforme a la persona.',
         '¿Cómo hago que Gemini no cambie la cara al editar una foto?' => 'Dile de forma explícita qué no puede tocar: «mantén exactamente la cara, los rasgos, la expresión y el peinado de la persona; cambia solo el fondo». Pide un solo cambio cada vez, porque cada edición encadenada se aleja un poco más del original, y si la cara empieza a cambiar vuelve a subir la foto original en lugar de seguir editando el resultado.',
         '¿Cuántas imágenes puedo crear gratis con Gemini?' => 'El plan gratuito tiene un número limitado de imágenes al día, que Google ajusta según la demanda y el modelo que uses, así que no hay una cifra fija. Los planes de pago amplían bastante ese límite y dan acceso al modelo de imagen más avanzado. Cuando llegas al tope, Gemini te avisa y el contador se renueva al cabo de unas horas.',
@@ -54,6 +57,17 @@ return [
     </tbody>
 </table>
 </figure>
+
+<h2 id="mensajes">Los mensajes de Gemini y qué significan</h2>
+
+<p>Si Gemini te ha dado un aviso concreto, búscalo aquí:</p>
+
+<ul>
+    <li><strong>«No puedo generar la imagen que solicitaste en este momento debido a intereses de proveedores de contenido de terceros».</strong> Google no detalla cuándo sale, pero por la redacción y por lo que cuentan quienes lo reciben, aparece cuando la petición se parece demasiado a algo que pertenece a otros: un personaje de película o videojuego, una marca, el estilo reconocible de un estudio o una persona famosa. Repetir la misma petición no sirve. Pide algo propio: quita el nombre del personaje, la marca o el estudio, y si has subido una imagen con un logotipo o un personaje, prueba sin ella. Más en <a href="#rechaza">dice que no puede ayudarte</a>.</li>
+    <li><strong>«¿Has iniciado sesión?» o «… no esté disponible en tu ubicación».</strong> Es un problema de cuenta, no de la petición: no has iniciado sesión, la cuenta es de empresa, de centro educativo o de un menor y tiene la función limitada, o la función aún no ha llegado a tu país. Lo tienes en <a href="#cuenta">tu cuenta no tiene la función</a>.</li>
+    <li><strong>Aviso de que has llegado al límite.</strong> Has gastado las imágenes del día de tu plan; se renueva al cabo de unas horas. Ver <a href="#limite">el límite del día</a>.</li>
+    <li><strong>«No puedo ayudarte con eso» al subir una foto.</strong> La edición choca con sus normas, casi siempre por menores, personas reconocibles o cambios que pueden servir para suplantar a alguien. Ver <a href="#rechaza">qué rechaza y cómo reformularlo</a>.</li>
+</ul>
 
 <h2 id="texto">Contesta con texto en lugar de hacer la imagen</h2>
 

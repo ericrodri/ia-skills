@@ -10,15 +10,16 @@ return [
     'excerpt' => 'Los dos cuestan lo mismo y responden a un nivel parecido. La diferencia está en lo que los rodea: tu correo, tus documentos y las herramientas que ya usas. Así se decide sin perder el tiempo.',
     'category' => 'Herramientas',
     'published' => '2026-10-02',
-    'updated' => '2026-11-01',
-    'readingMinutes' => 7,
-    'words' => 1143,
+    'updated' => '2026-12-09',
+    'readingMinutes' => 8,
+    'words' => 1398,
     'about' => 'Comparativa práctica entre los asistentes de inteligencia artificial ChatGPT y Gemini',
     'related' => ['cual-es-la-mejor-ia', 'vale-la-pena-pagar-chatgpt-plus', 'como-usar-chatgpt', 'como-usar-gemini', 'claude-vs-chatgpt-para-trabajar', 'herramientas-de-ia-gratis', 'microsoft-365-copilot-en-el-trabajo', 'como-usar-grok'],
     'toc' => [
         'resumen' => 'La respuesta corta',
         'ecosistema' => 'Lo que de verdad decide: dónde trabajas',
         'por-tarea' => 'Tarea por tarea',
+        'chat-o-tarea' => 'Chat o Tarea en Gemini',
         'gratis' => 'Plan gratuito y precio',
         'datos' => 'Privacidad en el trabajo',
         'decidir' => 'Una prueba de una semana para decidir',
@@ -27,6 +28,8 @@ return [
         '¿Qué es mejor, ChatGPT o Gemini?' => 'Ninguno gana en todo. ChatGPT suele ser más cómodo para redactar, conversar por voz y crear asistentes personalizados, y tiene más integraciones con herramientas de terceros. Gemini destaca en búsqueda con información reciente, en documentos muy largos y en su integración con Gmail, Drive y el resto de Google. Elige según dónde trabajas.',
         '¿Gemini es gratis?' => 'Sí, tiene un plan gratuito generoso que incluye conversación, búsqueda e imágenes con límites. El plan de pago, dentro de Google One, añade modelos más capaces, más uso, Gemini en Gmail y Docs y almacenamiento en la nube.',
         '¿Cuánto cuestan ChatGPT y Gemini?' => 'En España, ChatGPT Plus cuesta unos 23 euros al mes y Google AI Pro, unos 22. Ambos tienen una opción más barata con menos funciones (ChatGPT Go, unos 8 euros; Google AI Plus, unos 5) y otra muy superior para uso intensivo. Para empresas, Gemini viene incluido en muchos planes de Google Workspace, y ChatGPT tiene planes Business y Enterprise.',
+        // «diferencia entre chat y tarea en gemini»: ~80 impresiones y 0 clics, puesto 8-9, a 08-12-2026.
+        '¿Qué diferencia hay entre Chat y Tarea en Gemini?' => 'Chat es la conversación normal: preguntas y responde. Tarea es el agente antes llamado Spark: recibe un encargo de varios pasos, lo hace por su cuenta entre varias aplicaciones aunque cierres Gemini y se puede programar para que se repita. A principios de diciembre de 2026 no está disponible en España ni en el resto del Espacio Económico Europeo.',
         '¿Puedo usar los dos a la vez?' => 'Sí, y es lo que hace mucha gente: el gratuito de uno y el de pago del otro. Lo que no compensa es pagar los dos sin una razón concreta. Los prompts que escribas funcionan en ambos con pocos cambios.',
         '¿Cuál es mejor para estudiantes?' => 'Para estudiar con apuntes y documentos largos, Gemini y su herramienta de cuadernos tienen ventaja, y Google suele ofrecer promociones para estudiantes. Para practicar idiomas por voz o pedir explicaciones paso a paso, ChatGPT funciona muy bien. En ambos casos, revisa lo que digan antes de entregarlo.',
     ],
@@ -64,6 +67,19 @@ return [
 <p><strong>Voz.</strong> El modo de voz de ChatGPT es de los más naturales para conversar, practicar idiomas o pensar en voz alta. Gemini Live está a la par en el móvil Android, donde además puede ver lo que enseñas con la cámara.</p>
 
 <p><strong>Investigación a fondo.</strong> Los dos tienen un modo que lee decenas de páginas y entrega un informe. Cómo sacarles partido está en <a href="/guias/investigar-con-ia-deep-research">investigar con IA</a>.</p>
+
+<h2 id="chat-o-tarea">Chat o Tarea en Gemini: qué cambia</h2>
+
+<p>En algunos países, Gemini muestra dos modos junto al cuadro de texto: <strong>Chat</strong> y <strong>Tarea</strong>. Tarea es el agente que Google presentó como Spark y que en octubre de 2026 cambió de nombre al integrarse en el chat.</p>
+
+<ul>
+    <li><strong>Chat</strong> es la conversación de siempre: preguntas, responde y termina ahí. Si cierras la aplicación, no sigue trabajando.</li>
+    <li><strong>Tarea</strong> recibe un encargo de varios pasos (buscar en tu correo, comparar ofertas, rellenar una hoja, preparar un resumen cada mañana) y lo hace por su cuenta, entre varias aplicaciones, aunque bloquees el móvil o cierres el ordenador. Se puede programar para que se repita.</li>
+</ul>
+
+<p>Para que Tarea funcione tienes que darle acceso a las aplicaciones y los datos que necesita cada encargo, así que conviene revisar qué permites antes de usarlo con el correo del trabajo.</p>
+
+<p><strong>Disponibilidad en España:</strong> a principios de diciembre de 2026, Tarea no está disponible en el Espacio Económico Europeo, España incluida, ni siquiera pagando, y Google no ha dado fecha. Si no ves el selector, no es un fallo de tu cuenta: es que aún no ha llegado.</p>
 
 <h2 id="gratis">Plan gratuito y precio</h2>
 
