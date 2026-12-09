@@ -12,7 +12,8 @@ class ApiController extends Controller
     {
         $token = $request->query('api_key') ?? $request->bearerToken();
 
-        if (! $token) {
+        // ?api_key[]=x llega como lista: sin esto, findByApiToken(string) daba un 500.
+        if (! is_string($token) || $token === '') {
             return response()->json(['error' => 'API key requerida. Añade ?api_key=TU_CLAVE a la URL.'], 401);
         }
 
@@ -31,16 +32,16 @@ class ApiController extends Controller
             ->get();
 
         return response()->json([
-            'user'  => $user->name,
+            'user' => $user->name,
             'total' => $skills->count(),
             'skills' => $skills->map(fn ($skill) => [
-                'title'       => $skill->title,
+                'title' => $skill->title,
                 'description' => $skill->description,
-                'profession'  => $skill->profession?->name,
-                'tool'        => $skill->tool_name,
-                'difficulty'  => $skill->difficulty,
-                'prompt'      => $skill->prompt_content,
-                'url'         => url("/skills/{$skill->slug}"),
+                'profession' => $skill->profession?->name,
+                'tool' => $skill->tool_name,
+                'difficulty' => $skill->difficulty,
+                'prompt' => $skill->prompt_content,
+                'url' => url("/skills/{$skill->slug}"),
             ]),
         ]);
     }

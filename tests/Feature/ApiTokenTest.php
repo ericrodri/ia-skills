@@ -134,6 +134,8 @@ class ApiTokenTest extends TestCase
     {
         $this->getJson('/api/v1/saved-skills')->assertStatus(401);
         $this->getJson('/api/v1/saved-skills?api_key=noexiste')->assertStatus(401);
+        // Clave en forma de lista: 401, no un 500.
+        $this->getJson('/api/v1/saved-skills?api_key[]=x')->assertStatus(401);
     }
 
     public function test_revoking_clears_the_token_and_its_metadata(): void

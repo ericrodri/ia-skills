@@ -68,8 +68,15 @@ class AppServiceProvider extends ServiceProvider
         ]);
         RateLimiter::for('oauth', fn (Request $request) => Limit::perMinute(30)->by('oauth:'.$request->ip()));
 
-        RateLimiter::for('api', fn (Request $request) => Limit::perMinute(60)
-            ->by($request->query('api_key') ?? $request->bearerToken() ?? $request->ip()));
+        // Por clave resumida (como el MCP: no queda en claro en la caché) o por
+        // IP. Una clave que llega como lista (?api_key[]=x) cuenta como IP.
+        RateLimiter::for('api', function (Request $request) {
+            $key = $request->query('api_key') ?? $request->bearerToken();
+
+            return Limit::perMinute(60)->by(is_string($key) && $key !== ''
+                ? 'api:'.hash('sha256', $key)
+                : 'api-ip:'.$request->ip());
+        });
 
         // Conector MCP: Claude encadena varias llamadas por pregunta. Se limita
         // por clave (resumida, para no guardarla en claro en la caché) o por IP.
