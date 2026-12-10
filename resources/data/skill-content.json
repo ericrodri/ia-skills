@@ -3443,5 +3443,101 @@
                 "a": "Usa la variante de comentario público: la respuesta debe pensar en quien la lea después. Agradece, reconoce lo que sea cierto y ofrece resolverlo en privado."
             }
         ]
+    },
+    "prompt-para-hacer-el-balance-de-tu-ano-con-chatgpt-preguntas-para-cerrar-2026-y-empezar-2027": {
+        "answer": "Pega el prompt en ChatGPT y contesta sus preguntas de una en una: qué pasó en el año, qué salió bien, qué costó, qué aprendiste y qué quieres dejar atrás. Al final te devuelve un resumen del año con tus palabras y tres prioridades para el siguiente, cada una con un primer paso para enero.",
+        "steps": [
+            "Repasa antes la galería del móvil y el calendario del año para recordar lo que pasó.",
+            "Pega el prompt en ChatGPT, Claude o Gemini y elige las áreas que quieres repasar.",
+            "Contesta cada pregunta con ejemplos concretos, sin prisa.",
+            "Revisa el resumen final y quédate con tres prioridades como máximo.",
+            "Apunta el primer paso de cada prioridad en el calendario de enero."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo hacer un balance del año?",
+                "a": "Repasa qué pasó en cada área de tu vida, qué salió bien y qué costó, qué aprendiste y qué quieres dejar atrás. Termina con pocas prioridades y un primer paso para cada una: si no hay un paso concreto, el balance se queda en reflexión."
+            },
+            {
+                "q": "¿Qué preguntas hacerse para cerrar el año?",
+                "a": "Las que más ayudan son: qué salió bien y qué hice yo para conseguirlo, qué no salió y qué dependía de mí, qué haría distinto, qué me dio energía y qué me la quitó, y qué quiero dejar de hacer el año que viene."
+            },
+            {
+                "q": "¿Es mejor hacerlo con IA o en papel?",
+                "a": "Las dos sirven. La IA ayuda porque repregunta cuando contestas con vaguedades y ordena tus respuestas al final. Si prefieres el papel, pide la variante con las preguntas para imprimir."
+            },
+            {
+                "q": "¿Se puede hacer en pareja o en familia?",
+                "a": "Sí: usa la variante para dos personas. Cada uno contesta la misma pregunta y al final la IA resume lo que compartís y en qué pensáis distinto."
+            },
+            {
+                "q": "¿Qué diferencia hay con los propósitos de año nuevo?",
+                "a": "El balance mira hacia atrás y sirve para elegir bien. Los propósitos son lo que sale de él. Hacer primero el balance evita repetir cada año los mismos propósitos que no se cumplen."
+            }
+        ]
+    },
+    "prompt-para-copiar-el-estilo-de-un-video-que-te-gusta-con-ia-planos-ritmo-textos-y-musica-para-el-tuyo": {
+        "answer": "Sube a Gemini el vídeo que te gusta (o pega el enlace si es de YouTube) con el prompt de esta ficha. Te devuelve su receta (gancho, planos, ritmo de cortes, textos, música y color) y la convierte en un guion por planos para tu tema, con lo que no debes copiar tal cual.",
+        "steps": [
+            "Elige un vídeo que te guste y que funcione con un público parecido al tuyo.",
+            "Si es de TikTok o Instagram, descárgalo o grábalo con la pantalla del móvil.",
+            "Súbelo a Gemini, o pega el enlace si está en YouTube, con el prompt de esta ficha.",
+            "Rellena tu tema, lo que tienes para grabar y la duración.",
+            "Graba o genera cada plano siguiendo el guion y cambia lo que la ficha te marca para no copiar."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo copiar el estilo de un vídeo con IA?",
+                "a": "Sube el vídeo a Gemini y pídele que describa su ritmo, sus planos, sus textos y su música con cifras. Después pide que adapte esa receta a tu tema en un guion por planos. Así copias la forma, no el contenido."
+            },
+            {
+                "q": "¿Gemini puede ver vídeos de TikTok o Instagram?",
+                "a": "Gemini analiza vídeos que subes como archivo y vídeos de YouTube por su enlace. Los enlaces de TikTok o Instagram no suele poder abrirlos: descarga el vídeo o grábalo con la pantalla y súbelo."
+            },
+            {
+                "q": "¿Se puede hacer con ChatGPT?",
+                "a": "ChatGPT no analiza bien un vídeo entero con su sonido. Puedes subirle capturas de los momentos clave y describir tú el audio, pero el análisis será menos preciso que con Gemini."
+            },
+            {
+                "q": "¿Es legal copiar el estilo de otro vídeo?",
+                "a": "El estilo (ritmo, tipo de plano, estructura) no es de nadie. Lo que no puedes reutilizar sin permiso son las frases, la música, el montaje concreto ni la cara o la voz de otra persona."
+            },
+            {
+                "q": "¿Puedo generar el vídeo con IA en lugar de grabarlo?",
+                "a": "Sí: usa la variante que convierte cada plano del guion en un prompt para un generador de vídeo. Revisa cada toma, porque las manos y los textos son lo que más se deforma."
+            }
+        ]
+    },
+    "prompt-para-hacer-un-anuncio-en-video-de-tu-producto-con-ia-a-partir-de-una-foto-para-instagram-o-tiktok": {
+        "answer": "Pide primero el guion con el prompt de esta ficha: ganchos, planos de 4 a 8 segundos y textos cortos. Después lleva cada plano a un generador de vídeo que acepte una imagen inicial (Gemini, Flow con Veo o Kling) con la foto del producto, y une las tomas en un editor.",
+        "steps": [
+            "Haz una foto nítida del producto sobre fondo limpio, con la etiqueta legible.",
+            "Pega la parte 1 en ChatGPT, Gemini o Claude y rellena producto, cliente, ventaja y oferta.",
+            "Genera cada plano en un generador de vídeo con la foto y su prompt en inglés.",
+            "Descarta las tomas en las que cambie la etiqueta, el color o la forma del producto.",
+            "Une los planos en CapCut u otro editor, añade los textos, la música y la marca de contenido con IA si la red la pide."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo hacer un anuncio de un producto con IA?",
+                "a": "Escribe primero un guion corto por planos y después genera cada plano en un generador de vídeo partiendo de la foto del producto. Pide siempre que el producto no cambie y une las tomas en un editor."
+            },
+            {
+                "q": "¿Qué IA usar para hacer el vídeo de un producto?",
+                "a": "Cualquier generador que acepte una imagen inicial: la app de Gemini, Flow con Veo, Kling u otros. Para el guion sirven ChatGPT, Gemini o Claude."
+            },
+            {
+                "q": "¿Por qué la IA cambia la etiqueta de mi producto?",
+                "a": "Los generadores de vídeo vuelven a dibujar el producto en cada fotograma y las letras pequeñas se deforman. Usa planos cortos, pide que el producto no se mueva y pon el nombre como texto en el editor."
+            },
+            {
+                "q": "¿Puedo anunciar suplementos o cosméticos con un vídeo hecho con IA?",
+                "a": "Sí, pero con las mismas normas que cualquier anuncio: nada de promesas de salud que no puedas demostrar ni opiniones inventadas. Las redes son especialmente estrictas con estos productos."
+            },
+            {
+                "q": "¿Hay que avisar de que el anuncio está hecho con IA?",
+                "a": "Varias redes piden marcar el contenido realista generado con IA, y el Reglamento europeo de IA obliga a avisar en ciertos casos. Revisa las normas de la red donde vas a publicarlo."
+            }
+        ]
     }
 }

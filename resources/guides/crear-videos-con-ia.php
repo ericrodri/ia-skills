@@ -8,9 +8,9 @@ return [
     'excerpt' => 'Escribir una frase y recibir un vídeo de ocho segundos ya es rutina. Montar con eso algo que alguien quiera ver hasta el final no lo es. Qué herramienta conviene para cada caso, cómo pedir las tomas y cómo unirlas en un vídeo con sentido.',
     'category' => 'Práctica',
     'published' => '2026-10-05',
-    'updated' => '2026-11-07',
-    'readingMinutes' => 7,
-    'words' => 1272,
+    'updated' => '2026-12-10',
+    'readingMinutes' => 8,
+    'words' => 1351,
     'about' => 'Generación y montaje de vídeos con herramientas de inteligencia artificial',
     'related' => ['animar-una-foto-con-ia', 'crear-un-avatar-con-ia', 'synthesia-vs-heygen', 'restaurar-fotos-antiguas-con-ia', 'convertir-texto-a-voz-con-ia', 'video-y-audio-con-ia-en-el-trabajo', 'crear-imagenes-con-ia', 'ia-para-redes-sociales', 'crear-musica-con-ia', 'pasar-audio-a-texto-con-ia', 'imagenes-con-ia-derechos-y-uso-comercial'],
     'toc' => [
@@ -71,10 +71,12 @@ return [
     <li><strong>Parte de una imagen</strong> cuando necesites coherencia. Genera primero el fotograma con la guía de <a href="/guias/crear-imagenes-con-ia">crear imágenes con IA</a> y luego anímalo.</li>
 </ul>
 
+<p>Tienes estructuras listas para copiar en los <a href="/skills/prompts-de-video-para-kling-seedance-o-wan-plano-movimiento-de-camara-y-duracion">prompts de vídeo por planos</a>, en el de <a href="/skills/prompt-para-convertir-una-foto-en-video-con-gemini-veo-o-grok">convertir una foto en vídeo</a> y, si vendes algo, en el de <a href="/skills/prompt-para-hacer-un-anuncio-en-video-de-tu-producto-con-ia-a-partir-de-una-foto-para-instagram-o-tiktok">hacer un anuncio en vídeo de tu producto a partir de una foto</a>, que cuida que la etiqueta no cambie.</p>
+
 <h2 id="pasos">De tomas sueltas a un vídeo terminado</h2>
 
 <ol>
-    <li><strong>Escribe el guion</strong> en cinco o seis frases, una por toma. Puedes pedir ayuda a ChatGPT o Claude, pero decide tú el mensaje.</li>
+    <li><strong>Escribe el guion</strong> en cinco o seis frases, una por toma. Puedes pedir ayuda a ChatGPT o Claude, pero decide tú el mensaje. Si tienes un vídeo de referencia, el prompt para <a href="/skills/prompt-para-copiar-el-estilo-de-un-video-que-te-gusta-con-ia-planos-ritmo-textos-y-musica-para-el-tuyo">copiar el estilo de un vídeo que te gusta</a> saca su ritmo, sus planos y sus textos y los adapta a tu tema.</li>
     <li><strong>Genera cada toma</strong> dos o tres veces y quédate con la mejor. Descarta sin pena las que tengan manos raras o textos deformados.</li>
     <li><strong>Monta en un editor</strong> (CapCut, Canva o el que uses): ordena, recorta y ajusta el ritmo.</li>
     <li><strong>Añade voz y música.</strong> Si narras tú, mejor que una voz sintética para contenido personal; si prefieres una voz de IA, tienes cómo hacerlo en <a href="/guias/como-usar-elevenlabs">cómo usar ElevenLabs</a>, y para llevar el vídeo a otro idioma, <a href="/guias/doblar-un-video-con-ia">doblar un vídeo con IA</a>. Para la banda sonora tienes la guía de <a href="/guias/crear-musica-con-ia">crear música con IA</a>.</li>
