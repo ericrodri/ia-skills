@@ -10,7 +10,7 @@ return [
     'published' => '2026-09-30',
     'updated' => '2026-09-30',
     'readingMinutes' => 9,
-    'words' => 1502,
+    'words' => 1523,
     'about' => 'Uso práctico de Claude, el asistente de IA de Anthropic, en el entorno profesional',
     'related' => ['conectar-ia-skills-a-claude', 'claude-vs-chatgpt-para-trabajar', 'gpts-proyectos-y-skills', 'que-son-los-skills-de-claude-code', 'como-usar-chatgpt', 'como-usar-gemini', 'como-escribir-prompts-efectivos'],
     'toc' => [
@@ -36,7 +36,7 @@ return [
 
 <h2 id="empezar">Empezar: cuenta, planes y ajustes</h2>
 
-<p>Entra en claude.ai o instala la aplicación en el móvil o el ordenador y crea una cuenta. Está en español desde el primer momento: no hay que configurar el idioma. El plan gratuito basta para aprender y para uso ocasional; si lo usas a diario, notarás el límite de mensajes antes que en otros asistentes, y ahí es donde el plan de pago compensa. Qué da cada opción sin coste está comparado en la guía de <a href="/guias/herramientas-de-ia-gratis">herramientas de IA gratis</a>.</p>
+<p>Entra en claude.ai o instala la aplicación en el móvil o el ordenador y crea una cuenta. Está en español desde el primer momento: no hay que configurar el idioma. El plan gratuito basta para aprender y para uso ocasional; si lo usas a diario, notarás el límite de mensajes antes que en otros asistentes, y ahí es donde el plan de pago compensa. Si trabajas con Claude todo el día, en <a href="/guias/claude-max-vs-chatgpt-pro">Claude Max frente a ChatGPT Pro</a> comparamos los planes de unos 100 euros. Qué da cada opción sin coste está comparado en la guía de <a href="/guias/herramientas-de-ia-gratis">herramientas de IA gratis</a>.</p>
 
 <p>Antes de la primera conversación de trabajo, revisa tres cosas en los ajustes:</p>
 

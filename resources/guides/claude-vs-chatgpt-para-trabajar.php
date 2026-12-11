@@ -10,9 +10,9 @@ return [
     'published' => '2026-08-23',
     'updated' => '2026-11-01',
     'readingMinutes' => 7,
-    'words' => 1233,
+    'words' => 1254,
     'about' => 'Asistentes de IA',
-    'related' => ['chatgpt-vs-gemini', 'como-usar-claude', 'como-usar-chatgpt', 'herramientas-de-ia-gratis', 'prompts-de-ia-por-profesion', 'como-escribir-prompts-efectivos', 'claude-code-vs-cursor'],
+    'related' => ['claude-max-vs-chatgpt-pro', 'chatgpt-vs-gemini', 'como-usar-claude', 'como-usar-chatgpt', 'herramientas-de-ia-gratis', 'prompts-de-ia-por-profesion', 'como-escribir-prompts-efectivos', 'claude-code-vs-cursor'],
     'toc' => [
         'la-pregunta' => 'La pregunta mal planteada',
         'por-tarea' => 'Qué elegir según la tarea',
@@ -96,7 +96,7 @@ return [
 
 <p>Esto se articula con conectores y servidores MCP, y es donde conviene ir despacio: cada permiso que concedes es una superficie nueva. Lo tratamos en <a href="/guias/plugins-y-mcp-en-claude-code">plugins y MCP</a> y en <a href="/guias/automatizar-tareas-con-ia-en-el-trabajo">automatizar tareas con IA</a>.</p>
 
-<p>Si ya te has decidido por Claude, la guía de <a href="/guias/como-usar-claude">cómo usar Claude</a> explica por dónde empezar.</p>
+<p>Si ya te has decidido por Claude, la guía de <a href="/guias/como-usar-claude">cómo usar Claude</a> explica por dónde empezar. Y si dudas entre los planes caros de los dos, tienes precios y límites en <a href="/guias/claude-max-vs-chatgpt-pro">Claude Max frente a ChatGPT Pro</a>.</p>
 
 <h2 id="decidir">Cómo decidir en tu caso</h2>
 

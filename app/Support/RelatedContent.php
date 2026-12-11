@@ -58,6 +58,7 @@ class RelatedContent
         'prompts-para-editar-fotos-con-ia' => [['diseno', 'freelancers'], 'foto'],
         'cual-es-la-mejor-ia' => [['freelancers', 'marketing', 'product-management'], null],
         'vale-la-pena-pagar-chatgpt-plus' => [['freelancers', 'product-management'], 'chatgpt'],
+        'claude-max-vs-chatgpt-pro' => [['desarrollo', 'freelancers'], 'claude'],
         'crear-una-pagina-web-con-ia' => [['marketing', 'freelancers', 'diseno'], 'web'],
         'crear-videos-con-ia' => [['marketing', 'diseno'], 'vídeo'],
         'pasar-audio-a-texto-con-ia' => [['marketing', 'rrhh', 'freelancers'], 'transcrip'],

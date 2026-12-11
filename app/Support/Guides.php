@@ -65,6 +65,7 @@ class Guides
         'cual-es-la-mejor-ia',
         'herramientas-de-ia-gratis',
         'vale-la-pena-pagar-chatgpt-plus',
+        'claude-max-vs-chatgpt-pro',
         'ventana-de-contexto-conversaciones-largas',
         'prompts-de-ia-por-profesion',
         'prompts-para-diseno-grafico',
