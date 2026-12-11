@@ -21,7 +21,7 @@
             },
             {
                 "q": "¿Gemini puede hacer una imagen con fondo transparente?",
-                "a": "No devuelve imágenes con transparencia. El truco es pedirle un fondo liso de un solo color y quitarlo después con una herramienta de recorte, o usar ChatGPT, que sí puede entregar un PNG con fondo transparente."
+                "a": "Sí, desde Nano Banana 3 (diciembre de 2026): pídele «fondo transparente» y descarga la imagen en PNG. Antes de usarla, ábrela sobre un fondo de color para comprobar que el fondo no sea un cuadriculado dibujado. Si falla, pide un fondo liso de un solo color y quítalo con una herramienta de recorte."
             },
             {
                 "q": "¿Estos prompts sirven también en ChatGPT?",
