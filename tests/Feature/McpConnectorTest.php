@@ -87,6 +87,16 @@ class McpConnectorTest extends TestCase
         $this->rpc('nada/de/nada')->assertJsonPath('error.code', -32601);
     }
 
+    public function test_si_ninguna_coincide_con_todas_las_palabras_da_las_mas_cercanas(): void
+    {
+        $found = $this->tool('search_skills', ['query' => 'revisor de hipotecas bancarias']);
+        $this->assertStringContainsString('Las más cercanas', $found);
+        $this->assertStringContainsString('revisor-publico', $found);
+        $this->assertStringNotContainsString('contratos-ajenos', $found);
+
+        $this->assertStringContainsString('No hay skills', $this->tool('search_skills', ['query' => 'zzzz qqqq']));
+    }
+
     public function test_sin_clave_solo_ve_el_catalogo_publico(): void
     {
         $tools = collect($this->rpc('tools/list')->json('result.tools'))->pluck('name')->all();

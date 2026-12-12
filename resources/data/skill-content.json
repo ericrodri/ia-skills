@@ -3539,5 +3539,517 @@
                 "a": "Varias redes piden marcar el contenido realista generado con IA, y el Reglamento europeo de IA obliga a avisar en ciertos casos. Revisa las normas de la red donde vas a publicarlo."
             }
         ]
+    },
+    "prompt-para-revisar-un-contrato-de-alquiler-o-de-compraventa-de-una-vivienda-antes-de-firmar-con-ia": {
+        "answer": "Quita del contrato el DNI y los datos personales, pégalo en ChatGPT, Claude o Gemini con el prompt de esta ficha y di si eres inquilino, propietario, comprador o vendedor. Te devuelve cada cláusula explicada, las dudosas y las preguntas para antes de firmar. No sustituye a un abogado ni a la notaría.",
+        "steps": [
+            "Borra o tapa el DNI, los nombres completos, la dirección exacta y los números de cuenta.",
+            "Pega el prompt, rellena el tipo de contrato, tu papel y tu país, y añade el texto o el PDF.",
+            "Lee la tabla de cláusulas y fíjate en las que marca como perjudiciales o dudosas.",
+            "Comprueba las normas que cite en el texto oficial de la ley o con un profesional.",
+            "Lleva las preguntas a la otra parte o a la inmobiliaria y no firmes hasta tener las respuestas."
+        ],
+        "faq": [
+            {
+                "q": "¿Puede la IA revisar un contrato de alquiler?",
+                "a": "Puede explicarte cada cláusula en lenguaje llano, señalar las que te perjudican y decirte qué preguntar. Puede equivocarse con la ley o no conocer cambios recientes, así que úsala para entender el contrato, no para dar el visto bueno final."
+            },
+            {
+                "q": "¿Cuánto dura como mínimo un alquiler de vivienda en España?",
+                "a": "Con la Ley de Arrendamientos Urbanos, el contrato se prorroga hasta 5 años, o 7 si el propietario es una empresa, aunque se firme por menos tiempo. El inquilino puede irse a partir de los 6 meses avisando con 30 días."
+            },
+            {
+                "q": "¿Quién paga la inmobiliaria en un alquiler en España?",
+                "a": "Desde la Ley 12/2023, los gastos de gestión inmobiliaria y de formalización del contrato de alquiler de vivienda los paga el propietario. Si el contrato dice otra cosa, pregúntalo antes de firmar."
+            },
+            {
+                "q": "¿Qué pasa si me echo atrás después de firmar las arras?",
+                "a": "Depende del tipo de arras. Con las penitenciales del artículo 1454 del Código Civil, si se echa atrás el comprador pierde lo que entregó y si es el vendedor, lo devuelve doblado. Revisa si hay una cláusula por si no te conceden la hipoteca."
+            },
+            {
+                "q": "¿Es seguro pegar mi contrato en ChatGPT?",
+                "a": "Quita antes el DNI, los nombres completos, la dirección y los números de cuenta: para revisar las cláusulas no hacen falta. Lo que escribes puede quedar guardado en tu cuenta del servicio."
+            }
+        ]
+    },
+    "prompt-para-escribir-el-mensaje-o-epitafio-de-una-lapida-con-ia-frases-cortas-para-un-familiar": {
+        "answer": "Cuéntale a ChatGPT, Claude o Gemini cómo era la persona (rasgos, una frase que decía, sus creencias) y cuántas letras caben en la lápida. Con el prompt de esta ficha te propone mensajes religiosos, laicos, con humor tierno o con una cita, cada uno con su número de letras.",
+        "steps": [
+            "Pregunta al marmolista o a la funeraria cuántas letras caben y cuánto cobran por letra.",
+            "Pega el prompt y rellena el nombre, la relación, cómo era, su frase y sus creencias.",
+            "Elige dos o tres propuestas y pide retoques hasta que suenen a esa persona.",
+            "Comprueba cualquier cita o verso y revisa la ortografía y las tildes.",
+            "Enseña el mensaje a la familia antes de encargarlo."
+        ],
+        "faq": [
+            {
+                "q": "¿Qué se pone en la lápida de un familiar?",
+                "a": "Lo habitual es el nombre, las fechas y una frase corta: un recuerdo de la familia, algo que le definía o una cita que encaje con sus creencias. Mejor sencillo y concreto que largo."
+            },
+            {
+                "q": "¿Cuántas palabras caben en una lápida?",
+                "a": "Depende de la lápida y del marmolista, que suele cobrar por letra. Pregunta el límite antes y pide a la IA mensajes que lo respeten contando los espacios."
+            },
+            {
+                "q": "¿Puedo usar una cita famosa en un epitafio?",
+                "a": "Sí, pero compruébala antes: la IA a veces cambia las palabras o atribuye la frase a quien no la dijo. Busca el texto original y el autor."
+            },
+            {
+                "q": "¿Cómo escribo un epitafio si no era creyente?",
+                "a": "Dilo en el prompt para que no aparezcan referencias religiosas. Funcionan bien los mensajes sobre lo que dejó, una frase suya o algo que le gustaba."
+            }
+        ]
+    },
+    "prompt-para-redactar-una-accion-de-tutela-en-colombia-con-ia-hechos-derechos-y-pretensiones": {
+        "answer": "Cuenta tu caso con fechas en ChatGPT, Claude o Gemini con el prompt de esta ficha. Primero comprueba si cumple la inmediatez y la subsidiariedad, y después redacta la tutela con hechos, derechos fundamentales, pretensiones, pruebas y juramento, sin citar sentencias inventadas. No hace falta abogado.",
+        "steps": [
+            "Reúne los documentos: respuestas de la entidad, órdenes, cartas y radicados.",
+            "Pega el prompt y cuenta qué pasó, con fechas, y qué quieres que ordene el juez.",
+            "Revisa lo que diga sobre inmediatez y subsidiariedad antes de seguir.",
+            "Comprueba los hechos y las fechas contra tus documentos y quita cualquier sentencia que no hayas verificado.",
+            "Completa tus datos, firma y presenta la tutela con sus anexos ante el juez de reparto."
+        ],
+        "faq": [
+            {
+                "q": "¿Se puede presentar una tutela sin abogado?",
+                "a": "Sí. La acción de tutela, regulada en el artículo 86 de la Constitución y el Decreto 2591 de 1991, la puede presentar cualquier persona sin abogado para proteger sus derechos fundamentales."
+            },
+            {
+                "q": "¿Cuánto tarda el juez en resolver una tutela?",
+                "a": "El juez debe decidir en un plazo de 10 días. Si hay urgencia, se puede pedir una medida provisional."
+            },
+            {
+                "q": "¿Qué debe llevar una acción de tutela?",
+                "a": "Los hechos con fechas, los derechos fundamentales vulnerados, las pretensiones, las pruebas, el juramento de no haber presentado otra tutela por los mismos hechos y los datos para notificaciones."
+            },
+            {
+                "q": "¿Puedo fiarme de las sentencias que cita ChatGPT?",
+                "a": "No sin comprobarlas: la IA puede inventar números y fechas de sentencias. El prompt le pide que no cite jurisprudencia que no le hayas dado tú."
+            },
+            {
+                "q": "¿Dónde me pueden ayudar gratis con una tutela?",
+                "a": "En la Defensoría del Pueblo, la personería de tu municipio o el consultorio jurídico de una universidad."
+            }
+        ]
+    },
+    "prompt-para-ganar-dinero-extra-en-internet-con-chatgpt-ideas-realistas-segun-tu-tiempo-y-sin-invertir": {
+        "answer": "Dile a ChatGPT, Claude o Gemini tu país, tus horas libres y lo que sabes hacer. Con el prompt de esta ficha te propone cuatro opciones sin inversión, elige una contigo y te da un plan de 30 días con el primer anuncio redactado. No promete dinero rápido y te avisa de las estafas habituales.",
+        "steps": [
+            "Apunta lo que sabes hacer, las horas reales que tienes y lo que no quieres hacer.",
+            "Pega el prompt, rellena tus datos y contesta las preguntas que te haga.",
+            "Compara las cuatro opciones por tiempo, cobro y riesgo, y quédate con una.",
+            "Sigue el plan de 30 días y publica el perfil o el anuncio que te redacta.",
+            "Al final del mes, compara lo ganado con la meta y decide si seguir."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo ganar dinero por internet sin invertir?",
+                "a": "Lo más realista es vender lo que ya sabes hacer: clases, traducciones, correcciones, diseño o pequeños encargos en plataformas de trabajo independiente. Al principio se gana poco y hay que dedicarle constancia."
+            },
+            {
+                "q": "¿Puede ChatGPT ayudarme a ganar dinero?",
+                "a": "Puede ayudarte a elegir qué ofrecer, preparar el perfil, escribir los anuncios y organizar el tiempo. El dinero sale del trabajo que hagas, no de la IA."
+            },
+            {
+                "q": "¿Qué formas de ganar dinero por internet son estafas?",
+                "a": "Desconfía de las que piden pagar para empezar, reclutar a otras personas, invertir en trading o criptomonedas, o prometen dinero por encuestas, por ver anuncios o por dar «me gusta»."
+            },
+            {
+                "q": "¿Tengo que declarar lo que gano por internet?",
+                "a": "Depende del país y de lo que ganes; en muchos casos sí. Consúltalo en la agencia tributaria o con un gestor antes de empezar a cobrar."
+            }
+        ]
+    },
+    "prompt-para-estudiar-un-libro-con-ia-resumen-por-capitulos-preguntas-de-repaso-y-examen-de-prueba": {
+        "answer": "Sube el libro o pega cada capítulo en Claude, ChatGPT o Gemini con el prompt de esta ficha. Te da el resumen, los conceptos clave, preguntas que te corrige, tarjetas de repaso y un examen de prueba, todo sacado del texto. Sin pasarle el libro, la IA puede inventarse el contenido.",
+        "steps": [
+            "Consigue el texto del libro en PDF o copia el capítulo que vas a estudiar.",
+            "Pega el prompt y rellena el título, el objetivo y tu nivel.",
+            "Trabaja capítulo a capítulo: lee el resumen y contesta las preguntas de repaso.",
+            "Pasa las tarjetas a una aplicación de repaso y repásalas unos minutos al día.",
+            "Al acabar el libro, haz el examen de prueba y repasa lo que hayas fallado."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo estudiar un libro con ChatGPT?",
+                "a": "Pásale el texto capítulo a capítulo y pídele resumen, conceptos clave y preguntas de repaso que te corrija. Al final, pídele un examen de prueba y un plan de repaso hasta la fecha del examen."
+            },
+            {
+                "q": "¿Puede la IA resumir un libro sin tener el texto?",
+                "a": "Puede intentarlo, pero a menudo se inventa capítulos, personajes o citas con total seguridad. Para estudiar, pásale siempre el texto."
+            },
+            {
+                "q": "¿Qué IA es mejor para estudiar un libro largo?",
+                "a": "Claude, ChatGPT y Gemini aceptan documentos largos; NotebookLM está pensado para trabajar con tus fuentes. En todos sale mejor ir capítulo a capítulo."
+            },
+            {
+                "q": "¿Sirve el resumen de la IA para no leer el libro?",
+                "a": "No conviene: pierdes matices y ejemplos que suelen caer en el examen. Úsalo para repasar y comprobar lo que has entendido."
+            }
+        ]
+    },
+    "prompt-para-escribir-una-critica-de-cine-con-ia-tu-opinion-sobre-la-pelicula-ordenada-y-sin-destripes": {
+        "answer": "Apunta qué te pareció la película y pega tus notas en ChatGPT, Claude o Gemini con el prompt de esta ficha. Te devuelve una crítica con arranque, valoración con tus ejemplos, a quién se la recomiendas y tu nota, sin contar el final ni inventarse datos.",
+        "steps": [
+            "Mira la película y apunta lo que te gustó, lo que no y tu nota.",
+            "Pega el prompt con el título, dónde vas a publicar, la extensión y el tono.",
+            "Añade tus notas tal cual, aunque estén desordenadas.",
+            "Comprueba los datos de la película (reparto, año, escenas) en una base de datos de cine.",
+            "Retoca el texto con tus palabras antes de publicarlo."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo se escribe una crítica de cine?",
+                "a": "Un arranque que enganche, de qué va sin destripes, qué funciona y qué no con ejemplos concretos, a quién se la recomiendas y tu valoración final."
+            },
+            {
+                "q": "¿Puede ChatGPT escribir una reseña de una película?",
+                "a": "Puede ordenar y pulir tu opinión, pero si le pides que opine por ti saldrá una crítica genérica y puede inventarse datos de la película. Dale siempre tus notas."
+            },
+            {
+                "q": "¿Cómo evito destripar el final en una reseña?",
+                "a": "Cuenta solo lo que pasa en el primer tercio y pide a la IA que te avise si tus notas incluyen algo que lo destripe."
+            },
+            {
+                "q": "¿Puedo usar IA para una crítica de cine de clase?",
+                "a": "Depende de las normas de tu centro o del concurso. Si está permitido, usa la IA para ordenar tus ideas y escribe tú la versión final."
+            }
+        ]
+    },
+    "prompt-para-hacer-un-patron-de-ganchillo-crochet-con-ia-de-una-idea-o-una-foto-a-un-patron-que-puedas-seguir": {
+        "answer": "Dale a la IA tu muestra de 10 x 10 cm, el hilo, el número de ganchillo y la medida final, y pídele el patrón vuelta a vuelta con el total de puntos al final de cada vuelta. Comprueba la cuenta antes de tejer: las IA se equivocan contando puntos, sobre todo en piezas en redondo.",
+        "steps": [
+            "Teje una muestra de 10 x 10 cm con tu hilo y tu ganchillo y cuenta puntos y vueltas.",
+            "Pega el prompt en ChatGPT, Gemini o Claude con la pieza, tu nivel y la medida final; sube la foto si la tienes.",
+            "Pide el patrón vuelta a vuelta con el total de puntos y la cuenta de cada aumento.",
+            "Revisa la suma de cada vuelta antes de tejerla y pide que corrija la que no cuadre.",
+            "Teje las primeras vueltas, mide y, si no coincide, dale tu muestra real para recalcular."
+        ],
+        "faq": [
+            {
+                "q": "¿Puede la IA hacer un patrón de ganchillo?",
+                "a": "Sí, para piezas sencillas: gorros, cuadrados, bolsos o amigurumis básicos. Funciona mejor si le das tu muestra y le pides el total de puntos de cada vuelta, porque así ves enseguida si la cuenta falla."
+            },
+            {
+                "q": "¿Por qué la IA se equivoca al contar puntos de crochet?",
+                "a": "Genera el texto palabra a palabra y no lleva la cuenta como una calculadora. Pídele que escriba la suma de cada vuelta a la vista y que revise la vuelta que no cuadre antes de seguir."
+            },
+            {
+                "q": "¿Puedo sacar un patrón de ganchillo de una foto?",
+                "a": "Puedes subir la foto y pedir la versión más parecida que se pueda tejer. La IA no ve los puntos exactos, así que el resultado será una aproximación que tendrás que probar con una muestra."
+            },
+            {
+                "q": "¿Qué significan sc, dc y hdc en un patrón de crochet?",
+                "a": "Son abreviaturas inglesas: en los patrones estadounidenses, sc es punto bajo, hdc medio punto alto y dc punto alto. En los británicos cambian (su dc es el punto bajo), así que dile a la IA de qué país es el patrón."
+            }
+        ]
+    },
+    "prompt-para-organizar-un-escape-room-casero-con-ia-historia-enigmas-pistas-y-materiales": {
+        "answer": "Dile a la IA quién juega, cuánto debe durar, el espacio y los materiales que tienes, y pídele una historia con 5 a 7 enigmas encadenados, cada uno con su solución, dónde se esconde, qué abre y tres pistas de ayuda. Después resuélvelo tú entero antes del día.",
+        "steps": [
+            "Decide la ocasión, el número y la edad de los jugadores, la duración y el espacio.",
+            "Pega el prompt en ChatGPT, Claude o Gemini con esos datos y los materiales que tienes.",
+            "Revisa la historia y el mapa de enigmas, y pide cambios hasta que encajen con tu casa o tu aula.",
+            "Pide las tarjetas y las pistas listas para imprimir y prepara los escondites.",
+            "Resuelve tú el escape room completo o que lo pruebe alguien, y ajusta los tiempos."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo hacer un escape room casero con IA?",
+                "a": "Dale a ChatGPT, Claude o Gemini la edad de los jugadores, la duración, el espacio y los materiales, y pídele una historia con enigmas encadenados, la solución de cada uno y pistas de ayuda. Luego imprime las tarjetas y pruébalo antes."
+            },
+            {
+                "q": "¿Cuántos enigmas necesita un escape room de una hora?",
+                "a": "Entre cinco y siete suelen bastar para 45 a 60 minutos, según la edad y la experiencia de los jugadores. Con más de seis jugadores conviene que algunos enigmas se puedan resolver a la vez."
+            },
+            {
+                "q": "¿Se puede hacer un escape room sin candados?",
+                "a": "Sí: con sobres numerados que solo se abren al decir la palabra correcta, cajas con notas o un adulto que hace de guardián y entrega la siguiente pista."
+            },
+            {
+                "q": "¿Sirve para una clase o para la empresa?",
+                "a": "Sí. En clase, pide que los enigmas repasen un contenido concreto; en la empresa, que obliguen a trabajar en equipo y a comunicarse."
+            }
+        ]
+    },
+    "prompt-para-escribir-el-guion-de-un-episodio-de-una-serie-con-ia-personajes-escaleta-escenas-y-dialogos": {
+        "answer": "No pidas el guion entero de una vez. Pide a la IA la idea del episodio y los personajes, después una escaleta con las escenas y sus minutos hasta sumar la duración, y al final escribe las escenas de dos en dos en formato de guion. Para 20 minutos, calcula unas 20 páginas.",
+        "steps": [
+            "Escribe la premisa en una o dos frases, el género, el público y la duración.",
+            "Pega el prompt y elige una de las dos ideas de episodio que te proponga.",
+            "Revisa las fichas de personajes y la escaleta con los minutos de cada escena.",
+            "Pide las escenas en formato de guion de dos en dos y corrige los diálogos que suenen falsos.",
+            "Lee el guion en voz alta con otras personas y recorta lo que sobre."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo escribir el guion de una serie con IA?",
+                "a": "Por partes: primero la idea y los personajes, luego la escaleta con lo que pasa en cada escena y su duración, y al final las escenas con diálogos. Pedirlo todo de golpe da guiones planos y con tópicos."
+            },
+            {
+                "q": "¿Cuántas páginas tiene un guion de 20 minutos?",
+                "a": "Como referencia, una página de guion equivale a un minuto en pantalla, así que unas 20 páginas. Depende del ritmo: las escenas de acción ocupan menos que las de diálogo."
+            },
+            {
+                "q": "¿Puedo escribir una serie cristiana o de valores con IA?",
+                "a": "Sí. Indica el tema de fondo y pide que se vea en las decisiones de los personajes, no en discursos. Así el mensaje llega sin que el capítulo parezca un sermón."
+            },
+            {
+                "q": "¿El guion escrito con IA es mío?",
+                "a": "Puedes usarlo y grabarlo, pero cuanto más lo reescribas tú, más tuyo será. Lo que nunca puedes incluir sin permiso son canciones, imágenes o textos de otras personas."
+            }
+        ]
+    },
+    "prompt-para-hacer-un-microdrama-vertical-con-ia-capitulos-de-un-minuto-con-gancho-y-final-en-suspense": {
+        "answer": "Pide a la IA una premisa con un giro fuerte, personajes con un secreto y un mapa de capítulos de 60 a 90 segundos en el que cada uno empiece con un gancho en los tres primeros segundos y acabe en suspense. Después pide el guion por planos verticales y un plan de grabación agrupado por lugares.",
+        "steps": [
+            "Elige el género, el número de capítulos, los actores y los lugares que tienes.",
+            "Pega el prompt y revisa la premisa, el giro y el mapa de capítulos.",
+            "Pide el guion por planos de los tres primeros capítulos y ajusta los diálogos.",
+            "Graba por lugares siguiendo el plan de grabación, en vertical y con buena luz.",
+            "Monta cada capítulo con subtítulos, publícalo y deja el final en suspense para el siguiente."
+        ],
+        "faq": [
+            {
+                "q": "¿Qué es un microdrama?",
+                "a": "Una serie de capítulos muy cortos, de uno o dos minutos, grabados en vertical para el móvil. Cada capítulo empieza en mitad de la acción y termina en suspense para que veas el siguiente."
+            },
+            {
+                "q": "¿Cómo hacer un microdrama con IA?",
+                "a": "Usa la IA para la premisa, los personajes, el mapa de capítulos con sus ganchos y el guion por planos. La grabación la haces tú con actores y un móvil, siguiendo un plan agrupado por lugares."
+            },
+            {
+                "q": "¿Cuánto debe durar cada capítulo de un microdrama?",
+                "a": "Entre 60 y 90 segundos suele funcionar en TikTok, Reels y Shorts. Lo importante es enganchar en los tres primeros segundos y cortar justo antes de una revelación."
+            },
+            {
+                "q": "¿Puedo hacer un microdrama al estilo k-drama?",
+                "a": "Sí, con el tono y los recursos del género (romance lento, secretos familiares, giros), pero con personajes e historia inventados. No copies tramas, personajes ni actores de series reales."
+            }
+        ]
+    },
+    "prompt-para-deep-research-de-gemini-una-investigacion-a-fondo-con-fuentes-que-puedas-comprobar": {
+        "answer": "En Gemini, abre Herramientas, elige Deep Research y escribe una pregunta concreta con el lugar, el periodo, las fuentes que prefieres, lo que debe evitar y el formato del informe. Revisa el plan antes de empezar y, al terminar, comprueba las cifras que vayas a usar en sus fuentes.",
+        "steps": [
+            "Escribe una pregunta concreta, con lugar y periodo, en lugar de un tema general.",
+            "En la app de Gemini, abre Herramientas, elige Deep Research y pega el prompt.",
+            "Revisa el plan de investigación que propone y quita lo que no te interese antes de empezar.",
+            "Lee la respuesta corta y la tabla de cifras con sus fuentes.",
+            "Pregunta qué afirmaciones dependen de una sola fuente y abre los enlaces de las cifras que vayas a usar."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo se usa Deep Research en Gemini?",
+                "a": "En la app o en gemini.google.com, abre Herramientas en la caja de texto y elige Deep Research. Gemini propone un plan de investigación que puedes editar, y al aprobarlo prepara un informe con fuentes en unos minutos."
+            },
+            {
+                "q": "¿Deep Research de Gemini es gratis?",
+                "a": "Se puede usar sin pagar, con un número limitado de investigaciones; los planes de pago de Google dan más. Google cambia estos límites a menudo, así que consulta su página de ayuda para ver los de tu plan."
+            },
+            {
+                "q": "¿Qué diferencia hay entre Deep Research y preguntar normal a Gemini?",
+                "a": "En una pregunta normal Gemini responde en segundos con pocas fuentes. Deep Research hace un plan, consulta muchas páginas y entrega un informe largo con enlaces, así que tarda más y gasta parte de tu límite."
+            },
+            {
+                "q": "¿Me puedo fiar del informe de Deep Research?",
+                "a": "Como punto de partida, sí, pero puede citar mal una fuente o mezclar datos de años distintos. Comprueba en el enlace original cada cifra que vayas a usar en un trabajo o una decisión."
+            }
+        ]
+    },
+    "prompt-para-el-mensaje-de-cierre-de-un-ticket-cuando-el-cliente-no-responde-aviso-previo-y-cierre-amable": {
+        "answer": "Usa tres mensajes: un recordatorio que dice exactamente qué falta, un aviso con la fecha de cierre y un cierre amable que explica cómo reabrir el ticket. Habla de lo que falta para resolverlo, no de que el cliente no ha respondido, y pon siempre el número de ticket y los plazos.",
+        "steps": [
+            "Decide los plazos: cuándo se envía el recordatorio, el aviso y el cierre.",
+            "Pega el prompt con tu canal, el tono de la marca y cómo se reabre un ticket.",
+            "Revisa los tres mensajes y quita cualquier frase que suene a reproche.",
+            "Guárdalos como respuestas predefinidas en tu herramienta de soporte, con el número de ticket como campo.",
+            "Comprueba que los plazos coinciden con los de tus condiciones de servicio."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo cerrar un ticket cuando el cliente no responde?",
+                "a": "Envía primero un recordatorio con lo que falta, después un aviso con la fecha de cierre y, si sigue sin responder, ciérralo con un mensaje amable que explique cómo reabrirlo. Así el cliente no siente que le das con la puerta en las narices."
+            },
+            {
+                "q": "¿Cuánto esperar antes de cerrar un ticket sin respuesta?",
+                "a": "Muchos equipos envían un recordatorio a las 48 horas y cierran entre 5 y 7 días después, pero depende del tipo de problema y de lo que prometas en tus condiciones. Los tickets graves merecen más margen."
+            },
+            {
+                "q": "¿Qué poner en el mensaje de cierre de un ticket?",
+                "a": "El número de ticket, que se cierra por falta de respuesta, que no pierde nada y cómo reabrirlo o abrir otro. Sin reproches y en pocas frases."
+            },
+            {
+                "q": "¿Puedo pegar los datos del cliente en ChatGPT?",
+                "a": "Mejor no. Trabaja con campos entre corchetes, como [número de ticket] o [nombre], y rellénalos en tu herramienta de soporte para no compartir datos personales."
+            }
+        ]
+    },
+    "prompt-para-crear-una-api-rest-con-spring-boot-y-java-con-ia-estructura-validacion-errores-y-tests": {
+        "answer": "Pide a la IA que proponga primero la estructura de paquetes y espere tu visto bueno, que use DTO en vez de exponer las entidades, valide con Bean Validation, centralice los errores con @RestControllerAdvice y escriba tests con MockMvc. Trabaja por bloques y compila y pasa los tests después de cada uno.",
+        "steps": [
+            "Genera el esqueleto en start.spring.io o abre tu proyecto en Claude Code.",
+            "Rellena en el prompt las versiones de Java y Spring Boot, la base de datos y las reglas del recurso.",
+            "Revisa y aprueba la estructura de paquetes antes de que escriba código.",
+            "Pide el código por bloques y compila y pasa los tests después de cada uno.",
+            "Revisa la seguridad y la configuración antes de llevarlo a producción."
+        ],
+        "faq": [
+            {
+                "q": "¿Puede la IA crear una API REST con Spring Boot?",
+                "a": "Sí: Claude Code, ChatGPT o Copilot escriben controladores, servicios, repositorios y tests de Spring Boot. Sale mejor si le das las versiones del proyecto, le pides que proponga la estructura antes de programar y compilas después de cada bloque."
+            },
+            {
+                "q": "¿Qué IA es mejor para programar en Java?",
+                "a": "Para un proyecto entero conviene una que trabaje dentro del repositorio, como Claude Code o Copilot en el editor, porque lee los archivos y ejecuta los tests. Para dudas o fragmentos sueltos sirve cualquier asistente de chat."
+            },
+            {
+                "q": "¿Por qué la IA usa anotaciones que no existen en mi versión de Spring Boot?",
+                "a": "Los modelos mezclan código de versiones distintas. Dile la versión exacta del pom.xml o build.gradle y pídele que compruebe cada clase o propiedad antes de usarla; los errores de compilación los detectas al momento."
+            },
+            {
+                "q": "¿Tengo que revisar el código que genera la IA?",
+                "a": "Sí, sobre todo la seguridad: permisos, validación de lo que entra y datos personales en los registros. Los tests ayudan, pero no sustituyen una revisión antes de producción."
+            }
+        ]
+    },
+    "prompt-para-encontrar-y-borrar-codigo-muerto-con-claude-code-lo-que-no-se-usa-sin-romper-nada": {
+        "answer": "Pide a Claude Code que primero haga un inventario del código que no se usa sin borrar nada, lo clasifique en seguro, dudoso o no tocar, y después borre solo lo seguro en tandas pequeñas, pasando los tests entre una y otra. Trabaja en una rama nueva.",
+        "steps": [
+            "Guarda tus cambios en git y crea una rama nueva para la limpieza.",
+            "Abre Claude Code en el proyecto, pega el prompt y dile cómo se pasan los tests.",
+            "Revisa el inventario y la clasificación antes de autorizar ningún borrado.",
+            "Deja que borre los casos seguros en tandas pequeñas, con los tests pasando cada vez.",
+            "Revisa tú los casos dudosos y despliega solo después de probar."
+        ],
+        "faq": [
+            {
+                "q": "¿Qué es el código muerto?",
+                "a": "Código que sigue en el proyecto pero no se ejecuta nunca: funciones que nadie llama, archivos que nadie importa, dependencias que no se usan o ramas de un if que nunca se cumplen. Ocupa, confunde y hay que mantenerlo sin que aporte nada."
+            },
+            {
+                "q": "¿Cómo encontrar código que no se usa?",
+                "a": "Con un analizador para tu lenguaje (por ejemplo, knip en JavaScript o TypeScript, o vulture en Python) o pidiendo a un agente como Claude Code que busque cada función y archivo en todo el repositorio, también como texto."
+            },
+            {
+                "q": "¿Es seguro dejar que la IA borre código?",
+                "a": "Sí, si va por tandas pequeñas, en una rama aparte y con tests. El riesgo está en lo que se usa de forma indirecta (por nombre en una cadena, por configuración o por convención del framework), que puede parecer muerto sin estarlo."
+            },
+            {
+                "q": "¿Qué hago si el proyecto no tiene tests?",
+                "a": "Borra menos de cada vez, prueba a mano lo que toque cada tanda y pide a la IA que proponga unos tests mínimos de esas partes antes de quitar nada."
+            }
+        ]
+    },
+    "prompt-para-escribir-los-estandares-de-codigo-de-tu-equipo-con-ia-a-partir-de-tu-propio-repositorio": {
+        "answer": "Pide a la IA que analice vuestro repositorio, liste las convenciones que ya seguís y te pregunte en los casos en que haya dos estilos. Después, que redacte una guía corta con una regla por frase, su porqué y ejemplos de vuestro propio código, y que marque lo que ya comprueba el linter.",
+        "steps": [
+            "Abre Claude Code en el repositorio o pega varios archivos representativos en el chat.",
+            "Indica lenguajes, herramientas automáticas y lo que más sale en las revisiones.",
+            "Responde a sus preguntas cuando encuentre estilos mezclados.",
+            "Revisa la guía con todo el equipo antes de darla por buena.",
+            "Saca la lista de comprobación para las revisiones y, si usáis agentes, un resumen para el CLAUDE.md."
+        ],
+        "faq": [
+            {
+                "q": "¿Qué deben incluir los estándares de código de un equipo?",
+                "a": "Nombres, estructura de carpetas, gestión de errores, registros, tests, comentarios, dependencias y mensajes de commit, más una lista de comprobación para revisar código. Mejor pocas reglas con ejemplos que un documento largo que nadie lee."
+            },
+            {
+                "q": "¿Puede la IA escribir una guía de estilo de código?",
+                "a": "Sí, y sale mejor si parte de vuestro repositorio en lugar de reglas genéricas: así recoge lo que ya hacéis y os pregunta solo donde hay dudas."
+            },
+            {
+                "q": "¿Qué diferencia hay entre una guía de estilo y el CLAUDE.md?",
+                "a": "La guía es para personas: explica reglas y motivos y sirve en las revisiones. El CLAUDE.md son instrucciones cortas para que un agente de IA trabaje en el repositorio. Puedes resumir la guía en reglas para el CLAUDE.md."
+            },
+            {
+                "q": "¿Qué reglas conviene automatizar?",
+                "a": "Todo lo que pueda comprobar el formateador o el linter (espacios, comillas, orden de importaciones, nombres básicos). Así la revisión se centra en lo que una herramienta no ve."
+            }
+        ]
+    },
+    "prompt-para-gastar-menos-tokens-en-chatgpt-claude-o-claude-code-comprimir-un-prompt-largo-sin-perder-nada": {
+        "answer": "Pide a la IA que primero liste todas las instrucciones y datos del texto, después escriba una versión comprimida (sin saludos, repeticiones ni explicaciones que no cambian el resultado) y por último compruebe punto por punto que no falta nada. Prueba la versión corta antes de usarla en serio.",
+        "steps": [
+            "Elige el texto que más repites: un prompt, unas instrucciones de proyecto o un contexto.",
+            "Pega el prompt de la ficha y, debajo, ese texto.",
+            "Revisa la lista de instrucciones y lo que dice haber quitado.",
+            "Prueba la versión corta y la larga con la misma tarea y compara.",
+            "Usa la versión corta y empieza chats nuevos cuando la conversación se alargue."
+        ],
+        "faq": [
+            {
+                "q": "¿Cómo gastar menos tokens en ChatGPT o Claude?",
+                "a": "Manda textos más cortos (sin repeticiones ni explicaciones que no cambian el resultado), pide respuestas breves y empieza una conversación nueva cuando la actual se alargue: lo acumulado se vuelve a procesar en cada mensaje."
+            },
+            {
+                "q": "¿Qué gasta más tokens en Claude Code?",
+                "a": "Sobre todo la conversación acumulada y los archivos que lee el agente. Los comandos /compact y /clear ayudan a reducirlo, y unas instrucciones de proyecto cortas evitan repetir lo mismo en cada sesión."
+            },
+            {
+                "q": "¿Acortar un prompt empeora los resultados?",
+                "a": "Puede, si se pierde un ejemplo, una prohibición o un formato de salida. Por eso el prompt de la ficha lista antes todo lo que no se puede perder y comprueba que sigue en la versión corta."
+            },
+            {
+                "q": "¿Se gastan menos tokens escribiendo en inglés?",
+                "a": "Suele ser así, porque los modelos dividen el inglés en menos fragmentos que el español. La diferencia depende del modelo; si el resultado tiene que estar en español, pide la respuesta en español aunque el prompt vaya en inglés."
+            }
+        ]
+    },
+    "prompt-de-ingenieria-de-requisitos-con-ia-elicitacion-con-el-cliente-y-criterios-de-aceptacion": {
+        "answer": "Usa la IA antes de la reunión con el cliente para preparar un guion de preguntas de elicitación por temas, y después para ordenar tus notas en requisitos funcionales y no funcionales comprobables, con criterios de aceptación y una lista de dudas y supuestos que confirmar con el cliente.",
+        "steps": [
+            "Describe el proyecto, el cliente, los usuarios y las restricciones que ya conoces.",
+            "Pide el guion de preguntas y marca las cinco imprescindibles.",
+            "Haz la entrevista y pega tus notas o la transcripción sin datos personales.",
+            "Revisa los requisitos, los criterios de aceptación y los supuestos que ha marcado.",
+            "Manda al cliente por escrito lo acordado y las preguntas pendientes."
+        ],
+        "faq": [
+            {
+                "q": "¿Qué es la elicitación de requisitos?",
+                "a": "Es la parte de la ingeniería de requisitos en la que se averigua qué necesita el cliente: entrevistas, observación del trabajo actual, revisión de documentos y preguntas para sacar lo que da por supuesto. De ahí salen los requisitos o requerimientos del proyecto."
+            },
+            {
+                "q": "¿Qué diferencia hay entre requisitos funcionales y no funcionales?",
+                "a": "Los funcionales dicen qué debe hacer el sistema (dar de alta una cita, enviar un aviso). Los no funcionales dicen cómo debe hacerlo: rendimiento, seguridad, disponibilidad, accesibilidad o normativa."
+            },
+            {
+                "q": "¿Puede la IA sacar los requisitos de un proyecto?",
+                "a": "Ayuda mucho a preparar preguntas, ordenar notas y detectar ambigüedades y huecos, pero no conoce el negocio del cliente: todo lo que no salga de la entrevista debe marcarse como supuesto y confirmarse."
+            },
+            {
+                "q": "¿Requisitos y requerimientos es lo mismo?",
+                "a": "En la práctica, sí: «requerimientos» se usa mucho en Latinoamérica y «requisitos» es lo habitual en España y en la terminología técnica."
+            }
+        ]
+    },
+    "prompt-para-revisar-las-reglas-de-un-firewall-con-ia-reglas-abiertas-duplicadas-o-sin-uso-fortigate-y-otros": {
+        "answer": "Exporta solo las reglas del firewall, sustituye IP públicas, dominios y nombres por alias y borra cualquier secreto. Después pide a la IA una tabla con las reglas demasiado abiertas, duplicadas, tapadas o sin uso, su riesgo y una propuesta, y revisa cada cambio con quien conozca la red antes de aplicarlo.",
+        "steps": [
+            "Exporta las políticas del firewall, no la configuración completa.",
+            "Sustituye IP públicas, dominios y nombres por alias y quita contraseñas y claves.",
+            "Pega el prompt con el contexto de la red y las reglas ya limpias.",
+            "Responde a sus preguntas y revisa la tabla de problemas y propuestas.",
+            "Aplica los cambios uno a uno, con copia de seguridad y en una ventana de mantenimiento."
+        ],
+        "faq": [
+            {
+                "q": "¿Puedo usar ChatGPT para revisar las reglas de un firewall?",
+                "a": "Sí, para detectar reglas demasiado abiertas, duplicadas o mal ordenadas, siempre que pegues solo las reglas, sin contraseñas ni claves y con las direcciones reales sustituidas por alias. Las propuestas las revisa una persona antes de aplicarlas."
+            },
+            {
+                "q": "¿Cómo exportar las reglas de un FortiGate?",
+                "a": "Desde la línea de comandos con show firewall policy, o copiándolas desde el listado de políticas de la interfaz. Evita exportar la configuración completa, que incluye secretos."
+            },
+            {
+                "q": "¿Qué es una regla de firewall tapada?",
+                "a": "Una regla que nunca se aplica porque otra anterior, más general, ya cubre el mismo tráfico. Suele aparecer cuando se añaden reglas con los años sin revisar el orden."
+            },
+            {
+                "q": "¿Qué datos no debo pegar nunca en una IA al revisar un firewall?",
+                "a": "Contraseñas, claves precompartidas de VPN, certificados, usuarios y, si no hace falta, direcciones IP públicas, dominios y nombres de clientes. Sustitúyelos por alias antes de pegar nada."
+            }
+        ]
     }
 }

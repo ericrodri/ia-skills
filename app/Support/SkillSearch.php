@@ -84,6 +84,42 @@ class SkillSearch
         'ecomerce' => ['ecommerce', 'tienda'],
         'eccommerce' => ['ecommerce', 'tienda'],
         'ecommerce' => ['tienda'],
+        // Búsquedas sin resultado del 22-11 al 11-12-2026. Las fichas dicen
+        // la palabra de la derecha.
+        'alquiler' => ['arrendamiento', 'alquilar', 'arrendar'],
+        'alquilar' => ['alquiler', 'arrendamiento'],
+        'arrendamiento' => ['alquiler'],
+        'venta' => ['compraventa', 'vender'],
+        'piso' => ['vivienda', 'casa', 'inmueble'],
+        'propiedad' => ['vivienda', 'inmueble', 'piso'],
+        'propiedades' => ['vivienda', 'inmueble', 'piso'],
+        'inquilino' => ['arrendatario', 'alquiler'],
+        'casero' => ['arrendador', 'propietario'],
+        'manteniendo' => ['mantener', 'mantienen', 'perder', 'conservar'],
+        'archivo' => ['documento', 'pdf', 'fichero'],
+        'archivos' => ['documento', 'pdf', 'fichero'],
+        'informacion' => ['datos'],
+        'lapida' => ['epitafio'],
+        'epitafio' => ['lapida'],
+        'crochet' => ['ganchillo'],
+        'ganchillo' => ['crochet'],
+        'search' => ['research', 'investigacion'],
+        'forecast' => ['prevision', 'forecasting'],
+        'finantial' => ['financiero', 'financiera', 'finanzas'],
+        'elicitacion' => ['requisitos', 'requerimientos'],
+        'requerimientos' => ['requisitos'],
+        'requisitos' => ['requerimientos'],
+        'critico' => ['critica', 'resena'],
+        'resena' => ['critica'],
+        'cine' => ['pelicula'],
+        'pelicula' => ['cine'],
+        // Erratas reales del mismo periodo.
+        'vunerabilidades' => ['vulnerabilidades'],
+        'vuneravilidades' => ['vulnerabilidades'],
+        'ingeneria' => ['ingenieria'],
+        'optimazer' => ['optimizar', 'tokens'],
+        'token' => ['tokens'],
+        'promt' => ['prompt'],
     ];
 
     /**
@@ -95,6 +131,11 @@ class SkillSearch
     private const PHRASES = [
         'hoja de vida' => 'curriculum',
         'hojas de vida' => 'curriculum',
+        'power point' => 'powerpoint',
+        'micro dramas' => 'microdramas',
+        'micro drama' => 'microdrama',
+        'deep search' => 'deep research',
+        'deep seach' => 'deep research',
     ];
 
     /**
@@ -104,6 +145,9 @@ class SkillSearch
     private const STOPWORDS = [
         'de', 'del', 'la', 'las', 'el', 'los', 'un', 'una', 'y', 'o', 'en', 'con', 'para', 'por', 'que', 'mi', 'tu', 'al',
         'skill', 'skills', 'prompt', 'prompts', 'ia', 'ai',
+        // Búsquedas escritas como una pregunta o un encargo: «cómo modernizar
+        // un logotipo…», «hazme un guion…», «cómo puedo ganar dinero…».
+        'como', 'puedo', 'quiero', 'necesito', 'hazme', 'hasme', 'dame', 'me', 'mis', 'sus', 'unos', 'unas',
     ];
 
     /**
@@ -147,7 +191,7 @@ class SkillSearch
         if (DB::connection()->getDriverName() !== 'pgsql') {
             foreach ($words as $word) {
                 $query->where(function ($q) use ($word) {
-                    foreach ([$word, ...self::synonyms($word)] as $variant) {
+                    foreach (self::variants($word) as $variant) {
                         $like = '%'.$variant.'%';
                         $q->orWhere('title', 'like', $like)->orWhere('description', 'like', $like);
                     }
@@ -218,7 +262,7 @@ class SkillSearch
         if (DB::connection()->getDriverName() !== 'pgsql') {
             $query->where(function ($q) use ($words) {
                 foreach ($words as $word) {
-                    foreach ([$word, ...self::synonyms($word)] as $variant) {
+                    foreach (self::variants($word) as $variant) {
                         $like = '%'.$variant.'%';
                         $q->orWhere('title', 'like', $like)->orWhere('description', 'like', $like);
                     }
@@ -300,7 +344,43 @@ class SkillSearch
             $bindings[] = $synonym;
         }
 
+        // El índice es 'simple', sin raíces: «productos» no encontraba
+        // «producto» ni «propiedades», «propiedad». El singular va como prefijo.
+        if (($singular = self::singular($word)) !== null) {
+            $parts[] = "to_tsquery('simple', unaccent(?) || ':*')";
+            $bindings[] = $singular;
+        }
+
         return [count($parts) === 1 ? $parts[0] : '('.implode(' || ', $parts).')', $bindings];
+    }
+
+    /**
+     * La palabra, sus sinónimos y su singular, para el respaldo con LIKE.
+     *
+     * @return list<string>
+     */
+    private static function variants(string $word): array
+    {
+        return array_values(array_filter([$word, ...self::synonyms($word), self::singular($word)]));
+    }
+
+    /**
+     * Singular aproximado de un plural español: «archivos» → «archivo»,
+     * «propiedades» → «propiedad», «imágenes» → «imagen». Devuelve null si
+     * la palabra no parece plural o el resultado sería tan corto (menos de
+     * cuatro letras) que como prefijo traería medio catálogo.
+     */
+    public static function singular(string $word): ?string
+    {
+        $word = self::tsWord(self::normalize($word));
+
+        if (mb_strlen($word) < 5 || ! str_ends_with($word, 's') || str_ends_with($word, 'ss')) {
+            return null;
+        }
+
+        $stem = preg_match('/[^aeiou]es$/', $word) ? mb_substr($word, 0, -2) : mb_substr($word, 0, -1);
+
+        return mb_strlen($stem) >= 4 ? $stem : null;
     }
 
     /**

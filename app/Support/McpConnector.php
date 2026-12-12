@@ -150,6 +150,19 @@ class McpConnector
         }
 
         if (empty($sections)) {
+            // Como en la web: antes de un «no hay nada», las fichas que
+            // coinciden con alguna de las palabras. Una IA que pregunta con
+            // una frase entera («cómo revisar un contrato de alquiler de un
+            // piso») se quedaba sin nada porque se exigían todas.
+            $close = Skill::published()->with('profession:id,name,slug')
+                ->when($profession, fn ($q) => $q->whereHas('profession', fn ($p) => $p->where('slug', $profession)));
+
+            if (SkillSearch::anyWord($close, $term) && ($close = $close->limit($limit)->get())->isNotEmpty()) {
+                return $this->text("Ninguna skill coincide con todas las palabras de «{$term}». Las más cercanas:\n\n"
+                    .$close->map(fn (Skill $s) => $this->line($s))->implode("\n")
+                    ."\n\nUsa get_skill con el slug para leer el prompt completo.");
+            }
+
             return $this->text("No hay skills para «{$term}». Prueba con otras palabras o sin filtro de profesión.");
         }
 

@@ -131,6 +131,49 @@ class SearchImprovementsTest extends TestCase
         $this->assertSame([], SkillSearch::synonyms('flutter'));
     }
 
+    public function test_el_singular_de_los_plurales(): void
+    {
+        $this->assertSame('archivo', SkillSearch::singular('archivos'));
+        $this->assertSame('propiedad', SkillSearch::singular('Propiedades'));
+        $this->assertSame('imagen', SkillSearch::singular('imágenes'));
+        $this->assertSame('token', SkillSearch::singular('tokens'));
+        // Muy corto como prefijo, no es plural o acaba en doble s.
+        $this->assertNull(SkillSearch::singular('redes'));
+        $this->assertNull(SkillSearch::singular('logo'));
+        $this->assertNull(SkillSearch::singular('express'));
+    }
+
+    public function test_los_plurales_encuentran_las_fichas_en_singular(): void
+    {
+        Skill::factory()->create(['title' => 'Extraer datos de un archivo PDF a una tabla', 'description' => 'Facturas y contratos']);
+
+        $this->get('/skills?q='.urlencode('extraer información de archivos'))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->where('skills.total', 1));
+    }
+
+    public function test_las_busquedas_en_forma_de_pregunta_encuentran_la_ficha(): void
+    {
+        Skill::factory()->create([
+            'title' => 'Prompt para mejorar o modernizar un logo con IA sin perder su esencia',
+            'description' => 'Tres propuestas que mantienen lo que la gente ya reconoce.',
+        ]);
+
+        // Búsqueda real del 10-12-2026.
+        $this->get('/skills?q='.urlencode('cómo modernizar un logotipo manteniendo la esencia'))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->where('skills.total', 1));
+    }
+
+    public function test_alquiler_encuentra_los_contratos_de_arrendamiento(): void
+    {
+        Skill::factory()->create(['title' => 'Redactar y revisar contratos de arrendamiento comercial', 'description' => 'Locales y oficinas']);
+
+        $this->get('/skills?q='.urlencode('contratos alquiler'))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->where('skills.total', 1));
+    }
+
     public function test_sin_resultados_sugiere_fichas_que_coinciden_con_alguna_palabra(): void
     {
         $match = Skill::factory()->create(['title' => 'Quitar el fondo de una foto', 'description' => 'Recorte limpio']);
