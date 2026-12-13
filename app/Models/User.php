@@ -38,7 +38,9 @@ class User extends Authenticatable implements MustVerifyEmail
     /** Usernames que chocar�an con rutas o se prestar�an a suplantaci�n. */
     public const RESERVED_USERNAMES = ['admin', 'administrador', 'ia-skills', 'soporte', 'api', 'equipo', 'moderador'];
 
-    protected $hidden = ['password', 'remember_token', 'api_token'];
+    // prompt_data: lo que escribe en los huecos de los prompts; solo se manda
+    // a su dueño, en las props de la ficha (App\Support\MyPromptData).
+    protected $hidden = ['password', 'remember_token', 'api_token', 'prompt_data'];
 
     protected function casts(): array
     {
@@ -53,6 +55,7 @@ class User extends Authenticatable implements MustVerifyEmail
             'last_seen_at' => 'datetime',
             'seen_days' => 'integer',
             'welcome_sent_at' => 'datetime',
+            'prompt_data' => 'array',
         ];
     }
 

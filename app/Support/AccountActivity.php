@@ -48,6 +48,14 @@ class AccountActivity
             'returned' => $new()->where('seen_days', '>=', 2)->count(),
             'welcomed' => $new()->whereNotNull('welcome_sent_at')->count(),
             'active' => $accounts()->whereBetween('last_seen_at', [$from.' 00:00:00', $to.' 23:59:59'])->count(),
+            // Fase 2 (13-12-2026, MyPromptData): cuentas que usan prompts con la
+            // sesión iniciada y cuentas con datos guardados para rellenarlos.
+            'using' => DB::table('skill_uses')
+                ->join('users', 'users.id', '=', 'skill_uses.user_id')
+                ->where('users.is_admin', false)
+                ->whereBetween('skill_uses.last_used_at', [$from.' 00:00:00', $to.' 23:59:59'])
+                ->distinct()->count('skill_uses.user_id'),
+            'withData' => $accounts()->whereNotNull('prompt_data')->count(),
         ];
     }
 }

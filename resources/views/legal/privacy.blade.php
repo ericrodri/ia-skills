@@ -58,6 +58,7 @@
             <h2 id="finalidades">3. Para qué los usamos y con qué base legal</h2>
             <ul>
                 <li><strong>Prestar el servicio</strong> (tu cuenta, publicar, votar, guardar, tu perfil público): es necesario para cumplir las condiciones de uso que aceptas al registrarte (art. 6.1.b RGPD).</li>
+                <li><strong>Tus prompts y tus datos</strong>: con cuenta, guardamos qué prompts has copiado o abierto en una IA y lo que escribes en sus huecos (por ejemplo, el tipo de empresa o el sector), para mostrarte tu historial y rellenar esos huecos solos la próxima vez. Puedes borrar esos datos cuando quieras desde Guardadas. Forma parte del servicio (art. 6.1.b RGPD).</li>
                 <li><strong>Avisos sobre tu actividad</strong> (tu skill se ha aprobado o rechazado, alguien la ha comentado o ha respondido a tu comentario): forman parte del servicio y puedes desactivarlos en cualquier momento desde tu perfil (art. 6.1.b RGPD).</li>
                 <li><strong>Resumen semanal por email:</strong> solo si lo pides expresamente. Sin cuenta, además, tienes que confirmarlo desde un email antes de recibir nada. Base legal: tu consentimiento (art. 6.1.a RGPD), que puedes retirar con un clic desde cualquier email. Si pides el pack de skills de una profesión, el formulario te lo avisa: te enviamos el enlace de descarga al confirmar y quedas apuntado al resumen semanal, del que puedes darte de baja cuando quieras sin perder el pack. Guardamos de qué formulario llegaste para saber qué pack enviarte.</li>
                 <li><strong>Seguridad y prevención de abusos</strong> (límites de peticiones por IP, protección contra spam y accesos no autorizados): interés legítimo en mantener la web segura (art. 6.1.f RGPD).</li>
@@ -107,7 +108,7 @@
                 <li><strong>XSRF-TOKEN</strong>: protege los formularios contra envíos falsificados desde otras webs.</li>
                 <li><strong>remember_web_…</strong>: solo si marcas «Recordarme» al iniciar sesión, para no tener que volver a entrar.</li>
             </ul>
-            <p>Además, tu navegador guarda en su almacenamiento local si prefieres el modo claro u oscuro. Ese dato no se envía a nuestro servidor.</p>
+            <p>Además, tu navegador guarda en su almacenamiento local si prefieres el modo claro u oscuro y, sin cuenta, tus últimos prompts usados y lo que escribes en sus huecos, para recordártelos la próxima vez. Esos datos no se envían a nuestro servidor; puedes borrarlos desde la página de Guardadas o borrando los datos del sitio en tu navegador.</p>
 
             <h2 id="menores">8. Menores</h2>
             <p>Para crear una cuenta o suscribirte debes tener al menos 14 años.</p>

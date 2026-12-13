@@ -140,7 +140,7 @@ class WelcomeAndActivityTest extends TestCase
         User::factory()->create(['is_admin' => true, 'seen_days' => 5, 'last_seen_at' => now()]);
 
         $this->assertSame(
-            ['new' => 2, 'returned' => 1, 'welcomed' => 1, 'active' => 1],
+            ['new' => 2, 'returned' => 1, 'welcomed' => 1, 'active' => 1, 'using' => 0, 'withData' => 0],
             AccountActivity::report(now()->subDays(6)->toDateString(), now()->toDateString()),
         );
     }

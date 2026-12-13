@@ -3,6 +3,7 @@ import { Head, Link, router } from '@inertiajs/vue3'
 import { computed, ref, watch } from 'vue'
 import AppLayout from '@/Layouts/AppLayout.vue'
 import SkillCard from '@/Components/SkillCard.vue'
+import RecentPrompts from '@/Components/RecentPrompts.vue'
 
 const props = defineProps({
     skills: Object,
@@ -105,6 +106,9 @@ function clearAll() {
 
     <AppLayout>
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+            <!-- Quien vuelve encuentra a mano lo que ya usó (utils/myData) -->
+            <RecentPrompts class="mb-6" />
+
             <!-- Header + search -->
             <div class="mb-8">
                 <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4">Explorar skills de IA</h1>

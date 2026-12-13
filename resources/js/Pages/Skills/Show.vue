@@ -10,6 +10,7 @@ import { promptFields, fillPrompt, promptSegments } from '@/utils/promptFields'
 import { manualCopyPart } from '@/utils/manualCopy'
 import { promptFixes, promptParts } from '@/utils/promptParts'
 import { markPressed } from '@/utils/affiliate'
+import { prefill, rememberValues, pushRecent } from '@/utils/myData'
 
 import { computed } from 'vue'
 
@@ -43,6 +44,9 @@ const props = defineProps({
     // Skill privada: { viaLink, url }. url (el enlace para compartir) solo
     // llega al autor; viaLink indica que quien la ve llegó con ese enlace.
     share: { type: Object, default: null },
+    // Con cuenta: { fields, values } para rellenar los huecos solos
+    // (App\Support\MyPromptData). Sin cuenta sale del navegador (utils/myData).
+    myData: { type: Object, default: null },
 })
 
 // Qué botones se usan en la ficha (App\Support\SkillActions). Sin cookies ni
@@ -110,7 +114,10 @@ function copyFix(i) {
     setTimeout(() => { if (fixCopied.value === i) fixCopied.value = -1 }, 2000)
     track('vuelta_arreglo')
 }
-function markUsed() { usedPrompt = true }
+function markUsed() {
+    usedPrompt = true
+    pushRecent(props.skill.slug, props.skill.title)
+}
 function onVisibility() {
     if (document.visibilityState === 'hidden') {
         if (usedPrompt) hiddenAt = Date.now()
@@ -226,8 +233,9 @@ const resourceTypeInfo = {
 const showTypeInfo = ref(false)
 
 // Huecos del prompt ([actividad], [año]…): se rellenan sobre la ficha y todos
-// los botones (copiar, abrir en una IA) usan ya el prompt rellenado. Lo que
-// escribe el visitante no sale de su navegador.
+// los botones (copiar, abrir en una IA) usan ya el prompt rellenado. Sin
+// cuenta, lo que escribe no sale de su navegador; con cuenta se guarda en ella
+// (persistValues, más abajo).
 const fields = computed(() => promptFields(props.skill.prompt_content))
 const values = ref({})
 const showFields = ref(false)
@@ -254,11 +262,38 @@ function onFieldInput() {
         trackedFill = true
         track('rellenar')
     }
+    persistValues()
 }
 
 function clearFields() {
     values.value = {}
+    if (prefilledCount.value) track('autorrelleno_quitar')
+    prefilledCount.value = 0
+    persistValues()
 }
+
+// Lo que escribe se recuerda (utils/myData): al volver a esta ficha y, los
+// datos de perfil, en los huecos iguales de otras. Con cuenta se guarda
+// también en el servidor, para cualquier dispositivo.
+const prefilledCount = ref(0)
+let persistTimer = null
+function persistValues() {
+    clearTimeout(persistTimer)
+    persistTimer = setTimeout(() => {
+        const { shared } = rememberValues(props.skill.slug, fields.value, values.value)
+        if (!auth?.user) return
+        axios.put(route('my-data.update'), { skill: props.skill.slug, fields: shared, values: values.value }).catch(() => {})
+    }, 800)
+}
+
+onMounted(() => {
+    if (!fields.value.length) return
+    const { values: initial, count } = prefill(fields.value, props.skill.slug, props.myData)
+    if (!count) return
+    values.value = initial
+    prefilledCount.value = count
+    track('autorrelleno')
+})
 
 async function vote(value) {
     if (!auth?.user) { router.visit(route('login')); return }
@@ -679,12 +714,19 @@ function submitComment() {
                                 @click="openFields()"
                                 class="w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left"
                             >
-                                <span class="text-sm text-amber-900 dark:text-amber-200">
+                                <span v-if="prefilledCount && filledCount" class="text-sm text-amber-900 dark:text-amber-200">
+                                    <strong>{{ filledCount }} de {{ fields.length }} {{ fields.length === 1 ? 'dato rellenado' : 'datos rellenados' }}</strong>
+                                    <span> con lo que escribiste otra vez</span>
+                                </span>
+                                <span v-else class="text-sm text-amber-900 dark:text-amber-200">
                                     <strong>{{ fields.length === 1 ? '1 dato por rellenar' : `${fields.length} datos por rellenar` }}</strong>
                                     <span class="hidden sm:inline"> · los botones enviarán el prompt ya completo</span>
                                 </span>
-                                <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white transition-colors">Rellenar aquí</span>
+                                <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white transition-colors">{{ prefilledCount && filledCount ? 'Revisar' : 'Rellenar aquí' }}</span>
                             </button>
+                            <p v-if="!showFields && prefilledCount && filledCount" class="px-4 pb-2.5 -mt-1 text-xs text-amber-700 dark:text-amber-400">
+                                ¿No son para esta vez? <button type="button" @click="clearFields" class="font-medium underline hover:no-underline">Quitar mis datos de este prompt</button>
+                            </p>
                             <div v-else class="p-4">
                                 <div class="flex items-center justify-between gap-3 mb-3">
                                     <p class="text-sm font-semibold text-amber-900 dark:text-amber-200">
@@ -730,7 +772,11 @@ function submitComment() {
                                         </div>
                                     </div>
                                 </div>
-                                <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">Lo que escribes no sale de tu navegador. Los datos que dejes vacíos se envían entre corchetes, para que se los des a la IA.</p>
+                                <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">
+                                    <template v-if="$page.props.auth?.user">Se guardan en tu cuenta para la próxima vez y para rellenar los mismos datos en otros prompts. Puedes borrarlos en <Link :href="route('skills.saved')" class="underline hover:no-underline">Guardadas</Link>.</template>
+                                    <template v-else>Se recuerdan solo en este navegador, para la próxima vez y para rellenar los mismos datos en otros prompts.</template>
+                                    Los que dejes vacíos se envían entre corchetes, para que se los des a la IA.
+                                </p>
                             </div>
                         </div>
                         <div class="relative">

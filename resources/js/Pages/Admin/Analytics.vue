@@ -223,6 +223,8 @@ const mcpCards = [
                     <div><dt class="text-gray-500 dark:text-gray-400" title="De las nuevas, las que han vuelto otro día">Han vuelto otro día</dt><dd class="text-xl font-semibold tabular-nums text-gray-900 dark:text-white">{{ n(report.accounts.returned) }}</dd></div>
                     <div><dt class="text-gray-500 dark:text-gray-400" title="De las nuevas, a las que se mandó el pack de bienvenida">Con pack de bienvenida</dt><dd class="text-xl font-semibold tabular-nums text-gray-900 dark:text-white">{{ n(report.accounts.welcomed) }}</dd></div>
                     <div><dt class="text-gray-500 dark:text-gray-400" title="Cuentas de cualquier fecha con actividad en el periodo">Activas</dt><dd class="text-xl font-semibold tabular-nums text-gray-900 dark:text-white">{{ n(report.accounts.active) }}</dd></div>
+                    <div><dt class="text-gray-500 dark:text-gray-400" title="Cuentas que han copiado o abierto un prompt con la sesión iniciada en el periodo (desde el 13-12-2026)">Usan prompts con cuenta</dt><dd class="text-xl font-semibold tabular-nums text-gray-900 dark:text-white">{{ n(report.accounts.using ?? 0) }}</dd></div>
+                    <div><dt class="text-gray-500 dark:text-gray-400" title="Cuentas con datos guardados para rellenar prompts (total)">Con datos guardados</dt><dd class="text-xl font-semibold tabular-nums text-gray-900 dark:text-white">{{ n(report.accounts.withData ?? 0) }}</dd></div>
                 </dl>
             </section>
 

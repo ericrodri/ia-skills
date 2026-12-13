@@ -58,6 +58,10 @@ class SkillActions
         // Desde el 2026-12-02 el panel ofrece antes las correcciones de «SI NO
         // SALE BIEN» para pegar en la conversación.
         'vuelta_arreglo' => 'Copiar una corrección del panel al volver de la IA',
+        // Fase 2 de las cuentas (13-12-2026, App\Support\MyPromptData).
+        'autorrelleno' => 'Ficha rellenada sola con datos de otra visita',
+        'autorrelleno_quitar' => 'Quitar los datos rellenados solos',
+        'reciente' => 'Abrir un prompt de «Tus últimos prompts»',
         // Embudo de «Guardar» sin cuenta (App\Support\PendingSave), desde el
         // 2026-11-26. Los tres últimos los apunta el servidor, no el navegador.
         'guardar_sin_cuenta' => 'Pulsar «Guardar» sin cuenta',
@@ -78,13 +82,24 @@ class SkillActions
             return false;
         }
 
-        if (Analytics::isBot((string) $request->userAgent()) || $request->user()?->is_admin) {
+        if (Analytics::isBot((string) $request->userAgent())) {
             return false;
         }
 
         $skillId = DB::table('skills')->where('slug', $slug)->where('status', 'published')->value('id');
 
         if ($skillId === null) {
+            return false;
+        }
+
+        // Con cuenta, el prompt usado entra en su historial (/guardadas),
+        // también el de los admins: es su historial, no una estadística.
+        $user = $request->user();
+        if ($user && in_array($action, MyPromptData::USE_ACTIONS, true)) {
+            MyPromptData::recordUse($user, $skillId);
+        }
+
+        if ($user?->is_admin) {
             return false;
         }
 

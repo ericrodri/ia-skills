@@ -8,6 +8,7 @@ use App\Models\Profession;
 use App\Models\Skill;
 use App\Models\SkillVersion;
 use App\Support\Affiliates;
+use App\Support\MyPromptData;
 use App\Support\ProfessionPack;
 use App\Support\RelatedContent;
 use App\Support\SearchMisses;
@@ -330,6 +331,8 @@ class SkillController extends Controller
             'affiliateDisclosure' => Affiliates::DISCLOSURE,
             'packOffer' => $packOffer,
             'share' => $this->shareData($skill, $user?->id === $skill->user_id, $viaLink),
+            // Con cuenta, sus datos para rellenar los huecos solos (App\Support\MyPromptData).
+            'myData' => $user ? MyPromptData::forSkill($user, $skill) : null,
         ]);
     }
 

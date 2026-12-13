@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Skill;
+use App\Support\MyPromptData;
 use App\Support\WelcomePack;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -54,6 +55,9 @@ class SavedSkillController extends Controller
             'hasApiToken' => (bool) $request->user()->api_token,
             // Aquí aterriza la cuenta nueva: el pack de regalo (App\Support\WelcomePack).
             'welcome' => WelcomePack::offer($request->user(), $skills->total() > 0),
+            // Historial de prompts usados y cuántos datos tiene guardados (App\Support\MyPromptData).
+            'recent' => $skills->currentPage() === 1 ? MyPromptData::recent($request->user()) : [],
+            'myDataCount' => MyPromptData::count($request->user()),
         ]);
     }
 }

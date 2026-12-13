@@ -3,6 +3,7 @@ import { Head, Link, usePage } from '@inertiajs/vue3'
 import { computed } from 'vue'
 import AppLayout from '@/Layouts/AppLayout.vue'
 import SkillCard from '@/Components/SkillCard.vue'
+import RecentPrompts from '@/Components/RecentPrompts.vue'
 
 defineProps({
     professions: Array,
@@ -49,6 +50,11 @@ const shareRoute = computed(() => auth?.user ? route('skills.create') : route('r
                 </div>
             </div>
         </section>
+
+        <!-- Quien vuelve encuentra a mano lo que ya usó (utils/myData) -->
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <RecentPrompts class="mt-8" />
+        </div>
 
         <!-- Lo más usado: las fichas con más visitantes en 7 días (HomeController::popularSkills) -->
         <section v-if="popularSkills.length" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12">

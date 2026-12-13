@@ -24,6 +24,7 @@ use App\Http\Controllers\ThemePackController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RankingController;
 use App\Http\Controllers\SavedSkillController;
+use App\Http\Controllers\MyDataController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SkillController;
 use App\Http\Controllers\SkillMarkdownController;
@@ -117,6 +118,13 @@ Route::get('/privacidad', [LegalController::class, 'privacy'])->name('legal.priv
 // exigía y solo una de cada cuatro altas llegaba a confirmarlo (26-11-2026).
 Route::post('/skills/{skill:slug}/guardar', [SavedSkillController::class, 'toggle'])
     ->middleware(['auth', 'throttle:votes'])->name('skills.save');
+
+// «Mis datos»: lo que la cuenta escribe en los huecos de los prompts
+// (App\Support\MyPromptData). Tampoco exige confirmar el email.
+Route::put('/mis-datos', [MyDataController::class, 'update'])
+    ->middleware(['auth', 'throttle:60,1'])->name('my-data.update');
+Route::delete('/mis-datos', [MyDataController::class, 'destroy'])
+    ->middleware('auth')->name('my-data.destroy');
 
 // Auth-protected routes
 Route::middleware(['auth', 'verified'])->group(function () {
