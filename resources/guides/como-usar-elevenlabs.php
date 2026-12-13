@@ -8,9 +8,9 @@ return [
     'excerpt' => 'ElevenLabs es la herramienta de referencia para generar voces con IA. Tiene plan gratuito, voces en castellano y latino, clonación de voz, doblaje y efectos de sonido. Esta guía explica qué hace cada función y cuándo merece la pena pagar.',
     'category' => 'Herramientas',
     'published' => '2026-11-07',
-    'updated' => '2026-11-07',
+    'updated' => '2026-12-13',
     'readingMinutes' => 8,
-    'words' => 1316,
+    'words' => 1387,
     'about' => 'ElevenLabs, plataforma de voces y audio con inteligencia artificial',
     'related' => ['convertir-texto-a-voz-con-ia', 'clonar-tu-voz-con-ia', 'doblar-un-video-con-ia', 'crear-un-podcast-con-ia', 'crear-videos-con-ia', 'synthesia-vs-heygen'],
     'toc' => [
@@ -22,7 +22,7 @@ return [
         'cuidado' => 'Lo que conviene saber antes de publicar',
     ],
     'faq' => [
-        '¿ElevenLabs es gratis?' => 'Tiene un plan gratuito con una cantidad de créditos al mes que da para unos minutos de audio, suficiente para probar las voces. Pero el plan gratis no incluye licencia comercial y obliga a citar a ElevenLabs, y tampoco permite clonar tu voz. Para usar el audio en un vídeo monetizado, un anuncio o un curso de pago necesitas, como mínimo, el plan Starter.',
+        '¿ElevenLabs es gratis?' => 'Sí, tiene un plan gratuito con 10.000 créditos al mes, que dan para unos 10 minutos de audio, suficiente para probar las voces. Pero el plan gratis no incluye licencia comercial y obliga a citar a ElevenLabs, y tampoco permite clonar tu voz. Para usar el audio en un vídeo monetizado, un anuncio o un curso de pago necesitas, como mínimo, el plan Starter.',
         '¿ElevenLabs habla español de España?' => 'Sí. Tiene voces en castellano y en español latinoamericano, y sus modelos multilingües leen bien el español. En la biblioteca de voces puedes filtrar por idioma y acento. Si una voz suena con acento que no quieres, prueba otra o indica el acento al diseñar la voz.',
         '¿Cuánto cuesta ElevenLabs?' => 'En otoño de 2026, el plan Starter rondaba los 5 o 6 dólares al mes y el Creator unos 22, con planes superiores para uso profesional. Cada plan da una cantidad de créditos mensuales que se gastan según los caracteres que conviertes en voz. Los precios cambian a menudo: compruébalos en su web antes de contratar.',
         '¿Puedo usar las voces de ElevenLabs en YouTube?' => 'Sí, con un plan de pago, que incluye licencia comercial. Con el plan gratis tienes que atribuir el audio a ElevenLabs y no puedes usarlo comercialmente. Además, si la voz imita a una persona real o el vídeo puede confundir, YouTube pide marcar el contenido como alterado o sintético.',
@@ -31,6 +31,8 @@ return [
     'ctaTitle' => 'Guiones listos para ElevenLabs',
     'ctaBody' => 'El resultado depende sobre todo del texto. En el catálogo tienes prompts para preparar <a href="/skills/locucion-de-un-curso-online-con-elevenlabs-lecciones-preparadas-para-voz-con-ia">la locución de un curso</a>, <a href="/skills/narrar-un-capitulo-de-audiolibro-con-elevenlabs-texto-voces-y-pausas">un capítulo de audiolibro</a> o <a href="/skills/voz-en-off-para-videos-cortos-de-redes-con-elevenlabs">la voz en off de un vídeo corto</a>.',
     'body' => <<<'HTML'
+<p><strong>En resumen:</strong> sí, ElevenLabs se puede usar gratis y en español. El plan gratuito da 10.000 créditos al mes, unos 10 minutos de voz, suficiente para probar las voces. Pero no permite uso comercial ni clonar tu voz, y no existe una versión gratis ilimitada. Para monetizar el audio necesitas al menos el plan Starter, de unos 6 dólares al mes en diciembre de 2026.</p>
+
 <p>Si alguna vez has oído un vídeo con una voz de IA que no sonaba a robot, es probable que estuviera hecha con ElevenLabs. Es la herramienta más usada para convertir texto en voz con calidad profesional, y en los últimos años ha añadido clonación de voz, doblaje de vídeos, efectos de sonido y música.</p>
 
 <p>Esta guía explica qué hace, cómo empezar en español, qué incluye el plan gratis y en qué casos compensa pagar.</p>
@@ -93,7 +95,7 @@ return [
         <tr><th>Plan</th><th>Precio aproximado</th><th>Lo importante</th></tr>
     </thead>
     <tbody>
-        <tr><td>Gratis</td><td>0 €</td><td>Unos minutos de audio al mes. Sin licencia comercial: hay que citar a ElevenLabs. Sin clonación de voz</td></tr>
+        <tr><td>Gratis</td><td>0 €</td><td>10.000 créditos al mes, unos 10 minutos de audio. Sin licencia comercial: hay que citar a ElevenLabs. Sin clonación de voz</td></tr>
         <tr><td>Starter</td><td>5–6 $ al mes</td><td>Licencia comercial y clonación rápida de voz</td></tr>
         <tr><td>Creator</td><td>Unos 22 $ al mes</td><td>Bastantes más créditos y clonación profesional, la de más calidad</td></tr>
         <tr><td>Pro y superiores</td><td>Desde unos 99 $ al mes</td><td>Para producción en volumen y equipos</td></tr>
