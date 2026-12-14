@@ -81,6 +81,25 @@ class SearchImprovementsTest extends TestCase
             ->assertInertia(fn ($page) => $page->where('skills.total', 2));
     }
 
+    public function test_los_guiones_separan_palabras_y_las_erratas_de_design_encuentran_la_ficha(): void
+    {
+        Skill::factory()->create(['title' => 'Grill Me — Claude te interroga sobre tu plan', 'description' => 'Skill de Matt Pocock']);
+        Skill::factory()->create(['title' => 'Frontend Design — La skill oficial de Anthropic', 'description' => 'Interfaces con criterio visual']);
+        Skill::factory()->create(['title' => 'Plan de marketing', 'description' => 'Campañas']);
+
+        // «grill-me» se buscaba como una sola palabra y la ficha dice «Grill Me».
+        $this->get('/skills?q=grill-me')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->where('skills.total', 1)
+                ->where('skills.data.0.title', 'Grill Me — Claude te interroga sobre tu plan'));
+
+        foreach (['frontend desing', 'fronted design', 'frontend-desgin'] as $q) {
+            $this->get('/skills?q='.urlencode($q))
+                ->assertOk()
+                ->assertInertia(fn ($page) => $page->where('skills.total', 1));
+        }
+    }
+
     public function test_el_title_lleva_la_marca_solo_si_cabe(): void
     {
         $this->assertSame('Prompt para un logo | ia-skills', Seo::normalize(['title' => 'Prompt para un logo'])['title']);

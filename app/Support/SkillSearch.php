@@ -120,6 +120,11 @@ class SkillSearch
         'optimazer' => ['optimizar', 'tokens'],
         'token' => ['tokens'],
         'promt' => ['prompt'],
+        // «frontend desing», «frontend desgin» y «fronted» (13-12-2026): la
+        // ficha de Frontend Design existe, pero las erratas no la encontraban.
+        'fronted' => ['frontend'],
+        'desing' => ['design', 'diseno'],
+        'desgin' => ['design', 'diseno'],
     ];
 
     /**
@@ -165,7 +170,9 @@ class SkillSearch
     public static function apply($query, ?string $term, bool $matchProfessionName = false): bool
     {
         $term = self::replacePhrases(trim((string) $term));
-        $words = array_values(array_filter(preg_split('/\s+/', $term)));
+        // Los guiones también separan palabras: «grill-me» se buscaba como un
+        // solo término y la ficha «Grill Me» no aparecía (13-12-2026).
+        $words = array_values(array_filter(preg_split('/[\s\-]+/', $term)));
 
         if ($words === []) {
             return false;
@@ -251,7 +258,7 @@ class SkillSearch
     public static function anyWord($query, ?string $term): bool
     {
         $words = array_values(array_filter(
-            preg_split('/\s+/', self::replacePhrases(self::normalize((string) $term))),
+            preg_split('/[\s\-]+/', self::replacePhrases(self::normalize((string) $term))),
             fn ($w) => mb_strlen($w) >= 3 && ! in_array($w, self::STOPWORDS, true),
         ));
 
