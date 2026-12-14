@@ -12,6 +12,7 @@ defineProps({
     topSkills: Array,
     collections: { type: Array, default: () => [] },
     whatIsASkill: { type: Array, default: () => [] },
+    seasonalGuides: { type: Array, default: () => [] },
 })
 
 const auth = usePage().props.auth
@@ -54,6 +55,14 @@ const shareRoute = computed(() => auth?.user ? route('skills.create') : route('r
         <!-- Quien vuelve encuentra a mano lo que ya usó (utils/myData) -->
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <RecentPrompts class="mt-8" />
+            <!-- Guías de temporada (HomeController::SEASONAL_GUIDES). Son Blade, así que <a>, no <Link>. -->
+            <p v-if="seasonalGuides.length" class="mt-8 text-sm text-gray-600 dark:text-gray-400">
+                <span class="font-semibold text-gray-800 dark:text-gray-200">De temporada:</span>
+                <template v-for="(g, i) in seasonalGuides" :key="g.url">
+                    <span v-if="i" class="mx-2 text-gray-300 dark:text-gray-600">·</span>
+                    <a :href="g.url" class="ml-1 text-brand-600 dark:text-brand-500 hover:text-brand-700 dark:hover:text-brand-400 font-medium">{{ g.title }} →</a>
+                </template>
+            </p>
         </div>
 
         <!-- Lo más usado: las fichas con más visitantes en 7 días (HomeController::popularSkills) -->

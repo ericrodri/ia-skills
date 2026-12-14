@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Profession;
 use App\Models\Skill;
 use App\Support\Collections;
+use App\Support\Guides;
 use App\Support\Seo;
 use App\Support\SiteData;
 use App\Support\ToolPages;
@@ -29,8 +30,44 @@ class HomeController extends Controller
         'En ia-skills reunimos skills y prompts escritos por profesionales de marketing, desarrollo, diseño, ventas, RRHH, finanzas o legal. La comunidad los vota, así que los más útiles suben arriba. Puedes copiarlos gratis y sin registro, o descargarlos como SKILL.md para usarlos en Claude Code.',
     ];
 
+    /**
+     * Guías de temporada que la portada enlaza solo dentro de su ventana
+     * (mes-día, se repite cada año; si «hasta» es menor que «desde», la
+     * ventana cruza el cambio de año). En diciembre de 2026 la guía de
+     * propósitos no estaba en Google en plena temporada: ninguna ficha la
+     * enlazaba y Googlebot la había visitado dos veces en 14 días.
+     */
+    private const SEASONAL_GUIDES = [
+        ['slug' => 'propositos-de-ano-nuevo-con-ia', 'from' => '12-01', 'until' => '01-15'],
+    ];
+
+    /**
+     * Las guías de temporada vigentes hoy, con su título y su URL.
+     *
+     * @return list<array{title: string, url: string}>
+     */
+    public static function seasonalGuides(): array
+    {
+        $today = now()->format('m-d');
+
+        return collect(self::SEASONAL_GUIDES)
+            ->filter(fn (array $s) => $s['from'] <= $s['until']
+                ? $today >= $s['from'] && $today <= $s['until']
+                : $today >= $s['from'] || $today <= $s['until'])
+            ->map(fn (array $s) => Guides::find($s['slug']))
+            ->filter()
+            ->map(fn (array $g) => [
+                'title' => $g['navTitle'] ?? $g['title'],
+                'url' => route('guides.show', ['slug' => $g['slug']]),
+            ])
+            ->values()
+            ->all();
+    }
+
     public function __invoke(): Response
     {
+        $seasonal = self::seasonalGuides();
+
         $professions = Profession::where('is_active', true)
             ->withCount(['skills as skills_count' => fn ($q) => $q->where('status', 'published')])
             ->orderBy('sort_order')
@@ -80,7 +117,9 @@ class HomeController extends Controller
                     'Qué es una skill de IA y en qué se diferencia de un prompt' => route('guides.show', ['slug' => 'que-es-un-skill-de-ia']),
                     'Qué son los skills de Claude Code' => route('guides.show', ['slug' => 'que-son-los-skills-de-claude-code']),
                     'Prompts de IA por profesión' => route('guides.show', ['slug' => 'prompts-de-ia-por-profesion']),
-                ])->all(),
+                ])->merge(
+                    collect($seasonal)->mapWithKeys(fn (array $g) => ['De temporada: '.$g['title'] => $g['url']])
+                )->all(),
             ],
             'schema' => [
                 Seo::organization(),
@@ -129,6 +168,7 @@ class HomeController extends Controller
             'tools' => $tools,
             'topSkills' => $topSkills,
             'whatIsASkill' => self::WHAT_IS_A_SKILL,
+            'seasonalGuides' => $seasonal,
             'collections' => collect(Collections::all())
                 ->take(3)
                 ->map(fn (array $c) => [

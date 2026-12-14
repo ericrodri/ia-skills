@@ -282,7 +282,12 @@ class SkillController extends Controller
             'guide' => $nextGuide,
         ];
 
-        $this->shareShowSeo($skill, $guides, $neighbours);
+        // En el HTML del servidor van las guías del tema de la ficha (la de
+        // «Siguiente paso» incluida), y las de la profesión solo si no hay
+        // ninguna. Antes iban las dos de «Guías relacionadas»: unas pocas de
+        // relleno se llevaban cientos de enlaces (qué es la IA, 1.058) y 75 de
+        // 208 guías no recibían ninguno (diagnóstico del 14-12-2026).
+        $this->shareShowSeo($skill, $topicGuides !== [] ? $topicGuides : $guides, $neighbours);
 
         $from = '/skills/'.$skill->slug;
         $extra = SkillContent::for($skill->slug);

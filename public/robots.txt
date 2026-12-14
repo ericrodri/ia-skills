@@ -66,6 +66,32 @@ Disallow: /*&q=
 Disallow: /*?sort=
 Disallow: /*&sort=
 
+# Googlebot no indexa los skill.md (962 de 1.000 «rastreadas: sin indexar») y
+# se llevaban el 28 % de sus visitas (diagnóstico del 14-12-2026), en lugar de
+# las fichas y las guías. Solo se le cierran a él: los agentes de IA de arriba
+# los siguen leyendo, y Google-Extended no es un rastreador. Un grupo propio
+# sustituye al de «*», así que repite sus reglas.
+User-agent: Googlebot
+Allow: /
+Disallow: /skills/*/skill.md
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /guardadas
+Disallow: /admin/
+Disallow: /ir/
+Disallow: /skills/crear
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /confirm-password
+Disallow: /*/editar$
+Disallow: /*?q=
+Disallow: /*&q=
+Disallow: /*?sort=
+Disallow: /*&sort=
+
 Sitemap: https://ia-skills.com/sitemap.xml
 
 # Índice en Markdown para motores generativos: https://ia-skills.com/llms.txt
