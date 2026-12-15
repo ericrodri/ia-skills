@@ -125,6 +125,14 @@ class SkillSearch
         'fronted' => ['frontend'],
         'desing' => ['design', 'diseno'],
         'desgin' => ['design', 'diseno'],
+        // «sfx» y «casación vinculante…» (14-12-2026): las fichas dicen
+        // «efectos de sonido» o «jurisprudencia». «vfx» se queda fuera: con
+        // «video» salían 80 fichas de vídeo cualquiera, no efectos visuales.
+        'sfx' => ['sonido'],
+        'casacion' => ['jurisprudencia', 'sentencia'],
+        'sentencia' => ['jurisprudencia'],
+        'sentencias' => ['jurisprudencia', 'sentencia'],
+        'jurisprudencia' => ['sentencia', 'sentencias'],
     ];
 
     /**

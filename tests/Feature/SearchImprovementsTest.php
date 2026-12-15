@@ -100,6 +100,20 @@ class SearchImprovementsTest extends TestCase
         }
     }
 
+    public function test_sfx_y_casacion_encuentran_sus_fichas(): void
+    {
+        Skill::factory()->create(['title' => 'Prompt para crear efectos de sonido con IA para tu vídeo', 'description' => 'Para ElevenLabs']);
+        Skill::factory()->create(['title' => 'Investigar jurisprudencia del sector con IA', 'description' => 'Tendencias legales']);
+        Skill::factory()->create(['title' => 'Plan de marketing', 'description' => 'Campañas']);
+
+        foreach (['sfx' => 'Prompt para crear efectos de sonido con IA para tu vídeo', 'casación' => 'Investigar jurisprudencia del sector con IA', 'sentencias' => 'Investigar jurisprudencia del sector con IA'] as $q => $title) {
+            $this->get('/skills?q='.urlencode($q))
+                ->assertOk()
+                ->assertInertia(fn ($page) => $page->where('skills.total', 1)
+                    ->where('skills.data.0.title', $title));
+        }
+    }
+
     public function test_el_title_lleva_la_marca_solo_si_cabe(): void
     {
         $this->assertSame('Prompt para un logo | ia-skills', Seo::normalize(['title' => 'Prompt para un logo'])['title']);
