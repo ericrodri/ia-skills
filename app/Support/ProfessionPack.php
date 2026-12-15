@@ -30,7 +30,7 @@ class ProfessionPack
      * Dónde se pidió el pack, además de la página de la profesión, para
      * comparar qué formulario trae más altas: "pack:{slug}:{origen}".
      */
-    public const ORIGINS = ['ficha'];
+    public const ORIGINS = ['ficha', 'guia'];
 
     public static function source(Profession $profession, ?string $origin = null): string
     {
@@ -54,7 +54,7 @@ class ProfessionPack
     }
 
     /**
-     * Origen del pack ("ficha"), o null si se pidió desde la página de la profesión.
+     * Origen del pack ("ficha" o "guia"), o null si se pidió desde la página de la profesión.
      */
     public static function originFromSource(?string $source): ?string
     {
@@ -66,6 +66,27 @@ class ProfessionPack
         $origin = Str::contains($rest, ':') ? Str::after($rest, ':') : null;
 
         return in_array($origin, self::ORIGINS, true) ? $origin : null;
+    }
+
+    /**
+     * Pack que se ofrece al final de una guía: el de su profesión principal
+     * (RelatedContent::GUIDES). Antes las guías solo ofrecían «Suscribirme» y
+     * en un mes trajeron 2 altas, frente a las decenas de los packs (15-12-2026).
+     *
+     * @return array{source: string, packTitle: string}|null
+     */
+    public static function forGuide(string $slug): ?array
+    {
+        $professionSlug = RelatedContent::professionForGuide($slug);
+
+        $profession = $professionSlug
+            ? Profession::where('is_active', true)->where('slug', $professionSlug)->first()
+            : null;
+
+        return $profession ? [
+            'source' => self::source($profession, 'guia'),
+            'packTitle' => 'los '.self::SIZE." mejores prompts de {$profession->name}",
+        ] : null;
     }
 
     public static function url(Profession $profession): string

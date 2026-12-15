@@ -60,6 +60,34 @@ class ProfessionPackTest extends TestCase
         Mail::assertSent(NewsletterConfirmationMail::class, fn (NewsletterConfirmationMail $mail) => str_contains($mail->render(), 'Confirmar y descargar el pack'));
     }
 
+    public function test_a_guide_offers_the_pack_of_its_profession_and_keeps_its_origin(): void
+    {
+        Mail::fake();
+
+        // «revisar-un-contrato-con-ia» declara Legal como profesión principal.
+        $this->get(route('guides.show', ['slug' => 'revisar-un-contrato-con-ia']))
+            ->assertOk()
+            ->assertSee('Llévate gratis los 20 mejores prompts de Legal')
+            ->assertSee('value="pack:legal:guia"', false)
+            ->assertSee('Quiero el pack');
+
+        $this->post(route('newsletter.subscribe'), $this->formGuard() + ['email' => 'ana@example.com', 'source' => 'pack:legal:guia'])
+            ->assertRedirect();
+
+        $this->assertSame('pack:legal:guia', NewsletterSubscriber::firstWhere('email', 'ana@example.com')->source);
+        Mail::assertSent(NewsletterConfirmationMail::class, fn (NewsletterConfirmationMail $mail) => str_contains($mail->render(), 'Confirmar y descargar el pack'));
+    }
+
+    public function test_a_guide_without_an_active_profession_keeps_the_plain_newsletter(): void
+    {
+        $this->profession->update(['is_active' => false]);
+
+        $this->get(route('guides.show', ['slug' => 'revisar-un-contrato-con-ia']))
+            ->assertOk()
+            ->assertSee('value="guia:revisar-un-contrato-con-ia"', false)
+            ->assertSee('Suscribirme');
+    }
+
     public function test_an_unknown_origin_is_dropped(): void
     {
         Mail::fake();

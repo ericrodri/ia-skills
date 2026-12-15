@@ -1,7 +1,7 @@
 {{--
     Alta en el resumen semanal sin cuenta (doble opt-in, ver NewsletterController).
     Uso: @include('partials.newsletter-form', ['source' => 'guia:'.$guide['slug']])
-    Con `packTitle` (y un source "tema:…"), ofrece además un pack temático.
+    Con `packTitle` (y un source "tema:…" o "pack:…"), ofrece además un pack.
 --}}
 <section id="newsletter" class="scroll-mt-20 rounded-2xl border border-brand-100 dark:border-brand-800/50 bg-brand-50/60 dark:bg-brand-900/10 p-6">
     @if(! empty($packTitle))

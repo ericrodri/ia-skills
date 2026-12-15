@@ -84,11 +84,13 @@
             </section>
 
             <div class="mt-14">
-                {{-- Las guías de un tema (fotos) ofrecen su pack (App\Support\ThemePack). --}}
+                {{-- Las guías de un tema (fotos) ofrecen su pack (App\Support\ThemePack);
+                     las demás, el de su profesión (App\Support\ProfessionPack::forGuide). --}}
                 @php($themePack = \App\Support\ThemePack::forGuide($guide['slug']))
+                @php($professionPack = $themePack ? null : \App\Support\ProfessionPack::forGuide($guide['slug']))
                 @include('partials.newsletter-form', $themePack
                     ? ['source' => \App\Support\ThemePack::source($themePack['key'], 'guia'), 'packTitle' => \App\Support\ThemePack::title($themePack)]
-                    : ['source' => 'guia:'.$guide['slug']])
+                    : ($professionPack ?? ['source' => 'guia:'.$guide['slug']]))
             </div>
 
             @if(! empty($related))

@@ -252,6 +252,15 @@ class RelatedContent
      *
      * @return array<int, array{slug: string, title: string, excerpt: string, url: string}>
      */
+    /**
+     * Profesión principal de una guía (la primera que declara en GUIDES), o
+     * null si no declara ninguna. Decide qué pack se ofrece al final de la guía.
+     */
+    public static function professionForGuide(string $slug): ?string
+    {
+        return self::GUIDES[$slug][0][0] ?? null;
+    }
+
     public static function guidesForProfession(?string $professionSlug, int $limit = 3): array
     {
         $slugs = collect(self::GUIDES)
