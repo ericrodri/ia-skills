@@ -63,6 +63,9 @@ class BotGuardTest extends TestCase
             'AmigaVoyager/2.95 (compatible; MC680x0; AmigaOS; SV1)',
             'Mozilla/5.0 (Macintosh; U; PPC Mac OS X; en) AppleWebKit/418.9 (KHTML, like Safari) Cheshire/1.0.ALPHA',
             'Mozilla/5.0 (Macintosh; U; Intel Mac OS X; en) AppleWebKit/418.9 (KHTML, like Gecko, Safari/419.3)',
+            // Los dos que aún se colaban en diciembre de 2026.
+            'Mozilla/5.0 (compatible; ABrowse 0.4; Syllable)',
+            'Mozilla/4.08 (Charon; Inferno)',
         ] as $agent) {
             $this->assertSilentlyIgnored($this->formGuard() + ['email' => 'victima@example.com'], ['User-Agent' => $agent]);
         }
