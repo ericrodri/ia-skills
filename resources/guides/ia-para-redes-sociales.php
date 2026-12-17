@@ -47,7 +47,7 @@ return [
 
 <h2 id="voz">Enséñale tu voz primero</h2>
 
-<p>Si le pides «escribe un post de LinkedIn sobre productividad», obtendrás el mismo post que otras mil personas. Antes de pedirle nada, dale material tuyo. Guarda estas instrucciones en un proyecto, un GPT o un Gem para no repetirlas:</p>
+<p>Si le pides «escribe un post de LinkedIn sobre productividad», obtendrás el mismo post que otras mil personas. Antes de pedirle nada, dale material tuyo. Guarda estas instrucciones en un proyecto, un GPT o una habilidad de Gemini para no repetirlas:</p>
 <pre><code>Estas son cinco publicaciones mías que funcionaron bien: [pégalas].
 Analiza mi estilo: longitud de frases, tono, cómo empiezo, cómo
 cierro, qué palabras uso y cuáles nunca uso. Resúmelo en una lista

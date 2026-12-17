@@ -66,7 +66,7 @@ cambiado y por qué.
 
 <h2 id="glosario">Glosario y estilo para textos recurrentes</h2>
 
-<p>Si traduces a menudo el mismo tipo de texto (fichas de producto, informes, respuestas a clientes), prepara un glosario con los términos de tu sector y cómo quieres traducirlos, y guárdalo en un proyecto, un GPT o un Gem junto a estas instrucciones:</p>
+<p>Si traduces a menudo el mismo tipo de texto (fichas de producto, informes, respuestas a clientes), prepara un glosario con los términos de tu sector y cómo quieres traducirlos, y guárdalo en un proyecto, un GPT o una habilidad de Gemini junto a estas instrucciones:</p>
 <pre><code>Traduce siempre del español al francés siguiendo este glosario.
 Si un término del glosario aparece, usa exactamente la traducción
 indicada. Tratamos de «vous» a los clientes. No traduzcas los

@@ -1679,7 +1679,7 @@
         ]
     },
     "prompt-para-crear-una-habilidad-en-gemini-antes-llamada-gem": {
-        "answer": "En las cuentas personales, los Gems de Gemini se han sustituido por habilidades: desde el 17 de noviembre de 2026 no se pueden crear Gems nuevos y los que había desaparecen el 17 de diciembre. Una habilidad se crea en la barra lateral, en Personalizar > Habilidades > Crear, o pidiéndole a Gemini en un chat «Crea una habilidad a partir de estas instrucciones», y se usa escribiendo «/» y su nombre.",
+        "answer": "En las cuentas personales, los Gems de Gemini se han sustituido por habilidades: desde el 17 de noviembre de 2026 no se pueden crear Gems nuevos y los que había desaparecieron el 17 de diciembre. Una habilidad se crea en la barra lateral, en Personalizar > Habilidades > Crear, o pidiéndole a Gemini en un chat «Crea una habilidad a partir de estas instrucciones», y se usa escribiendo «/» y su nombre.",
         "steps": [
             "Pega el prompt en Gemini, rellena la tarea, el formato, el tono y los límites, y contesta a sus preguntas.",
             "Revisa el nombre, la descripción y las instrucciones que te propone, y ajusta lo que no encaje.",
@@ -1690,7 +1690,7 @@
         "faq": [
             {
                 "q": "¿Qué ha pasado con los Gems de Gemini?",
-                "a": "En las cuentas personales se han convertido en habilidades. Desde el 17 de noviembre de 2026 los Gems son de solo lectura y el 17 de diciembre de 2026 desaparecen; Google los convierte en habilidades automáticamente, con sus archivos compatibles."
+                "a": "En las cuentas personales se han convertido en habilidades. Desde el 17 de noviembre de 2026 los Gems eran de solo lectura y el 17 de diciembre de 2026 desaparecieron; Google los convierte en habilidades automáticamente, con sus archivos compatibles."
             },
             {
                 "q": "¿Las habilidades de Gemini son gratis?",
