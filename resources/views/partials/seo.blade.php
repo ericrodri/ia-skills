@@ -14,6 +14,9 @@
 @endif
 <link rel="canonical" href="{{ $seo['canonical'] }}">
 <meta name="robots" content="{{ $seo['robots'] }}">
+@if($seo['googlebot'] ?? null)
+<meta name="googlebot" content="{{ $seo['googlebot'] }}">
+@endif
 @if($seo['referrer'] ?? null)
 <meta name="referrer" content="{{ $seo['referrer'] }}">
 @endif

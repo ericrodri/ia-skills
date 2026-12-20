@@ -584,6 +584,7 @@ class SkillController extends Controller
             'description' => $this->metaDescription($skill),
             'canonical' => $url,
             'robots' => $skill->status === 'published' ? null : 'noindex, nofollow',
+            'googlebot' => $skill->status === 'published' && $skill->google_noindex ? 'noindex, follow' : null,
             'referrer' => $skill->isPrivate() ? 'no-referrer' : null,
             'ogType' => 'article',
             'ogImage' => $skill->isPrivate() ? route('og.default') : route('og.skill', ['skill' => $skill->slug]),

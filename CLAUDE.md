@@ -47,6 +47,11 @@ existen tras ejecutar JavaScript. Todo el SEO indexable se emite desde Blade:
 - Las guías (`/guias`) no son Inertia: son Blade puro (`layouts/site`), con el
   contenido en `resources/guides/*.php`. Enlázalas con `<a href>`, nunca con
   `<Link>` de Inertia.
+- Desde el 20-12-2026, las fichas sin ninguna señal de valor llevan
+  `<meta name="googlebot" content="noindex, follow">` (`skills.google_noindex`,
+  criterio en `SkillGoogleIndexCommand`). Es solo para Google: el `robots`
+  sigue en `index` para Bing y los asistentes de IA, y siguen en el sitemap.
+  No lo cambies por un `robots` general ni las borres.
 - El copy de las landings por profesión vive en
   `resources/data/profession-content.json` (fuente única para el FAQPage del
   servidor y para el render de `Professions/Show.vue`).

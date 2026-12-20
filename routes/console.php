@@ -29,6 +29,14 @@ Schedule::command('indexnow:submit')
     ->withoutOverlapping()
     ->onOneServer();
 
+// Devuelve a Google las fichas fuera de él (skills.google_noindex) que han
+// empezado a usarse. Nunca saca fichas nuevas: eso solo se hace a mano.
+Schedule::command('skills:google-index', ['--apply', '--only-include'])
+    ->weeklyOn(0, '5:00')
+    ->timezone('Europe/Madrid')
+    ->withoutOverlapping()
+    ->onOneServer();
+
 // Borra las suscripciones sin confirmar y las bajas a los 30 días, como
 // promete la política de privacidad (NewsletterSubscriber::prunable()).
 Schedule::command('model:prune', ['--model' => [NewsletterSubscriber::class, PageView::class, OAuthAuthCode::class, OAuthToken::class, OAuthClient::class]])

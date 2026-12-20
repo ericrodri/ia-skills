@@ -66,6 +66,9 @@ class Seo
             'description' => $description,
             'canonical' => $canonical,
             'robots' => $data['robots'] ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+            // Solo para Google (Bing y los asistentes de IA no la leen). Ver
+            // App\Console\Commands\SkillGoogleIndexCommand.
+            'googlebot' => $data['googlebot'] ?? null,
             'ogType' => $data['ogType'] ?? 'website',
             'ogImage' => $data['ogImage'] ?? route('og.default'),
             'ogImageAlt' => self::clean($data['ogImageAlt'] ?? $title),

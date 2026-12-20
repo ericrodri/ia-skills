@@ -47,6 +47,8 @@ class Skill extends Model
         'search_vector',
         // Enlace secreto del SKILL.md de una skill privada: nunca en un payload.
         'access_token',
+        // Solo sirve para la etiqueta de Googlebot (SkillGoogleIndexCommand).
+        'google_noindex',
     ];
 
     /** Solo la ve su autor. Ver la migración 2026_11_11_000001_add_private_skills. */
@@ -84,6 +86,7 @@ class Skill extends Model
         'saves_count' => 'integer',
         'installs_count' => 'integer',
         'version' => 'integer',
+        'google_noindex' => 'boolean',
     ];
 
     public function profession(): BelongsTo
