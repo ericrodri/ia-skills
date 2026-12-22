@@ -114,6 +114,17 @@ class SearchImprovementsTest extends TestCase
         }
     }
 
+    public function test_fondo_difuminado_encuentra_las_fichas_de_fondo_desenfocado(): void
+    {
+        Skill::factory()->create(['title' => 'Prompt para una foto de móvil', 'description' => 'Con el fondo desenfocado natural']);
+        Skill::factory()->create(['title' => 'Prompt para cambiar el fondo de una foto', 'description' => 'Otro lugar']);
+
+        $this->get('/skills?q='.urlencode('fondo difuminado'))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->where('skills.total', 1)
+                ->where('skills.data.0.title', 'Prompt para una foto de móvil'));
+    }
+
     public function test_el_title_lleva_la_marca_solo_si_cabe(): void
     {
         $this->assertSame('Prompt para un logo | ia-skills', Seo::normalize(['title' => 'Prompt para un logo'])['title']);

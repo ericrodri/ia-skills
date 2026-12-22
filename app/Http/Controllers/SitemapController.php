@@ -29,6 +29,13 @@ class SitemapController extends Controller
 
     private const CACHE_TTL_HOURS = 6;
 
+    /**
+     * Despliegue del noindex para Googlebot (skills.google_noindex). Las fichas
+     * marcadas cambiaron ese día, pero su updated_at no se tocó: sin esta fecha
+     * Google no tiene motivo para releerlas y tardaría meses en ver la marca.
+     */
+    private const GOOGLE_NOINDEX_SINCE = '2026-12-20T13:03:00+00:00';
+
     public function index(): Response
     {
         $skills = $this->skillRows();
@@ -188,10 +195,15 @@ class SitemapController extends Controller
     {
         return Cache::remember('sitemap.skills.rows', now()->addHours(self::CACHE_TTL_HOURS), function () {
             return Skill::published()
-                ->orderByDesc('updated_at')
-                ->pluck('updated_at', 'slug')
-                ->map(fn ($date) => $this->atom($date))
-                ->map(fn ($lastmod, $slug) => ['slug' => $slug, 'lastmod' => $lastmod])
+                ->toBase()
+                ->get(['slug', 'updated_at', 'google_noindex'])
+                ->map(fn ($row) => [
+                    'slug' => $row->slug,
+                    'lastmod' => $row->google_noindex
+                        ? max($this->atom($row->updated_at), self::GOOGLE_NOINDEX_SINCE)
+                        : $this->atom($row->updated_at),
+                ])
+                ->sortByDesc('lastmod')
                 ->values()
                 ->all();
         });

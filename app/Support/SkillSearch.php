@@ -133,6 +133,9 @@ class SkillSearch
         'sentencia' => ['jurisprudencia'],
         'sentencias' => ['jurisprudencia', 'sentencia'],
         'jurisprudencia' => ['sentencia', 'sentencias'],
+        // «fondo difuminado» (19-12-2026): las fichas dicen «desenfocado».
+        'difuminado' => ['desenfocado', 'desenfoque'],
+        'difuminar' => ['desenfocar', 'desenfocado', 'desenfoque'],
     ];
 
     /**

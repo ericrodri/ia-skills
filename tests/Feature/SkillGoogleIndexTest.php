@@ -6,6 +6,7 @@ use App\Models\Profession;
 use App\Models\Skill;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
@@ -103,5 +104,25 @@ class SkillGoogleIndexTest extends TestCase
         $this->get(route('skills.show', ['skill' => $dentro->slug]))
             ->assertOk()
             ->assertDontSee('name="googlebot"', false);
+    }
+
+    public function test_el_sitemap_fecha_las_fichas_marcadas_el_dia_de_la_marca(): void
+    {
+        foreach (['marcada-vieja' => [true, '2026-09-15 10:00:00'], 'marcada-y-editada-despues' => [true, '2026-12-28 10:00:00'], 'sin-marca' => [false, '2026-09-15 10:00:00']] as $slug => [$noindex, $updated]) {
+            DB::table('skills')->where('id', $this->skill($slug)->id)->update(['google_noindex' => $noindex, 'updated_at' => $updated]);
+        }
+        Cache::flush();
+
+        $xml = simplexml_load_string($this->get(route('sitemap.skills', ['page' => 1]))->assertOk()->getContent());
+        $fechas = [];
+        foreach ($xml->url as $url) {
+            $fechas[basename((string) $url->loc)] = (string) $url->lastmod;
+        }
+
+        $this->assertSame([
+            'marcada-y-editada-despues' => '2026-12-28T10:00:00+00:00',
+            'marcada-vieja' => '2026-12-20T13:03:00+00:00',
+            'sin-marca' => '2026-09-15T10:00:00+00:00',
+        ], $fechas);
     }
 }
