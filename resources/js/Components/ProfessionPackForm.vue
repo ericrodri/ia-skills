@@ -30,7 +30,7 @@ function submit() {
             <p class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Gratis en PDF</p>
             <h2 class="mt-1 text-lg font-bold text-gray-900 dark:text-white">Las 20 mejores skills de IA para {{ profession.name }}</h2>
             <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                Los prompts completos de las skills más votadas, en un documento para guardar o imprimir.
+                Los prompts completos de las skills más usadas, en un documento para guardar o imprimir.
                 Te lo enviamos al confirmar tu email y te apuntamos al resumen semanal, del que puedes darte de baja con un clic.
                 <!-- Página Blade: <a>, no <Link> -->
                 <a :href="route('legal.privacy') + '#finalidades'" class="underline hover:text-gray-900 dark:hover:text-white">Privacidad</a>

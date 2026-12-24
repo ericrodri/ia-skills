@@ -11,10 +11,10 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * /ranking — lo más votado, guardado y en tendencia.
+ * /ranking — lo más usado, guardado y en tendencia.
  *
  * La versión global se indexa. La filtrada por profesión (?profesion=) es una
- * vista casi idéntica a la landing de esa profesión (que ya ordena por votos),
+ * vista casi idéntica a la landing de esa profesión (que ya ordena por uso),
  * así que va noindex/follow con canónica al ranking global.
  */
 class RankingController extends Controller
@@ -31,11 +31,11 @@ class RankingController extends Controller
 
         $title = $selected
             ? "Ranking de prompts de IA para {$selected['name']}"
-            : 'Ranking de prompts y skills de IA: lo más votado y guardado';
+            : 'Ranking de prompts y skills de IA: los más usados';
 
         $description = $selected
-            ? "Las skills de IA para {$selected['name']} más votadas, guardadas y en tendencia esta semana."
-            : 'Las skills de IA en tendencia esta semana, las más guardadas, las más votadas de siempre y los autores que más aportan a la comunidad.';
+            ? "Las skills de IA para {$selected['name']} más usadas, guardadas y en tendencia esta semana."
+            : 'Las skills de IA en tendencia esta semana, las más usadas de los últimos tres meses, las más guardadas y las recién publicadas.';
 
         Seo::share([
             'title' => $title,
@@ -61,7 +61,7 @@ class RankingController extends Controller
                 [
                     '@context' => 'https://schema.org',
                     '@type' => 'ItemList',
-                    'name' => 'Skills de IA más votadas',
+                    'name' => 'Skills de IA más usadas',
                     'itemListOrder' => 'https://schema.org/ItemListOrderDescending',
                     'numberOfItems' => count($rankings['top']),
                     'itemListElement' => collect($rankings['top'])->values()->map(fn (array $skill, int $i) => [

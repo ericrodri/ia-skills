@@ -274,7 +274,7 @@ function logout() {
                     <div>
                         <p class="text-sm font-semibold text-gray-900 dark:text-white">Las mejores skills, cada lunes</p>
                         <p class="text-xs text-gray-500 dark:text-gray-400">
-                            Un email a la semana con lo más votado y las guías nuevas. Baja con un clic.
+                            Un email a la semana con lo más usado y las guías nuevas. Baja con un clic.
                             <!-- Página Blade: <a>, no <Link> -->
                             <a :href="route('legal.privacy') + '#finalidades'" class="underline hover:text-gray-900 dark:hover:text-white">Privacidad</a>
                         </p>

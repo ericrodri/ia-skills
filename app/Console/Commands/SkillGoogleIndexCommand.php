@@ -24,8 +24,8 @@ use Illuminate\Support\Facades\File;
  *  - enlazada desde una guía, una página editorial o con contenido propio
  *    en resources/data/skill-content.json.
  *
- * saves_count y vote_score no cuentan: vienen sembrados en casi todas las
- * fichas antiguas y no reflejan uso.
+ * saves_count y vote_score no se miran: hasta el 24-12-2026 venían sembrados
+ * en casi todas las fichas antiguas. Los guardados salen de su tabla.
  *
  *   php artisan skills:google-index                 (solo cuenta)
  *   php artisan skills:google-index --apply

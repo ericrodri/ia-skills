@@ -53,10 +53,9 @@ class SkillMerger
             }
 
             $into->forceFill([
-                // Las puntuaciones de las fichas sembradas no salen de votos
-                // reales: se conserva la mayor en lugar de sumarlas.
-                'vote_score' => max($into->vote_score, $from->vote_score),
-                'saves_count' => max($into->saves_count, $from->saves_count, DB::table('saved_skills')->where('skill_id', $into->id)->count()),
+                // Lo que hay en las tablas tras mover los de la otra ficha.
+                'vote_score' => (int) DB::table('votes')->where('skill_id', $into->id)->sum('value'),
+                'saves_count' => DB::table('saved_skills')->where('skill_id', $into->id)->count(),
                 'installs_count' => $into->installs_count + $from->installs_count,
             ])->save();
 

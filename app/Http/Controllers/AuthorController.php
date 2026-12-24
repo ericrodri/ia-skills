@@ -23,7 +23,7 @@ class AuthorController extends Controller
             ->published()
             ->with('profession:id,name,slug')
             ->withCount('comments')
-            ->orderByDesc('vote_score')
+            ->popular()
             ->paginate(20)
             ->withQueryString();
 
@@ -56,7 +56,7 @@ class AuthorController extends Controller
                 'heading' => $user->name,
                 'paragraphs' => array_filter([
                     $user->bio,
-                    "{$stats['skills']} skills publicadas · {$stats['votes']} votos · {$stats['saves']} guardadas.",
+                    "{$stats['skills']} skills publicadas.",
                 ]),
                 'links' => collect($skills->items())
                     ->mapWithKeys(fn (Skill $skill) => [$skill->title => route('skills.show', ['skill' => $skill->slug])])

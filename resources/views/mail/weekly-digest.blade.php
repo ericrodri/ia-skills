@@ -2,7 +2,7 @@
 # Hola{{ $name ? ', '.$name : '' }}
 
 @if($digest['total_new'] > 0)
-Esta semana se han publicado **{{ number_format($digest['total_new'], 0, ',', '.') }} skills nuevas** en ia-skills. Estas son las más votadas:
+Esta semana se han publicado **{{ number_format($digest['total_new'], 0, ',', '.') }} skills nuevas** en ia-skills. Estas son las más usadas:
 @else
 Esto es lo nuevo de la semana en ia-skills.
 @endif

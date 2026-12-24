@@ -68,7 +68,8 @@ class SkillMergeTest extends TestCase
         $this->assertSame(2, DB::table('saved_skills')->where('skill_id', $keep->id)->count());
         $this->assertSame(0, DB::table('saved_skills')->where('skill_id', $dup->id)->count());
         $this->assertSame(5, $keep->fresh()->installs_count);
-        $this->assertSame(9, $keep->fresh()->vote_score);
+        $this->assertSame(0, $keep->fresh()->vote_score);
+        $this->assertSame(2, $keep->fresh()->saves_count);
     }
 
     public function test_earlier_merges_point_straight_to_the_final_skill(): void

@@ -10,7 +10,8 @@ use Illuminate\Support\Facades\Cache;
  * Cuenta las veces que alguien se lleva un SKILL.md: por la web, por el CLI o
  * por el servidor MCP (tools/ia-skills-cli).
  *
- * Es la única métrica del catálogo que mide uso real. `vote_score`, `views_count`
+ * Mide instalaciones reales desde octubre de 2026. Hasta el 24-12-2026
+ * `vote_score`, `views_count`
  * y `saves_count` vienen sembrados por los seeders; esta arranca en cero para
  * todas las fichas y solo sube cuando alguien descarga el archivo de verdad.
  *

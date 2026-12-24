@@ -62,10 +62,10 @@ const difficultyOptions = [
     { value: 'advanced', label: 'Avanzado' },
 ]
 const sortOptions = [
-    { value: 'top', label: 'Más valoradas' },
+    { value: 'top', label: 'Más usadas' },
     { value: 'saved', label: 'Más guardadas' },
     { value: 'new', label: 'Más recientes' },
-    { value: 'trending', label: 'Trending' },
+    { value: 'trending', label: 'Nuevas más usadas' },
 ]
 
 const typeLabels = { prompt: 'Prompt', claude_skill: 'Skill', claude_plugin: 'Plugin', mcp_server: 'Servidor MCP' }

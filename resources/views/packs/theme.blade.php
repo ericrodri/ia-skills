@@ -56,7 +56,7 @@
         @endforeach
 
         <p class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700 text-sm text-gray-500 dark:text-gray-400">
-            Cada lunes te enviamos las skills más votadas de la semana y las guías nuevas.
+            Cada lunes te enviamos las skills nuevas más usadas de la semana y las guías nuevas.
             @if($guide)
                 Todos los prompts para {{ $theme['name'] }}, en
                 <a href="{{ route('guides.show', ['slug' => $guide['slug']]) }}" class="text-brand-600 dark:text-brand-400 hover:underline">{{ route('guides.show', ['slug' => $guide['slug']]) }}</a>.

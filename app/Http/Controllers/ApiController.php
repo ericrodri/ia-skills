@@ -28,7 +28,7 @@ class ApiController extends Controller
         $skills = $user->savedSkills()
             ->published()
             ->with('profession:id,name,slug')
-            ->orderByDesc('vote_score')
+            ->popular()
             ->get();
 
         return response()->json([

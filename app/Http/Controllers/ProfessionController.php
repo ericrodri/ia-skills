@@ -84,7 +84,7 @@ class ProfessionController extends Controller
         // La consulta ya está acotada a esta profesión, así que no se busca
         // también por su nombre: coincidiría con todas las skills del listado.
         if (! SkillSearch::apply($query, $search)) {
-            $query->orderByDesc('vote_score');
+            $query->popular();
         }
 
         $skills = $query->paginate(20)->withQueryString();
@@ -102,7 +102,7 @@ class ProfessionController extends Controller
         $title = match (true) {
             $search !== '' => "«{$search}» en prompts de IA para {$profession->name}",
             $page > 1      => "Prompts de IA para {$profession->name} · página {$page}",
-            default        => "Prompts de IA para {$profession->name}: {$total} skills probadas",
+            default        => "Prompts de IA para {$profession->name}: {$total} skills gratis",
         };
 
         Seo::share([
@@ -202,7 +202,7 @@ class ProfessionController extends Controller
 
         ProfessionTasks::apply($query, $definition);
 
-        $skills = $query->orderByDesc('vote_score')->paginate(20)->withQueryString();
+        $skills = $query->popular()->paginate(20)->withQueryString();
 
         $url = route('professions.task', ['profession' => $profession->slug, 'task' => $task]);
         $page = $skills->currentPage();

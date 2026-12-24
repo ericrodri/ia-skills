@@ -91,9 +91,9 @@ class ThemePackTest extends TestCase
     public function test_la_pagina_del_pack_pide_firma_y_ordena_por_visitas(): void
     {
         $slugs = ThemePack::slugs(ThemePack::find('fotos'));
-        Skill::factory()->create(['slug' => $slugs[0], 'title' => 'Menos vista', 'views_count' => 5]);
-        Skill::factory()->create(['slug' => $slugs[1], 'title' => 'Más vista', 'views_count' => 50]);
-        Skill::factory()->create(['title' => 'Fuera del pack', 'views_count' => 999]);
+        Skill::factory()->create(['slug' => $slugs[0], 'title' => 'Menos vista', 'popularity' => 5]);
+        Skill::factory()->create(['slug' => $slugs[1], 'title' => 'Más vista', 'popularity' => 50]);
+        Skill::factory()->create(['title' => 'Fuera del pack', 'popularity' => 999]);
 
         $this->get('/packs/fotos')->assertForbidden();
 

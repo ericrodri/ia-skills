@@ -20,7 +20,7 @@
             Las {{ $skills->count() }} mejores skills de IA para {{ $profession->name }}
         </h1>
         <p class="mt-3 text-gray-600 dark:text-gray-400">
-            Las skills más votadas por la comunidad para {{ $profession->name }}, con el prompt completo.
+            Las skills más usadas para {{ $profession->name }}, con el prompt completo.
             Copia cada uno en Claude, ChatGPT o Gemini y rellena los campos entre [corchetes] con tus datos.
         </p>
 
@@ -55,7 +55,7 @@
         @endforeach
 
         <p class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700 text-sm text-gray-500 dark:text-gray-400">
-            Cada lunes te enviamos las skills más votadas de la semana y las guías nuevas. Más skills para {{ $profession->name }} en
+            Cada lunes te enviamos las skills nuevas más usadas de la semana y las guías nuevas. Más skills para {{ $profession->name }} en
             <a href="{{ route('professions.show', $profession) }}" class="text-brand-600 dark:text-brand-400 hover:underline">{{ route('professions.show', $profession) }}</a>.
         </p>
     </div>

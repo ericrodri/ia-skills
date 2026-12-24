@@ -104,7 +104,7 @@ class ProfessionPackTest extends TestCase
         $this->post(URL::temporarySignedRoute('newsletter.confirm.store', now()->addDay(), ['subscriber' => $subscriber->id]))
             ->assertOk()
             ->assertSee('Abrir el pack')
-            ->assertSee('skills de IA más votadas para Legal');
+            ->assertSee('skills de IA más usadas para Legal');
     }
 
     public function test_confirming_shows_the_pack_link(): void
@@ -114,7 +114,7 @@ class ProfessionPackTest extends TestCase
         $this->post(URL::temporarySignedRoute('newsletter.confirm.store', now()->addDay(), ['subscriber' => $subscriber->id]))
             ->assertOk()
             ->assertSee('Abrir el pack')
-            ->assertSee('skills de IA más votadas para Legal')
+            ->assertSee('skills de IA más usadas para Legal')
             ->assertSee('/profesiones/legal/pack', false);
 
         $this->assertTrue($subscriber->fresh()->isActive());
@@ -151,8 +151,8 @@ class ProfessionPackTest extends TestCase
 
     public function test_the_pack_lists_the_top_skills_with_their_prompts(): void
     {
-        Skill::factory()->create(['profession_id' => $this->profession->id, 'title' => 'Revisar contratos', 'prompt_content' => 'PROMPT-REVISAR', 'vote_score' => 50, 'status' => 'published']);
-        Skill::factory()->create(['profession_id' => $this->profession->id, 'title' => 'Borrador oculto', 'vote_score' => 99, 'status' => 'draft']);
+        Skill::factory()->create(['profession_id' => $this->profession->id, 'title' => 'Revisar contratos', 'prompt_content' => 'PROMPT-REVISAR', 'popularity' => 50, 'status' => 'published']);
+        Skill::factory()->create(['profession_id' => $this->profession->id, 'title' => 'Borrador oculto', 'popularity' => 99, 'status' => 'draft']);
 
         $this->get(ProfessionPack::url($this->profession))
             ->assertOk()

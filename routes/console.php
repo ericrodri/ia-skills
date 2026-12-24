@@ -29,6 +29,13 @@ Schedule::command('indexnow:submit')
     ->withoutOverlapping()
     ->onOneServer();
 
+// Uso real de cada ficha: ordena portada, profesiones, buscador y ranking.
+Schedule::command('skills:popularity')
+    ->dailyAt('4:30')
+    ->timezone('Europe/Madrid')
+    ->withoutOverlapping()
+    ->onOneServer();
+
 // Devuelve a Google las fichas fuera de él (skills.google_noindex) que han
 // empezado a usarse. Nunca saca fichas nuevas: eso solo se hace a mano.
 Schedule::command('skills:google-index', ['--apply', '--only-include'])

@@ -27,7 +27,7 @@ class RelatedContent
      *
      * El término se busca en título y descripción de las skills de esas
      * profesiones; si no da suficientes resultados se completa con las más
-     * votadas, así que un término demasiado específico no deja el bloque vacío.
+     * usadas, así que un término demasiado específico no deja el bloque vacío.
      */
     private const GUIDES = [
         'que-es-un-skill-de-ia' => [['desarrollo', 'freelancers'], 'skill'],
@@ -296,13 +296,13 @@ class RelatedContent
      * Solo se cachean arrays de escalares: los objetos de Eloquent se
      * corrompen en la caché de base de datos (ver CLAUDE.md).
      *
-     * @return array<int, array{slug: string, title: string, description: string, profession: ?string, vote_score: int}>
+     * @return array<int, array{slug: string, title: string, description: string, profession: ?string}>
      */
     public static function skillsForGuide(string $guideSlug, int $limit = 6): array
     {
         [$professions, $term] = self::GUIDES[$guideSlug] ?? [[], null];
 
-        return Cache::remember("related.guide-skills.v2.{$guideSlug}", now()->addHours(self::CACHE_HOURS), function () use ($guideSlug, $professions, $term, $limit) {
+        return Cache::remember("related.guide-skills.v3.{$guideSlug}", now()->addHours(self::CACHE_HOURS), function () use ($guideSlug, $professions, $term, $limit) {
             $base = fn () => Skill::published()
                 ->with('profession:id,name,slug')
                 ->when($professions !== [], fn ($q) => $q->whereHas('profession', fn ($p) => $p->whereIn('slug', $professions)));
@@ -317,7 +317,7 @@ class RelatedContent
                     $base()
                         ->whereNotIn('id', $matches->pluck('id'))
                         ->where(fn ($q) => self::whereContains($q, $term))
-                        ->orderByDesc('vote_score')
+                        ->popular()
                         ->limit($limit - $matches->count())
                         ->get()
                 );
@@ -327,7 +327,7 @@ class RelatedContent
                 $matches = $matches->concat(
                     $base()
                         ->whereNotIn('id', $matches->pluck('id'))
-                        ->orderByDesc('vote_score')
+                        ->popular()
                         ->limit($limit - $matches->count())
                         ->get()
                 );
@@ -338,7 +338,6 @@ class RelatedContent
                 'title' => $skill->title,
                 'description' => $skill->description,
                 'profession' => $skill->profession?->name,
-                'vote_score' => (int) $skill->vote_score,
             ])->values()->all();
         });
     }
@@ -356,7 +355,7 @@ class RelatedContent
      * de borrar-personas-de-una-foto; «unir a dos personas en una foto», no).
      * Con más de tres palabras basta con tres cuartas partes, siempre que
      * esté la más rara. Primero las que comparten más palabras y, a
-     * igualdad, las más votadas.
+     * igualdad, las más usadas.
      *
      * @return Collection<int, Skill>
      */
@@ -393,13 +392,13 @@ class RelatedContent
         return Skill::published()
             ->with('profession:id,name,slug')
             ->where('title', 'like', 'Prompt %')
-            ->get(['id', 'slug', 'title', 'description', 'vote_score', 'profession_id'])
+            ->get(['id', 'slug', 'title', 'description', 'popularity', 'profession_id'])
             ->map(fn (Skill $skill) => ['skill' => $skill, 'words' => self::keywords($skill->title)])
             ->filter(fn (array $c) => array_diff($required, $c['words']) === []
                 && count(array_intersect($stems, $c['words'])) >= $needed
                 && ! collect($narrower)->contains(fn (array $s) => array_diff($s, $c['words']) === []))
             ->map(fn (array $c) => ['skill' => $c['skill'], 'shared' => count(array_intersect($stems, $c['words']))])
-            ->sort(fn (array $a, array $b) => [$b['shared'], $b['skill']->vote_score] <=> [$a['shared'], $a['skill']->vote_score])
+            ->sort(fn (array $a, array $b) => [$b['shared'], $b['skill']->popularity] <=> [$a['shared'], $a['skill']->popularity])
             ->pluck('skill')
             ->values();
     }
@@ -422,7 +421,7 @@ class RelatedContent
     /**
      * Vecinas de una ficha dentro de su profesión.
      *
-     * No son "las más votadas": eso haría que las 640 fichas de una profesión
+     * No son "las más usadas": eso haría que las 640 fichas de una profesión
      * enlazasen a las mismas cuatro. Se toman las siguientes por id (con vuelta
      * al principio), que reparte los enlaces por todo el catálogo y acorta la
      * profundidad de rastreo de las fichas antiguas.
@@ -498,7 +497,7 @@ class RelatedContent
         // y solo el 8-15 % de quien entra por una ficha veía otra página.
         $consumer = Str::startsWith($skill->title, 'Prompt ');
 
-        $candidates = Cache::remember("related.similar.v2.{$skill->id}", now()->addHours(self::CACHE_HOURS), function () use ($skill, $words, $consumer) {
+        $candidates = Cache::remember("related.similar.v3.{$skill->id}", now()->addHours(self::CACHE_HOURS), function () use ($skill, $words, $consumer) {
             $rows = Skill::published()
                 ->when(
                     $consumer,
@@ -514,7 +513,7 @@ class RelatedContent
                         self::whereTitleContains($q, $word);
                     }
                 })
-                ->orderByDesc('vote_score')
+                ->popular()
                 ->limit(60)
                 ->get(['slug', 'title']);
 

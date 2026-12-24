@@ -115,7 +115,7 @@ const shareRoute = computed(() => auth?.user ? route('skills.create') : route('r
         <!-- Top skills -->
         <section v-if="topSkills?.length" class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
             <div class="flex items-baseline justify-between mb-6">
-                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Skills más valoradas</h2>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Lo más usado en cada profesión</h2>
                 <Link :href="route('rankings.index')" class="text-sm text-brand-600 dark:text-brand-500 hover:text-brand-700 dark:hover:text-brand-400 font-medium">Ver ranking →</Link>
             </div>
             <div class="flex flex-col gap-3">

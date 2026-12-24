@@ -11,9 +11,9 @@ const props = defineProps({
 })
 
 const tabs = computed(() => [
-    { key: 'trending', label: 'Tendencia esta semana', hint: 'Más votos netos en los últimos 7 días' },
+    { key: 'trending', label: 'Tendencia esta semana', hint: 'Las más usadas en los últimos 7 días' },
+    { key: 'top', label: 'Más usadas', hint: 'Visitas, copias y guardados de los últimos tres meses' },
     { key: 'saved', label: 'Más guardadas', hint: 'Las que más gente se ha llevado a su biblioteca' },
-    { key: 'top', label: 'Más votadas', hint: 'Votos acumulados desde siempre' },
     { key: 'newest', label: 'Nuevas', hint: 'Recién publicadas' },
 ].filter(t => props.rankings[t.key]?.length))
 
@@ -35,7 +35,7 @@ const formatNumber = (n) => new Intl.NumberFormat('es-ES').format(n ?? 0)
     <AppLayout>
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
             <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-100">Ranking</h1>
-            <p class="mt-2 text-gray-500 dark:text-gray-400">Lo que la comunidad está votando, guardando y usando.</p>
+            <p class="mt-2 text-gray-500 dark:text-gray-400">Lo que más se usa en ia-skills, con datos reales de uso.</p>
 
             <!-- Filtro por profesión -->
             <div class="mt-6 flex flex-wrap gap-2">
@@ -70,8 +70,6 @@ const formatNumber = (n) => new Intl.NumberFormat('es-ES').format(n ?? 0)
                             <span class="w-7 pt-4 text-right text-sm font-bold tabular-nums" :class="i < 3 ? 'text-brand-600 dark:text-brand-400' : 'text-gray-300 dark:text-gray-600'">{{ i + 1 }}</span>
                             <div class="flex-1 min-w-0">
                                 <SkillCard :skill="skill" />
-                                <p v-if="active === 'trending'" class="mt-1 ml-1 text-xs text-green-600 dark:text-green-400">+{{ skill.metric }} votos esta semana</p>
-                                <p v-else-if="active === 'saved'" class="mt-1 ml-1 text-xs text-gray-400 dark:text-gray-500">{{ formatNumber(skill.saves_count) }} guardadas</p>
                             </div>
                         </li>
                     </ol>
@@ -89,13 +87,13 @@ const formatNumber = (n) => new Intl.NumberFormat('es-ES').format(n ?? 0)
                                 <Link :href="route('authors.show', a.username)" class="text-sm font-medium text-gray-900 dark:text-gray-100 hover:text-brand-600 dark:hover:text-brand-400 truncate block">
                                     {{ a.name }} <span v-if="a.is_verified_expert" class="text-brand-500" title="Experto verificado">✓</span>
                                 </Link>
-                                <p class="text-xs text-gray-400 dark:text-gray-500 tabular-nums">{{ formatNumber(a.skills) }} skills · {{ formatNumber(a.votes) }} votos</p>
+                                <p class="text-xs text-gray-400 dark:text-gray-500 tabular-nums">{{ formatNumber(a.skills) }} skills</p>
                             </div>
                         </li>
                     </ol>
                     <div class="mt-8 p-4 rounded-xl bg-brand-50 dark:bg-brand-900/20 border border-brand-100 dark:border-brand-800/50 text-sm">
                         <p class="font-medium text-brand-900 dark:text-brand-200">¿Quieres aparecer aquí?</p>
-                        <p class="mt-1 text-brand-800/80 dark:text-brand-300/80">Comparte los prompts que te funcionan. Los votos de la comunidad hacen el resto.</p>
+                        <p class="mt-1 text-brand-800/80 dark:text-brand-300/80">Comparte los prompts que te funcionan. Cuanto más se usen, más arriba salen.</p>
                         <Link :href="route('skills.create')" class="mt-3 inline-flex btn-primary text-xs">Compartir una skill</Link>
                     </div>
                 </aside>

@@ -8,6 +8,7 @@ use App\Models\Profession;
 use App\Models\Skill;
 use App\Models\SkillVersion;
 use App\Support\Affiliates;
+use App\Support\Analytics;
 use App\Support\MyPromptData;
 use App\Support\ProfessionPack;
 use App\Support\RelatedContent;
@@ -64,9 +65,9 @@ class SkillController extends Controller
         if (! $rankedByRelevance) {
             match ($sort) {
                 'new' => $query->orderByDesc('created_at'),
-                'saved' => $query->orderByDesc('saves_count')->orderByDesc('vote_score'),
-                'trending' => $query->where('created_at', '>=', now()->subDays(30))->orderByDesc('views_count'),
-                default => $query->orderByDesc('vote_score'),
+                'saved' => $query->orderByDesc('saves_count')->popular(),
+                'trending' => $query->where('created_at', '>=', now()->subDays(30))->popular(),
+                default => $query->popular(),
             };
         }
 
@@ -99,7 +100,7 @@ class SkillController extends Controller
     /**
      * Fichas para sugerir cuando una búsqueda no encuentra nada: primero las
      * que coinciden con alguna de sus palabras (sin los filtros aplicados) y,
-     * si tampoco hay, las más vistas.
+     * si tampoco hay, las más usadas.
      */
     private function searchSuggestions(string $term): Collection
     {
@@ -112,7 +113,7 @@ class SkillController extends Controller
 
         return $suggestions->isNotEmpty()
             ? $suggestions
-            : $base()->orderByDesc('views_count')->limit(6)->get();
+            : $base()->popular()->limit(6)->get();
     }
 
     public function create(): Response
@@ -252,7 +253,10 @@ class SkillController extends Controller
 
         abort_unless($canView || $viaLink, 404);
 
-        $skill->bump('views_count');
+        // Los rastreadores no cuentan: son la mayoría de las peticiones.
+        if (! Analytics::isBot((string) $request->userAgent())) {
+            $skill->bump('views_count');
+        }
 
         $skill->load([
             'profession:id,name,slug',

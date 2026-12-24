@@ -99,7 +99,7 @@ class ProfessionPack
     }
 
     /**
-     * Las skills más votadas de la profesión, con el prompt completo.
+     * Las skills más usadas de la profesión, con el prompt completo.
      *
      * @return Collection<int, Skill>
      */
@@ -107,8 +107,7 @@ class ProfessionPack
     {
         return Skill::published()
             ->where('profession_id', $profession->id)
-            ->orderByDesc('vote_score')
-            ->orderByDesc('views_count')
+            ->popular()
             ->limit(self::SIZE)
             ->get(['id', 'slug', 'title', 'description', 'use_case', 'prompt_content', 'tool_name', 'resource_type']);
     }

@@ -61,7 +61,7 @@ async function callTool(name, args = {}) {
             const { skills, total } = await searchSkills({ ...args, limit: args.limit ?? 8 })
             if (!skills.length) return `Sin resultados para «${args.query}».`
             const lines = skills.map((s, i) =>
-                `${i + 1}. ${s.title} (slug: ${s.slug}, ${s.profession}, ${s.votes} puntos)\n   ${s.description}\n   ${s.url}`)
+                `${i + 1}. ${s.title} (slug: ${s.slug}, ${s.profession})\n   ${s.description}\n   ${s.url}`)
             return `${total} resultados. Los ${skills.length} más relevantes:\n\n${lines.join('\n\n')}`
         }
         case 'get_skill': {

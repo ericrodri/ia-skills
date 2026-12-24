@@ -21,7 +21,7 @@ class ProfessionPackController extends Controller
 
         Seo::share([
             'title' => "Las ".ProfessionPack::SIZE." mejores skills de IA para {$profession->name}",
-            'description' => "Pack descargable con los prompts completos de las skills más votadas para {$profession->name}.",
+            'description' => "Pack descargable con los prompts completos de las skills más usadas para {$profession->name}.",
             'robots' => 'noindex, nofollow',
         ]);
 

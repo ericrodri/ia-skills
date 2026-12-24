@@ -83,7 +83,7 @@ class LlmsTxtController extends Controller
             '- [Guías]('.route('guides.index').'): contenido editorial sobre skills, prompts y automatización.',
             '- [Cómo funciona]('.route('how-it-works').'): cómo usar un prompt o un skill del catálogo en Claude, ChatGPT o Gemini.',
             '- [Colecciones]('.route('collections.index').'): packs de skills seleccionados para un objetivo concreto.',
-            '- [Ranking]('.route('rankings.index').'): lo más votado, guardado y en tendencia esta semana.',
+            '- [Ranking]('.route('rankings.index').'): lo más usado, guardado y en tendencia esta semana.',
             '',
             '## Acceso programático',
             '',

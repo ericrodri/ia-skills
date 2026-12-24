@@ -27,7 +27,7 @@ class Packs
         if ($profession = ProfessionPack::professionFromSource($source)) {
             return [
                 'name' => $profession->name,
-                'title' => 'las '.ProfessionPack::SIZE." skills de IA más votadas para {$profession->name}",
+                'title' => 'las '.ProfessionPack::SIZE." skills de IA más usadas para {$profession->name}",
                 'url' => ProfessionPack::url($profession),
             ];
         }

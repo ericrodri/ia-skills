@@ -103,6 +103,6 @@ return [
 
 <p>Y cuenta solo lo necesario: no hace falta tu nombre ni tus números exactos para planificar. Con dos o tres propósitos concretos, una acción semanal para cada uno y diez minutos de revisión los domingos, es mucho más probable que en diciembre puedas tachar algo de la lista.</p>
 
-<p>Si antes de empezar quieres repasar el año que acaba, el <a href="/skills/prompt-para-hacer-tu-chatgpt-wrapped-el-resumen-de-tu-ano">prompt para hacer tu resumen del año con ChatGPT</a> te ayuda a ver en qué has invertido el tiempo. Y para felicitar el año a los tuyos tienes el <a href="/skills/prompt-para-una-imagen-de-feliz-ano-nuevo-para-whatsapp-y-redes">prompt para una imagen de feliz Año Nuevo</a>.</p>
+<p>Si antes de empezar quieres repasar el año que acaba, el <a href="/skills/prompt-para-hacer-el-balance-de-tu-ano-con-chatgpt-preguntas-para-cerrar-2026-y-empezar-2027">prompt para hacer el balance de tu año</a> te hace las preguntas de una en una y termina con tres prioridades: es un buen punto de partida para la lista. Si lo que quieres es ver para qué has usado la IA, está el <a href="/skills/prompt-para-hacer-tu-chatgpt-wrapped-el-resumen-de-tu-ano">resumen del año con ChatGPT</a>. Y para felicitar el año a los tuyos tienes el <a href="/skills/prompt-para-una-imagen-de-feliz-ano-nuevo-para-whatsapp-y-redes">prompt para una imagen de feliz Año Nuevo</a>.</p>
 HTML,
 ];

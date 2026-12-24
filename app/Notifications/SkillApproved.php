@@ -25,7 +25,7 @@ class SkillApproved extends Notification
             ->greeting('¡Enhorabuena, '.$notifiable->name.'!')
             ->line('Hemos revisado y publicado tu skill «'.$this->skill->title.'». Ya aparece en el catálogo y cualquiera puede copiarla, votarla y guardarla.')
             ->action('Ver mi skill', route('skills.show', ['skill' => $this->skill->slug]))
-            ->line('Compártela con quien le pueda servir: los primeros votos son los que la hacen subir en el ranking.')
+            ->line('Compártela con quien le pueda servir: cada persona que la usa la hace subir en el catálogo.')
             ->salutation('El equipo de ia-skills')
             ->line('¿No quieres recibir estos avisos? Desactívalos en tu perfil: '.route('profile.edit'));
     }

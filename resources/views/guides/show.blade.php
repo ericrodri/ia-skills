@@ -62,7 +62,7 @@
                                 <a href="{{ route('skills.show', ['skill' => $item['slug']]) }}" class="font-semibold text-gray-900 dark:text-white hover:text-brand-700 dark:hover:text-brand-400 line-clamp-2">{{ $item['title'] }}</a>
                                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 line-clamp-2">{{ $item['description'] }}</p>
                                 @if($item['profession'])
-                                    <p class="mt-2 text-xs text-gray-400 dark:text-gray-500">{{ $item['profession'] }} · {{ $item['vote_score'] }} votos</p>
+                                    <p class="mt-2 text-xs text-gray-400 dark:text-gray-500">{{ $item['profession'] }}</p>
                                 @endif
                             </li>
                         @endforeach

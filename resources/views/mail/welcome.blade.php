@@ -10,7 +10,7 @@ Abrir el pack
 
 El enlace funciona durante {{ $days }} días. Si prefieres el de otra profesión, [elígelo aquí]({{ $chooseUrl }}).
 @else
-Como regalo de bienvenida, llévate las 20 skills de IA más votadas de tu profesión, con el prompt completo de cada una.
+Como regalo de bienvenida, llévate las 20 skills de IA más usadas de tu profesión, con el prompt completo de cada una.
 
 <x-mail::button :url="$chooseUrl">
 Elegir mi pack

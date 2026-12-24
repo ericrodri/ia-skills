@@ -1020,13 +1020,16 @@ function submitComment() {
                         <div class="flex lg:flex-col items-center gap-2 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
                             <button
                                 @click="vote(1)"
+                                aria-label="Me ha servido"
                                 :class="['w-10 h-10 rounded-lg flex items-center justify-center transition-colors', currentVote === 1 ? 'bg-brand-600 text-white' : 'bg-gray-50 dark:bg-gray-900 text-gray-500 dark:text-gray-400 dark:text-gray-500 hover:bg-brand-50 hover:text-brand-600']"
                             >
                                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 17a.75.75 0 01-.75-.75V5.612L5.29 9.77a.75.75 0 01-1.08-1.04l5.25-5.5a.75.75 0 011.08 0l5.25 5.5a.75.75 0 11-1.08 1.04l-3.96-4.158V16.25A.75.75 0 0110 17z" clip-rule="evenodd"/></svg>
                             </button>
-                            <span class="text-xl font-bold text-gray-900 dark:text-gray-100 lg:text-2xl">{{ voteScore }}</span>
+                            <span v-if="voteScore !== 0" class="text-xl font-bold text-gray-900 dark:text-gray-100 lg:text-2xl">{{ voteScore }}</span>
+                            <span v-else class="text-xs text-center text-gray-500 dark:text-gray-400">¿Te ha servido?</span>
                             <button
                                 @click="vote(-1)"
+                                aria-label="No me ha servido"
                                 :class="['w-10 h-10 rounded-lg flex items-center justify-center transition-colors', currentVote === -1 ? 'bg-red-500 text-white' : 'bg-gray-50 dark:bg-gray-900 text-gray-500 dark:text-gray-400 dark:text-gray-500 hover:bg-red-50 hover:text-red-500']"
                             >
                                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 3a.75.75 0 01.75.75v10.638l3.96-4.158a.75.75 0 111.08 1.04l-5.25 5.5a.75.75 0 01-1.08 0l-5.25-5.5a.75.75 0 111.08-1.04l3.96 4.158V3.75A.75.75 0 0110 3z" clip-rule="evenodd"/></svg>
@@ -1045,10 +1048,7 @@ function submitComment() {
 
                         <!-- Stats -->
                         <div class="p-4 rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 space-y-2 text-sm">
-                            <div class="flex justify-between text-gray-500 dark:text-gray-400 dark:text-gray-500">
-                                <span>Vistas</span><span class="font-medium text-gray-700 dark:text-gray-300">{{ skill.views_count }}</span>
-                            </div>
-                            <div class="flex justify-between text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                            <div v-if="savesCount > 0" class="flex justify-between text-gray-500 dark:text-gray-400 dark:text-gray-500">
                                 <span>Guardadas</span><span class="font-medium text-gray-700 dark:text-gray-300">{{ savesCount }}</span>
                             </div>
                             <div class="flex justify-between text-gray-500 dark:text-gray-400 dark:text-gray-500">

@@ -17,8 +17,8 @@ class ToolPagesTest extends TestCase
 
     public function test_la_pagina_de_gemini_lista_sus_fichas_con_las_de_imagen_primero(): void
     {
-        $image = Skill::factory()->create(['tool_name' => 'Gemini', 'title' => 'Prompt para cambiar el fondo de una foto', 'views_count' => 10]);
-        $other = Skill::factory()->create(['tool_name' => 'Gemini', 'title' => 'Prompt para resumir un informe', 'views_count' => 99]);
+        $image = Skill::factory()->create(['tool_name' => 'Gemini', 'title' => 'Prompt para cambiar el fondo de una foto', 'popularity' => 10]);
+        $other = Skill::factory()->create(['tool_name' => 'Gemini', 'title' => 'Prompt para resumir un informe', 'popularity' => 99]);
         Skill::factory()->create(['tool_name' => 'ChatGPT', 'title' => 'Prompt para mejorar una foto']);
         Skill::factory()->create(['tool_name' => 'Gemini', 'title' => 'Borrador de Gemini', 'status' => 'draft']);
 

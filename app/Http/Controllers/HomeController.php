@@ -27,7 +27,7 @@ class HomeController extends Controller
      */
     private const WHAT_IS_A_SKILL = [
         'Una skill de IA es un procedimiento reutilizable que le explica a un asistente como Claude, ChatGPT o Gemini cómo hacer una tarea concreta de tu trabajo: qué contexto necesita, qué pasos seguir y qué formato debe tener el resultado. Un prompt resuelve una petición; una skill convierte esa petición en un método que puedes repetir cada semana con el mismo nivel de calidad.',
-        'En ia-skills reunimos skills y prompts escritos por profesionales de marketing, desarrollo, diseño, ventas, RRHH, finanzas o legal. La comunidad los vota, así que los más útiles suben arriba. Puedes copiarlos gratis y sin registro, o descargarlos como SKILL.md para usarlos en Claude Code.',
+        'En ia-skills reunimos skills y prompts para marketing, desarrollo, diseño, ventas, RRHH, finanzas o legal. Los que más se usan salen primero. Puedes copiarlos gratis y sin registro, o descargarlos como SKILL.md para usarlos en Claude Code.',
     ];
 
     /**
@@ -73,14 +73,8 @@ class HomeController extends Controller
             ->orderBy('sort_order')
             ->get(['id', 'name', 'slug', 'icon']);
 
-        $topSkills = Skill::published()
-            ->with(['profession:id,name,slug', 'author:id,name,username,is_verified_expert'])
-            ->withCount('comments')
-            ->orderByDesc('vote_score')
-            ->limit(5)
-            ->get();
-
         $popular = $this->popularSkills();
+        $topSkills = $this->topByProfession($popular->pluck('id')->all());
 
         $tools = collect(ToolPages::all())->map(fn (array $p) => [
             'name' => $p['name'],
@@ -185,9 +179,33 @@ class HomeController extends Controller
     }
 
     /**
-     * Las fichas con más visitantes en los últimos 7 días (Analytics). La
-     * portada es la página más vista, pero «más valoradas» no cambia porque
-     * apenas se vota: esto enseña lo que de verdad se está usando.
+     * La ficha más usada de cada profesión (Skill::popular), sin repetir las
+     * del bloque de la semana. Una por profesión: por uso a secas serían casi
+     * todas de editar fotos, y la portada es la entrada a todo el catálogo.
+     *
+     * @param  array<int, int>  $exclude
+     */
+    private function topByProfession(array $exclude): Collection
+    {
+        $ids = Skill::published()
+            ->where('popularity', '>', 0)
+            ->whereNotIn('id', $exclude)
+            ->popular()
+            ->get(['id', 'profession_id'])
+            ->unique('profession_id')
+            ->take(10)
+            ->modelKeys();
+
+        return Skill::published()
+            ->whereIn('id', $ids)
+            ->with(['profession:id,name,slug', 'author:id,name,username,is_verified_expert'])
+            ->withCount('comments')
+            ->popular()
+            ->get();
+    }
+
+    /**
+     * Las fichas con más visitantes en los últimos 7 días (Analytics).
      * La caché guarda solo los slugs (ver CLAUDE.md: nunca modelos).
      */
     private function popularSkills(int $limit = 6): Collection

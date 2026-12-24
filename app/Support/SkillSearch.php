@@ -123,6 +123,8 @@ class SkillSearch
         // «frontend desing», «frontend desgin» y «fronted» (13-12-2026): la
         // ficha de Frontend Design existe, pero las erratas no la encontraban.
         'fronted' => ['frontend'],
+        // «front desing» no encontraba nada (24-12-2026).
+        'front' => ['frontend'],
         'desing' => ['design', 'diseno'],
         'desgin' => ['design', 'diseno'],
         // «sfx» y «casación vinculante…» (14-12-2026): las fichas dicen
@@ -254,7 +256,7 @@ class SkillSearch
         });
 
         $query->orderByRaw("ts_rank(search_vector, ($tsQuery)) DESC", $bindings)
-            ->orderByDesc('vote_score');
+            ->orderByDesc('skills.popularity');
 
         return true;
     }
@@ -303,7 +305,7 @@ class SkillSearch
 
         $query->whereRaw("search_vector @@ ($tsQuery)", $bindings)
             ->orderByRaw("ts_rank(search_vector, ($tsQuery)) DESC", $bindings)
-            ->orderByDesc('views_count');
+            ->orderByDesc('skills.popularity');
 
         return true;
     }

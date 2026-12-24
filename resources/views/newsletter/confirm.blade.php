@@ -12,7 +12,7 @@
                 <a href="{{ $pack['url'] }}" class="btn-primary mt-6">Abrir el pack</a>
             @endif
             <p class="mt-3 text-gray-600 dark:text-gray-400">
-                Desde el próximo lunes recibirás en {{ $email }} las skills más votadas de la semana y las guías nuevas.
+                Desde el próximo lunes recibirás en {{ $email }} las skills más usadas de la semana y las guías nuevas.
                 Cada email lleva un enlace para darte de baja con un clic.
             </p>
             <div class="mt-8 flex flex-wrap justify-center gap-3">

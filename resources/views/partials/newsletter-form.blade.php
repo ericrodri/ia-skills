@@ -12,7 +12,7 @@
     @else
         <h2 class="text-lg font-bold text-gray-900 dark:text-white">Recibe las mejores skills cada lunes</h2>
         <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-            Un email a la semana con las skills de IA más votadas y las guías nuevas. Sin spam, baja con un clic.
+            Un email a la semana con las skills de IA más usadas y las guías nuevas. Sin spam, baja con un clic.
         </p>
     @endif
 

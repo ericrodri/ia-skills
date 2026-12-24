@@ -56,6 +56,23 @@ existen tras ejecutar JavaScript. Todo el SEO indexable se emite desde Blade:
   `resources/data/profession-content.json` (fuente única para el FAQPage del
   servidor y para el render de `Professions/Show.vue`).
 
+## Orden del catálogo y cifras: solo uso real
+
+Hasta el 24-12-2026 la web mostraba 317.725 votos (uno real) y 129.645
+guardados (26 reales) puestos por los seeders, y ordenaba el catálogo con ellos.
+
+- Los listados se ordenan con `Skill::popular()`, que usa `skills.popularity`
+  (`App\Support\Popularity`: visitantes, usos, guardados y votos reales;
+  `skills:popularity` la recalcula cada día a las 4:30). No es una cifra para
+  enseñar.
+- **No ordenes por `vote_score` ni vuelvas a sembrar `vote_score`,
+  `saves_count` o `views_count`.** Los seeders antiguos aún traen esas cifras:
+  no los ejecutes en producción.
+- Un contador a cero no se muestra. Nada de «las más votadas» ni «probadas»:
+  «las más usadas» es lo que podemos demostrar.
+- Los valores antiguos están en la tabla `skill_seeded_counters`, por si hay
+  que deshacer la migración.
+
 ## Skills nuevas y correcciones: `database/imports/`
 
 El deploy importa cada `database/imports/*.json` con `php artisan skills:import`

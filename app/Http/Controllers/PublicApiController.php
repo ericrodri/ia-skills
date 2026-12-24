@@ -44,8 +44,8 @@ class PublicApiController extends Controller
         if (! SkillSearch::apply($query, $validated['q'] ?? null, matchProfessionName: true)) {
             match ($validated['sort'] ?? 'top') {
                 'new' => $query->orderByDesc('created_at'),
-                'saved' => $query->orderByDesc('saves_count'),
-                default => $query->orderByDesc('vote_score'),
+                'saved' => $query->orderByDesc('saves_count')->popular(),
+                default => $query->popular(),
             };
         }
 
@@ -109,7 +109,7 @@ class PublicApiController extends Controller
             'difficulty' => $skill->difficulty,
             'votes' => (int) $skill->vote_score,
             'saves' => (int) $skill->saves_count,
-            // Descargas reales del SKILL.md: la unica metrica sin sembrar.
+            // Descargas del SKILL.md.
             'installs' => (int) $skill->installs_count,
             'url' => route('skills.show', ['skill' => $skill->slug]),
             'skill_md_url' => route('skills.markdown', ['skill' => $skill->slug]),

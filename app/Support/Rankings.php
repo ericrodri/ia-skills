@@ -4,13 +4,12 @@ namespace App\Support;
 
 use App\Models\Skill;
 use App\Models\User;
-use App\Models\Vote;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Cache;
 
 /**
- * Rankings de /ranking: tendencia de la semana, más guardadas, más votadas de
- * siempre, novedades y autores destacados.
+ * Rankings de /ranking: tendencia de la semana, más usadas, más guardadas,
+ * novedades y autores destacados. Todo sale del uso real (Popularity).
  *
  * Cinco consultas agregadas por visita serían caras, así que se cachean una
  * hora. Como siempre en este proyecto, solo arrays de escalares: los modelos
@@ -34,47 +33,45 @@ class Rankings
 
         return Cache::remember($key, now()->addMinutes(self::TTL_MINUTES), fn () => [
             'trending' => self::trending($professionId),
-            'saved' => self::rows(self::base($professionId)->where('saves_count', '>', 0)->orderByDesc('saves_count')->orderByDesc('vote_score')),
-            'top' => self::rows(self::base($professionId)->orderByDesc('vote_score')->orderByDesc('saves_count')),
+            'saved' => self::rows(self::base($professionId)->where('saves_count', '>', 0)->orderByDesc('saves_count')->popular()),
+            'top' => self::rows(self::base($professionId)->where('popularity', '>', 0)->popular()),
             'newest' => self::rows(self::base($professionId)->orderByDesc('created_at')),
             'authors' => self::authors($professionId),
         ]);
     }
 
     /**
-     * Skills con más votos netos emitidos en los últimos 7 días. Es la única
-     * señal de "tendencia" real: vote_score acumula desde siempre y favorece a
-     * las skills antiguas.
+     * Las más usadas en los últimos 7 días. Sin guardados ni votos, que no
+     * llevan ventana y favorecen a las antiguas.
      *
      * @return array<int, array<string, mixed>>
      */
     private static function trending(?int $professionId): array
     {
-        $weekly = Vote::query()
-            ->where('created_at', '>=', now()->subDays(7))
-            ->groupBy('skill_id')
-            ->havingRaw('sum(value) > 0')
-            ->selectRaw('skill_id, sum(value) as weekly_votes')
-            ->orderByDesc('weekly_votes')
-            ->limit(self::LIMIT * 3)
-            ->pluck('weekly_votes', 'skill_id');
+        $weekly = Popularity::scores(now()->subDays(7), withCommunity: false);
 
-        if ($weekly->isEmpty()) {
+        if ($weekly === []) {
             return [];
         }
 
-        $skills = self::rows(self::base($professionId)->whereIn('id', $weekly->keys()), self::LIMIT * 3);
+        arsort($weekly);
 
-        return collect($skills)
-            ->map(fn (array $row) => $row + ['metric' => (int) $weekly[$row['id']]])
-            ->sortByDesc('metric')
-            ->take(self::LIMIT)
+        // Se filtra por profesión antes de recortar: sus fichas pueden estar
+        // lejos de los primeros puestos generales.
+        $ids = $professionId
+            ? Skill::published()->where('profession_id', $professionId)->whereIn('id', array_keys($weekly))->pluck('id')->flip()->all()
+            : $weekly;
+
+        $top = array_slice(array_intersect_key($weekly, $ids), 0, self::LIMIT, true);
+
+        return collect(self::rows(self::base($professionId)->whereIn('id', array_keys($top))))
+            ->sortByDesc(fn (array $row) => $top[$row['id']])
             ->values()
             ->all();
     }
 
     /**
-     * @return array<int, array{name: string, username: string, is_verified_expert: bool, skills: int, votes: int}>
+     * @return array<int, array{name: string, username: string, is_verified_expert: bool, skills: int}>
      */
     private static function authors(?int $professionId): array
     {
@@ -84,8 +81,8 @@ class Rankings
             ->where('skills.status', 'published')
             ->when($professionId, fn ($q) => $q->where('skills.profession_id', $professionId))
             ->groupBy('users.id', 'users.name', 'users.username', 'users.is_verified_expert')
-            ->selectRaw('users.name, users.username, users.is_verified_expert, count(skills.id) as skills, coalesce(sum(skills.vote_score), 0) as votes')
-            ->orderByDesc('votes')
+            ->selectRaw('users.name, users.username, users.is_verified_expert, count(skills.id) as skills, coalesce(sum(skills.popularity), 0) as uses')
+            ->orderByDesc('uses')
             ->orderByDesc('skills')
             ->limit(self::LIMIT)
             ->get()
@@ -94,7 +91,6 @@ class Rankings
                 'username' => $row->username,
                 'is_verified_expert' => (bool) $row->is_verified_expert,
                 'skills' => (int) $row->skills,
-                'votes' => (int) $row->votes,
             ])
             ->all();
     }

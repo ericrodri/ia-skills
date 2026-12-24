@@ -58,7 +58,7 @@ class ToolPages
     }
 
     /**
-     * Fichas de la herramienta, las más vistas primero, separadas en imagen
+     * Fichas de la herramienta, las más usadas primero, separadas en imagen
      * y el resto.
      *
      * @param  array<string, mixed>  $page
@@ -70,8 +70,7 @@ class ToolPages
             ->where('tool_name', $page['tool_name'])
             ->with(['profession:id,name,slug', 'author:id,name,username,is_verified_expert'])
             ->withCount('comments')
-            ->orderByDesc('views_count')
-            ->orderByDesc('vote_score')
+            ->popular()
             ->limit(400)
             ->get();
 

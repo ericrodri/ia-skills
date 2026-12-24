@@ -6,8 +6,8 @@ use App\Models\Comment;
 use App\Models\Profession;
 use App\Models\Skill;
 use App\Models\User;
-use App\Models\Vote;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 /**
@@ -105,22 +105,24 @@ class CommunityPagesTest extends TestCase
             ->assertSessionHasNoErrors();
     }
 
-    public function test_ranking_uses_this_weeks_votes_for_trending(): void
+    public function test_ranking_uses_this_weeks_usage_for_trending(): void
     {
-        $old = Skill::factory()->create(['title' => 'Clásica', 'vote_score' => 500]);
-        $hot = Skill::factory()->create(['title' => 'Nueva y votada', 'vote_score' => 3]);
+        Skill::factory()->create(['title' => 'Clásica', 'popularity' => 500]);
+        $hot = Skill::factory()->create(['title' => 'Nueva y usada', 'popularity' => 3]);
+        Skill::factory()->create(['title' => 'Sin uso']);
 
-        foreach (User::factory()->count(3)->create() as $voter) {
-            Vote::create(['user_id' => $voter->id, 'skill_id' => $hot->id, 'value' => 1]);
+        foreach (['a', 'b', 'c'] as $visitor) {
+            DB::table('page_views')->insert(['day' => today()->toDateString(), 'path' => "/skills/{$hot->slug}", 'visitor' => $visitor, 'device' => 'mobile', 'created_at' => now()]);
         }
 
         $this->get(route('rankings.index'))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->component('Rankings/Index')
-                ->where('rankings.trending.0.title', 'Nueva y votada')
-                ->where('rankings.trending.0.metric', 3)
+                ->where('rankings.trending.0.title', 'Nueva y usada')
+                ->has('rankings.trending', 1)
                 ->where('rankings.top.0.title', 'Clásica')
+                ->has('rankings.top', 2)
                 ->has('rankings.authors'));
     }
 

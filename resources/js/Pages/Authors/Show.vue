@@ -35,16 +35,16 @@ const memberSince = new Date(props.author.created_at).toLocaleDateString('es-ES'
                 </div>
             </header>
 
-            <dl class="grid grid-cols-3 gap-3 my-8">
-                <div class="rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+            <dl class="flex flex-wrap gap-3 my-8">
+                <div class="flex-1 min-w-[8rem] rounded-xl border border-gray-200 dark:border-gray-700 p-4">
                     <dt class="text-xs text-gray-500 dark:text-gray-400">Skills publicadas</dt>
                     <dd class="text-2xl font-bold text-gray-900 dark:text-gray-100 tabular-nums">{{ formatNumber(stats.skills) }}</dd>
                 </div>
-                <div class="rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+                <div v-if="stats.votes > 0" class="flex-1 min-w-[8rem] rounded-xl border border-gray-200 dark:border-gray-700 p-4">
                     <dt class="text-xs text-gray-500 dark:text-gray-400">Votos recibidos</dt>
                     <dd class="text-2xl font-bold text-gray-900 dark:text-gray-100 tabular-nums">{{ formatNumber(stats.votes) }}</dd>
                 </div>
-                <div class="rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+                <div v-if="stats.saves > 0" class="flex-1 min-w-[8rem] rounded-xl border border-gray-200 dark:border-gray-700 p-4">
                     <dt class="text-xs text-gray-500 dark:text-gray-400">Veces guardadas</dt>
                     <dd class="text-2xl font-bold text-gray-900 dark:text-gray-100 tabular-nums">{{ formatNumber(stats.saves) }}</dd>
                 </div>

@@ -261,7 +261,7 @@ class McpConnector
         }
 
         if (! SkillSearch::apply($query, $term, matchProfessionName: true)) {
-            $query->orderByDesc('vote_score');
+            $query->popular();
         }
 
         return $query;

@@ -113,7 +113,7 @@ class ThemePack
     }
 
     /**
-     * Las fichas más vistas de las que enlaza la guía, con el prompt completo.
+     * Las fichas más usadas de las que enlaza la guía, con el prompt completo.
      *
      * @return Collection<int, Skill>
      */
@@ -121,7 +121,7 @@ class ThemePack
     {
         return Skill::published()
             ->whereIn('slug', self::slugs($theme))
-            ->orderByDesc('views_count')
+            ->popular()
             ->limit($theme['size'])
             ->get(['id', 'slug', 'title', 'description', 'use_case', 'prompt_content', 'tool_name', 'resource_type']);
     }

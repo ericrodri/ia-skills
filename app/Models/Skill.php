@@ -49,6 +49,8 @@ class Skill extends Model
         'access_token',
         // Solo sirve para la etiqueta de Googlebot (SkillGoogleIndexCommand).
         'google_noindex',
+        // Solo ordena los listados; no es una cifra que enseñar.
+        'popularity',
     ];
 
     /** Solo la ve su autor. Ver la migración 2026_11_11_000001_add_private_skills. */
@@ -85,6 +87,7 @@ class Skill extends Model
         'views_count' => 'integer',
         'saves_count' => 'integer',
         'installs_count' => 'integer',
+        'popularity' => 'integer',
         'version' => 'integer',
         'google_noindex' => 'boolean',
     ];
@@ -156,14 +159,14 @@ class Skill extends Model
         return $query->where('status', 'published');
     }
 
-    public function scopeTopRated(Builder $query): Builder
+    /**
+     * Las más usadas primero (App\Support\Popularity) y, sin uso, las más
+     * nuevas. Con el nombre de la tabla: en las consultas con join, como las
+     * guardadas de una cuenta, `id` a secas es ambiguo.
+     */
+    public function scopePopular(Builder $query): Builder
     {
-        return $query->orderByDesc('vote_score');
-    }
-
-    public function scopeTrending(Builder $query): Builder
-    {
-        return $query->where('created_at', '>=', now()->subDays(7))->orderByDesc('vote_score');
+        return $query->orderByDesc('skills.popularity')->orderByDesc('skills.id');
     }
 
     public function getRouteKeyName(): string

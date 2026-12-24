@@ -232,8 +232,8 @@ class SearchImprovementsTest extends TestCase
 
     public function test_si_ninguna_palabra_coincide_sugiere_las_mas_vistas(): void
     {
-        Skill::factory()->create(['title' => 'Poco vista', 'views_count' => 1]);
-        $top = Skill::factory()->create(['title' => 'Muy vista', 'views_count' => 500]);
+        Skill::factory()->create(['title' => 'Poco vista', 'popularity' => 1]);
+        $top = Skill::factory()->create(['title' => 'Muy vista', 'popularity' => 500]);
 
         $this->get('/skills?q=zzzqqq')
             ->assertInertia(fn ($page) => $page

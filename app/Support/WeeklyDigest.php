@@ -40,8 +40,7 @@ class WeeklyDigest
 
         $skills = $query
             ->with('profession:id,name,slug')
-            ->orderByDesc('vote_score')
-            ->orderByDesc('created_at')
+            ->popular()
             ->limit(self::MAX_SKILLS)
             ->get()
             ->map(fn (Skill $skill) => [
