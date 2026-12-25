@@ -1,5 +1,6 @@
 /**
- * /generador-de-prompts (resources/views/prompt-generator.blade.php). Los
+ * /generador-de-prompts y sus páginas por tema
+ * (resources/views/prompt-generator.blade.php). Los
  * formularios vienen en el HTML: aquí solo se cambia de caso, se monta el
  * texto y se copia. Nada de lo escrito se envía a ia-skills.
  */
@@ -10,6 +11,7 @@ const $ = (selector) => document.querySelector(selector)
 const all = (selector) => [...document.querySelectorAll(selector)]
 const output = $('#gen-output')
 const status = $('#gen-status')
+const picker = $('#gen-select') // solo en la página general, en el móvil
 
 let current = Object.keys(cases)[0]
 let prompt = ''
@@ -81,7 +83,9 @@ function select(slug, { scroll = false } = {}) {
         if (el.dataset.case === slug) el.setAttribute('aria-current', 'true')
         else el.removeAttribute('aria-current')
     })
-    $('#gen-select').value = slug
+    if (picker) picker.value = slug
+    // Solo las IA que sirven para este caso (`tools`); sin lista, todas.
+    all('[data-open]').forEach((el) => { el.hidden = Boolean(cases[slug].tools) && !cases[slug].tools.includes(el.dataset.open) })
     say('')
     render()
     if (scroll) $('#generador').scrollIntoView({ block: 'start' })
@@ -153,7 +157,7 @@ all('[data-case]').forEach((el) => el.addEventListener('click', (event) => {
     history.replaceState(null, '', `#${el.dataset.case}`)
     select(el.dataset.case, { scroll: !el.closest('nav') })
 }))
-$('#gen-select').addEventListener('change', (event) => {
+picker?.addEventListener('change', (event) => {
     history.replaceState(null, '', `#${event.target.value}`)
     select(event.target.value)
 })

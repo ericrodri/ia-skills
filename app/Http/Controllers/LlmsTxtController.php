@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Support\Guides;
+use App\Support\PromptGenerator;
 use App\Support\SiteData;
 use App\Support\ToolPages;
 use Illuminate\Http\Response;
@@ -79,7 +80,7 @@ class LlmsTxtController extends Controller
             '## Páginas principales',
             '',
             '- ['.'Catálogo completo]('.route('skills.index').'): todas las skills y prompts, filtrables por profesión.',
-            '- [Generador de prompts]('.route('prompt-generator').'): prompts a medida para editar fotos, crear imágenes, escribir, estudiar y Excel. Gratis y sin registro.',
+            ...collect(PromptGenerator::pages())->map(fn (array $p) => '- ['.$p['name'].']('.route($p['route']).'): '.$p['card'].' Gratis y sin registro.')->values()->all(),
             '- [Acerca de]('.route('about').'): qué es la web, cómo se ordena el catálogo y cómo avisar de un error.',
             '- [Profesiones]('.route('professions.index').'): índice de áreas cubiertas.',
             '- [Guías]('.route('guides.index').'): contenido editorial sobre skills, prompts y automatización.',

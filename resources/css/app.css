@@ -62,6 +62,9 @@
     .gen-case[aria-current] {
         @apply bg-brand-600 text-white hover:bg-brand-600 dark:hover:bg-brand-600;
     }
+    .gen-case-pill {
+        @apply border border-gray-300 dark:border-gray-700 font-medium aria-[current]:border-brand-600;
+    }
     .gen-opt {
         @apply relative cursor-pointer select-none;
     }

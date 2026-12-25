@@ -29,7 +29,7 @@ function sentenceCase(text) {
 function labelFor(prompt, index, inner) {
     const before = prompt.slice(Math.max(0, prompt.lastIndexOf('\n', index - 1)), index)
     const fromLine = before.match(LINE_LABEL)
-    return sentenceCase(fromLine ? fromLine[1].trim() : inner.split(/[;:]/)[0].trim())
+    return sentenceCase(fromLine ? fromLine[1].trim() : inner.split(/;|:(?!\d)/)[0].trim())
 }
 
 function optionsFor(inner) {

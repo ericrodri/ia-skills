@@ -79,6 +79,12 @@ Los casos viven en `resources/data/prompt-generator.json` (campos, plantilla,
 ficha y guías relacionadas). De ahí salen la página, la muestra de la portada
 (`HomeController::HERO_CASES`), el enlace de las fichas y el de las guías.
 
+- Páginas por tema (`/generador-de-prompts/imagenes`, `/videos` y
+  `/mejorador-de-prompts`): textos y casos en
+  `resources/data/prompt-generator-pages.php`, de donde salen también las rutas,
+  el sitemap y el aviso a Bing (sube `updated` al cambiar el texto). No hagas
+  una por cada IA («para ChatGPT», «para Claude»): serían copias.
+- Enlaza un caso con `PromptGenerator::url($slug)`, no con la ruta a mano.
 - El prompt se monta en dos sitios con la misma lógica:
   `App\Support\PromptGenerator` (HTML para buscadores) y
   `resources/js/utils/promptGenerator.js` (al cambiar opciones).

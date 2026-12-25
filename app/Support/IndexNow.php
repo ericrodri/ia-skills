@@ -21,6 +21,8 @@ use Throwable;
  *   envío. Las guías solo tienen día, no hora: comparar contra la fecha
  *   guardada evita reenviarlas cada hora durante todo el día.
  *
+ * - Páginas del generador de prompts, con la misma regla que las guías.
+ *
  * El estado vive en un JSON en storage/ y no en la caché, porque el deploy
  * hace cache:clear y se perdería en cada despliegue.
  */
@@ -45,7 +47,7 @@ class IndexNow
     }
 
     /**
-     * @return array{last_run: ?string, guides: ?array<string, string>}
+     * @return array{last_run: ?string, guides: ?array<string, string>, pages: ?array<string, string>}
      */
     public static function state(): array
     {
@@ -55,11 +57,12 @@ class IndexNow
         return [
             'last_run' => is_array($data) ? ($data['last_run'] ?? null) : null,
             'guides' => is_array($data) && is_array($data['guides'] ?? null) ? $data['guides'] : null,
+            'pages' => is_array($data) && is_array($data['pages'] ?? null) ? $data['pages'] : null,
         ];
     }
 
     /**
-     * @param  array{last_run: ?string, guides: ?array<string, string>}  $state
+     * @param  array{last_run: ?string, guides: ?array<string, string>, pages?: ?array<string, string>}  $state
      */
     public static function saveState(array $state): void
     {
@@ -72,8 +75,8 @@ class IndexNow
      * guardar si el envío sale bien. La primera vez (sin estado) mira solo el
      * último día, para no mandar las 7.000 fichas de golpe.
      *
-     * @param  array{last_run: ?string, guides: ?array<string, string>}  $state
-     * @return array{urls: array<int, string>, state: array{last_run: string, guides: array<string, string>}}
+     * @param  array{last_run: ?string, guides: ?array<string, string>, pages?: ?array<string, string>}  $state
+     * @return array{urls: array<int, string>, state: array{last_run: string, guides: array<string, string>, pages: array<string, string>}}
      */
     public static function changes(array $state, Carbon $now): array
     {
@@ -100,9 +103,18 @@ class IndexNow
             }
         }
 
+        // Son pocas: si no hay estado (se añadieron el 25-12-2026), se mandan todas.
+        $pages = [];
+        foreach (PromptGenerator::pages() as $page) {
+            $pages[$page['path']] = $page['updated'];
+            if (($state['pages'][$page['path']] ?? null) !== $page['updated']) {
+                $urls[] = route($page['route']);
+            }
+        }
+
         return [
             'urls' => array_values(array_unique($urls)),
-            'state' => ['last_run' => $now->toIso8601String(), 'guides' => $guides],
+            'state' => ['last_run' => $now->toIso8601String(), 'guides' => $guides, 'pages' => $pages],
         ];
     }
 

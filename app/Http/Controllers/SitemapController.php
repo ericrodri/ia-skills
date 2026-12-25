@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Support\Collections;
 use App\Support\SkillMarkdown;
 use App\Support\Guides;
+use App\Support\PromptGenerator;
 use App\Support\ProfessionTasks;
 use App\Support\ToolPages;
 use Illuminate\Http\Response;
@@ -73,7 +74,12 @@ class SitemapController extends Controller
             ['loc' => route('rankings.index'), 'changefreq' => 'daily', 'priority' => '0.7'],
             ['loc' => route('collections.index'), 'changefreq' => 'weekly', 'priority' => '0.7'],
             ['loc' => route('tools.index'), 'changefreq' => 'weekly', 'priority' => '0.7'],
-            ['loc' => route('prompt-generator'), 'changefreq' => 'monthly', 'priority' => '0.9'],
+            ...collect(PromptGenerator::pages())->map(fn (array $page) => [
+                'loc' => route($page['route']),
+                'lastmod' => Carbon::parse($page['updated'])->toAtomString(),
+                'changefreq' => 'monthly',
+                'priority' => '0.9',
+            ])->values()->all(),
             ['loc' => route('about'), 'changefreq' => 'yearly', 'priority' => '0.4'],
             ['loc' => route('legal.privacy'), 'changefreq' => 'yearly', 'priority' => '0.2'],
         ];

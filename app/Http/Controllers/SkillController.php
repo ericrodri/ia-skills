@@ -559,6 +559,8 @@ class SkillController extends Controller
             'description' => Seo::clean($skill->description),
             'disambiguatingDescription' => $skill->use_case ? Seo::clean($skill->use_case) : null,
             'text' => $skill->prompt_content,
+            'step' => collect(SkillContent::for($skill->slug)['steps'] ?? [])
+                ->map(fn (string $step, int $i) => ['@type' => 'HowToStep', 'position' => $i + 1, 'text' => $step])->all(),
             'inLanguage' => 'es',
             'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $url],
             'tool' => $skill->tool_name ? [['@type' => 'HowToTool', 'name' => $skill->tool_name]] : null,

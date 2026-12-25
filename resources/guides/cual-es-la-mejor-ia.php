@@ -10,7 +10,7 @@ return [
     'excerpt' => 'Preguntar cuál es la mejor IA es como preguntar cuál es el mejor coche: depende de para qué. Esta guía te dice qué asistente encaja con cada tarea y cómo comprobarlo tú mismo en media hora.',
     'category' => 'Herramientas',
     'published' => '2026-10-04',
-    'updated' => '2026-11-15',
+    'updated' => '2026-12-25',
     'readingMinutes' => 9,
     'words' => 1492,
     'about' => 'Comparativa de asistentes de inteligencia artificial según el tipo de tarea',
@@ -26,7 +26,7 @@ return [
         'errores' => 'Errores habituales al elegir',
     ],
     'faq' => [
-        '¿Cuáles son las mejores IA en 2026?' => 'Entre los asistentes generales, ChatGPT, Gemini y Claude, con Copilot para quien trabaja en Microsoft 365 y Perplexity para buscar con fuentes. Para tareas concretas hay herramientas especializadas: Midjourney para imágenes artísticas, Veo y Sora para vídeo, ElevenLabs para voz, Suno y Udio para música y Gamma para presentaciones.',
+        '¿Cuáles son las mejores IA en 2026?' => 'Entre los asistentes generales, ChatGPT, Gemini y Claude, con Copilot para quien trabaja en Microsoft 365 y Perplexity para buscar con fuentes. Para tareas concretas hay herramientas especializadas: Midjourney para imágenes artísticas, Veo y Kling para vídeo, ElevenLabs para voz, Suno y Udio para música y Gamma para presentaciones.',
         '¿Cuál es la mejor IA gratis?' => 'Para uso general, ChatGPT y Gemini tienen las versiones gratuitas más completas. Para buscar información con fuentes, Perplexity. Para textos largos y documentos, Claude. La diferencia real entre ellas en el plan gratuito está más en los límites de uso que en la calidad de las respuestas.',
         '¿Qué IA es mejor, ChatGPT o Gemini?' => 'Rinden de forma parecida en la mayoría de tareas. ChatGPT suele ser más versátil y tiene más extras (proyectos, GPTs, agentes); Gemini encaja mejor si trabajas en Gmail, Google Drive y Docs, porque accede a tus archivos sin copiar y pegar.',
         '¿Cuál es la mejor IA para programar?' => 'Los modelos de Anthropic (Claude) y de OpenAI son los más usados por desarrolladores, sobre todo a través de herramientas como Claude Code, Cursor o Codex, que trabajan directamente sobre el proyecto en lugar de en un chat.',
@@ -92,7 +92,7 @@ return [
     <tbody>
         <tr><td><strong>Crear imágenes</strong></td><td>Gemini (Nano Banana) y ChatGPT para crear y editar con instrucciones; Midjourney para un acabado artístico; Firefly si trabajas con Adobe</td><td><a href="/guias/crear-imagenes-con-ia">Crear imágenes con IA</a></td></tr>
         <tr><td><strong>Retocar fotos</strong></td><td>ChatGPT y Gemini con un buen prompt para mejorar, restaurar o borrar objetos; editores con IA para quitar el fondo</td><td><a href="/guias/editar-fotos-con-ia">Editar fotos con IA</a></td></tr>
-        <tr><td><strong>Vídeo</strong></td><td>Veo (dentro de Gemini) y Sora para tomas realistas; Kling y Runway para controlar la cámara; CapCut para montar</td><td><a href="/guias/crear-videos-con-ia">Crear vídeos con IA</a></td></tr>
+        <tr><td><strong>Vídeo</strong></td><td>Veo (dentro de Gemini) para tomas realistas; Kling y Runway para controlar la cámara; CapCut para montar</td><td><a href="/guias/crear-videos-con-ia">Crear vídeos con IA</a></td></tr>
         <tr><td><strong>Voz y locución</strong></td><td>ElevenLabs para voces naturales, doblaje y clonar tu propia voz</td><td><a href="/guias/convertir-texto-a-voz-con-ia">Convertir texto a voz</a></td></tr>
         <tr><td><strong>Música</strong></td><td>Suno y Udio para canciones completas con voz</td><td><a href="/guias/crear-musica-con-ia">Crear música con IA</a></td></tr>
         <tr><td><strong>Presentaciones</strong></td><td>Copilot en PowerPoint o Gemini en Slides si usas plantillas de empresa; Gamma para un diseño rápido</td><td><a href="/guias/presentaciones-con-ia">Presentaciones con IA</a></td></tr>

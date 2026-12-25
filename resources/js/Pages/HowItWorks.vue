@@ -29,10 +29,10 @@ const aiTools = [
             {
                 icon: '⚡',
                 title: 'Ejecuta y refina',
-                desc: 'Claude genera el output estructurado. Puedes pedir ajustes en la misma conversación sin repetir el contexto.'
+                desc: 'Claude responde con la estructura del prompt. Puedes pedir ajustes en la misma conversación sin repetir el contexto.'
             },
         ],
-        tip: 'Claude es especialmente bueno siguiendo estructuras complejas y generando outputs con múltiples secciones. Funciona muy bien con los prompts más avanzados de ia-skills.',
+        tip: 'Claude es especialmente bueno siguiendo estructuras complejas y respondiendo con varias secciones. Funciona muy bien con los prompts más avanzados de ia-skills.',
         url: 'https://claude.ai',
     },
     {
@@ -116,7 +116,7 @@ const aiTools = [
             {
                 icon: '🔒',
                 title: 'Ventaja en entornos corporativos',
-                desc: 'Copilot M365 opera dentro del tenant de tu empresa con privacidad garantizada — ideal para skills con datos sensibles.'
+                desc: 'Con Microsoft 365 Copilot, los datos se tratan dentro de la cuenta de tu empresa. Pregunta a quien la administra qué información se puede usar.'
             },
         ],
         tip: 'Microsoft Copilot es la mejor opción si tu empresa usa el stack M365. Las skills de ventas, finanzas y RRHH funcionan especialmente bien porque Copilot puede acceder a datos de Outlook, Teams y SharePoint.',
@@ -145,7 +145,7 @@ const aiTools = [
             {
                 icon: '📚',
                 title: 'Cita fuentes automáticamente',
-                desc: 'Perplexity añade referencias a sus outputs. Útil para skills de análisis de mercado, legal o finanzas donde necesitas fuentes verificables.'
+                desc: 'Perplexity añade referencias a sus respuestas. Útil para skills de análisis de mercado, legal o finanzas donde necesitas fuentes verificables.'
             },
         ],
         tip: 'Perplexity es la mejor opción para skills que requieren información actualizada: análisis de competidores, noticias del sector, datos de mercado. Combina el prompt estructurado con búsqueda web en tiempo real.',
@@ -157,12 +157,8 @@ const currentTool = computed(() => aiTools.find(t => t.id === activeAI.value))
 
 const faqItems = [
     {
-        q: '¿Qué son las IA skills?',
-        a: 'Las IA skills son instrucciones estructuradas — prompts, workflows o extensiones — que permiten a profesionales obtener resultados específicos y repetibles con herramientas de inteligencia artificial como Claude, ChatGPT o Gemini. A diferencia de un prompt genérico, una skill está diseñada para un caso de uso concreto (redactar un brief, analizar un contrato, generar código) y puede reutilizarse indefinidamente con distintos datos de entrada.',
-    },
-    {
         q: '¿Para qué sirven las skills de inteligencia artificial?',
-        a: 'Las skills de IA sirven para automatizar y acelerar tareas profesionales repetitivas: generación de contenido, análisis de documentos, escritura de código, investigación de mercado, atención al cliente y mucho más. En lugar de escribir instrucciones desde cero cada vez, usas una skill ya escrita que produce resultados de alta calidad de forma consistente.',
+        a: 'Las skills de IA sirven para automatizar y acelerar tareas profesionales repetitivas: generación de contenido, análisis de documentos, escritura de código, investigación de mercado, atención al cliente y mucho más. En lugar de escribir instrucciones desde cero cada vez, usas una skill ya escrita que te evita repetir las mismas explicaciones.',
     },
     {
         q: '¿Qué herramientas de IA puedo usar con estas skills?',
@@ -185,12 +181,8 @@ const faqItems = [
         a: 'Sí. Las skills son plantillas, no recetas cerradas. Puedes añadir variables, cambiar el idioma de salida, ajustar el tono o eliminar secciones que no necesites. Cuanto más adaptes la skill a tu contexto, mejor será el resultado.',
     },
     {
-        q: '¿Qué diferencia hay entre un Prompt, un Skill y un Plugin?',
-        a: 'Un Prompt es texto con instrucciones que copias y pegas en cualquier IA, sin instalación. Una Skill (Claude Skill) es un archivo SKILL.md que enseña a Claude Code un comportamiento específico, se instala con git clone y se activa con un comando /nombre. Un Plugin es una extensión instalada vía el marketplace oficial de Claude Code, más potente que una Skill: puede incluir hooks y scripts, y permanece activo en todas las sesiones.',
-    },
-    {
         q: '¿Cómo sé que las skills son seguras?',
-        a: 'Todas las skills pasan por un proceso de revisión humana antes de publicarse. Nuestro equipo verifica que el contenido sea seguro, profesional y útil. Rechazamos cualquier skill que contenga instrucciones maliciosas, código ejecutable peligroso o contenido que pueda usarse para dañar a terceros.',
+        a: 'Las que envía la comunidad las revisa una persona antes de publicarse. Aun así, lee el prompt antes de usarlo: es texto y se entiende. Con las que se instalan (Claude Skill o Plugin), mira también de qué repositorio vienen. Si ves algo raro, escríbenos y lo corregimos.',
     },
 ]
 
@@ -216,8 +208,8 @@ const faqItems = [
                     lo ejecutas en Claude, ChatGPT o Gemini. Sin prompts vagos, sin prueba y error.
                 </p>
                 <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
-                    ¿Qué es exactamente un skill y en qué se diferencia de un prompt? Lo explicamos en
-                    <a href="/guias/que-es-un-skill-de-ia" class="text-brand-600 dark:text-brand-400 font-medium hover:underline">qué es un skill de IA</a>.
+                    ¿Buscas la definición? Está en
+                    <a href="/guias/que-es-un-skill-de-ia" class="text-brand-600 dark:text-brand-400 font-medium hover:underline">qué es un skill de IA y en qué se diferencia de un prompt</a>.
                 </p>
             </section>
 
@@ -234,7 +226,7 @@ const faqItems = [
                         </p>
                         <p class="text-gray-500 dark:text-gray-400 leading-relaxed">
                             Una skill soluciona eso. Incluye el rol experto, las preguntas de contexto correctas y
-                            el formato de salida exacto que necesitas. La IA pasa de ser genérica a ser tu consultor especializado.
+                            el formato de salida exacto que necesitas. Así la respuesta habla de tu caso y no de uno cualquiera.
                         </p>
                     </div>
                     <div class="space-y-3">
@@ -244,7 +236,7 @@ const faqItems = [
                                 <span class="text-red-500 text-sm font-semibold">❌ Prompt genérico</span>
                             </div>
                             <p class="text-sm text-gray-600 dark:text-gray-400 font-mono">"Hazme un análisis de la competencia"</p>
-                            <p class="text-xs text-red-600 dark:text-red-400 mt-2">→ Output vago, sin estructura, no accionable</p>
+                            <p class="text-xs text-red-600 dark:text-red-400 mt-2">→ Respuesta vaga, que no sirve para decidir</p>
                         </div>
                         <!-- Good example -->
                         <div class="rounded-xl border border-green-200 dark:border-green-900/50 bg-green-50 dark:bg-green-900/10 p-4">
@@ -258,7 +250,7 @@ const faqItems = [
                                 ## 1. PERFIL DEL COMPETIDOR <br>
                                 ## 2. VENTAJAS/DEBILIDADES..."
                             </p>
-                            <p class="text-xs text-green-600 dark:text-green-400 mt-2">→ Análisis estructurado, accionable, nivel consultor</p>
+                            <p class="text-xs text-green-600 dark:text-green-400 mt-2">→ Análisis con tus datos y con el orden que pides</p>
                         </div>
                     </div>
                 </div>
@@ -275,7 +267,7 @@ const faqItems = [
                         <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5 transition-colors">
                             <div class="w-10 h-10 rounded-lg bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center text-xl mb-3">🎭</div>
                             <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Rol experto</h3>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">Le dice a la IA que actúe como un profesional específico con experiencia concreta. Esto cambia completamente la calidad del output.</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Le dice a la IA que actúe como un profesional específico con experiencia concreta. Así sabe desde qué punto de vista contestar.</p>
                         </div>
                         <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5 transition-colors">
                             <div class="w-10 h-10 rounded-lg bg-violet-100 dark:bg-violet-900/30 flex items-center justify-center text-xl mb-3">📝</div>
@@ -284,7 +276,7 @@ const faqItems = [
                         </div>
                         <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5 transition-colors">
                             <div class="w-10 h-10 rounded-lg bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center text-xl mb-3">📐</div>
-                            <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Estructura de output</h3>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-1">Forma de la respuesta</h3>
                             <p class="text-sm text-gray-500 dark:text-gray-400">Secciones con ## encabezados, tablas, listas. Indica a la IA exactamente cómo debe organizar su respuesta.</p>
                         </div>
                         <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5 transition-colors">
@@ -300,7 +292,7 @@ const faqItems = [
             <section class="max-w-5xl mx-auto px-4 sm:px-6 py-20">
                 <div class="text-center mb-12">
                     <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">Cómo usar una skill en 3 pasos</h2>
-                    <p class="text-gray-500 dark:text-gray-400">De cero a resultado profesional en menos de 5 minutos</p>
+                    <p class="text-gray-500 dark:text-gray-400">Copiar, rellenar y pegar</p>
                 </div>
                 <div class="relative">
                     <!-- Connector line -->
@@ -331,7 +323,7 @@ const faqItems = [
                             </div>
                             <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Obtén el resultado</h3>
                             <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-                                Pulsa "Abrir en Claude" o copia el prompt. La IA genera un output estructurado, accionable y listo para usar.
+                                Pulsa "Abrir en Claude" o copia el prompt. Revisa el resultado y pide cambios en el mismo chat.
                             </p>
                         </div>
                     </div>
@@ -380,10 +372,10 @@ const faqItems = [
                 <div class="max-w-5xl mx-auto px-4 sm:px-6">
                     <div class="text-center mb-10">
                         <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                            Compatible con todas las IAs del mercado
+                            Cómo usarlas en cada IA
                         </h2>
                         <p class="text-gray-500 dark:text-gray-400">
-                            Las skills de ia-skills funcionan con cualquier IA. Aquí tienes la guía específica para cada una.
+                            Los prompts funcionan en cualquier chat de IA. Esto es lo que cambia en cada uno.
                         </p>
                     </div>
 

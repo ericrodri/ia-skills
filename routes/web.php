@@ -32,6 +32,7 @@ use App\Http\Controllers\SkillMarkdownController;
 use App\Http\Controllers\SkillVersionController;
 use App\Http\Controllers\ToolController;
 use App\Http\Controllers\VoteController;
+use App\Support\PromptGenerator;
 use Illuminate\Support\Facades\Route;
 
 // Sin closures en las rutas públicas: así `php artisan route:cache` funciona.
@@ -85,7 +86,9 @@ Route::get('/herramientas', [ToolController::class, 'index'])->name('tools.index
 Route::get('/herramientas/{slug}', [ToolController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('tools.show');
 
 // Generador de prompts (App\Support\PromptGenerator)
-Route::get('/generador-de-prompts', PromptGeneratorController::class)->name('prompt-generator');
+foreach (PromptGenerator::pages() as $key => $page) {
+    Route::get($page['path'], PromptGeneratorController::class)->defaults('page', $key)->name($page['route']);
+}
 
 // Ranking y perfiles públicos de autor
 Route::get('/ranking', [RankingController::class, 'index'])->name('rankings.index');

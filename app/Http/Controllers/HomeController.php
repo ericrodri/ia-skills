@@ -189,7 +189,7 @@ class HomeController extends Controller
                     'slug' => $slug,
                     'label' => $label,
                     'prompt' => PromptGenerator::build($case = PromptGenerator::find($slug), $case['example']),
-                    'url' => route('prompt-generator').'#'.$slug,
+                    'url' => PromptGenerator::url($slug),
                 ])->values()->all(),
             'seasonalGuides' => $seasonal,
             'collections' => collect(Collections::all())

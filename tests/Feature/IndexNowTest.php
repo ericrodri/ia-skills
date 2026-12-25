@@ -6,6 +6,7 @@ use App\Models\Profession;
 use App\Models\Skill;
 use App\Support\Guides;
 use App\Support\IndexNow;
+use App\Support\PromptGenerator;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\DB;
@@ -59,7 +60,7 @@ class IndexNowTest extends TestCase
         $guides = $this->guideDates();
         $changed = array_key_first($guides);
         $guides[$changed] = '2000-01-01';
-        IndexNow::saveState(['last_run' => now()->subHour()->toIso8601String(), 'guides' => $guides]);
+        IndexNow::saveState(['last_run' => now()->subHour()->toIso8601String(), 'guides' => $guides, 'pages' => $this->pageDates()]);
 
         Http::fake(['api.indexnow.org/*' => Http::response('', 200)]);
 
@@ -86,7 +87,7 @@ class IndexNowTest extends TestCase
 
     public function test_sin_cambios_no_envia_nada(): void
     {
-        IndexNow::saveState(['last_run' => now()->subHour()->toIso8601String(), 'guides' => $this->guideDates()]);
+        IndexNow::saveState(['last_run' => now()->subHour()->toIso8601String(), 'guides' => $this->guideDates(), 'pages' => $this->pageDates()]);
         Http::fake();
 
         $this->artisan('indexnow:submit')->assertSuccessful();
@@ -98,7 +99,7 @@ class IndexNowTest extends TestCase
     {
         $this->skill('ficha-nueva', now()->subMinutes(10));
         $before = now()->subHour()->toIso8601String();
-        IndexNow::saveState(['last_run' => $before, 'guides' => $this->guideDates()]);
+        IndexNow::saveState(['last_run' => $before, 'guides' => $this->guideDates(), 'pages' => $this->pageDates()]);
 
         Http::fake(['api.indexnow.org/*' => Http::response('', 429)]);
 
@@ -128,6 +129,27 @@ class IndexNowTest extends TestCase
 
         $this->assertContains(route('skills.show', ['skill' => 'ficha-de-hoy']), $urls);
         $this->assertNotContains(route('skills.show', ['skill' => 'ficha-antigua']), $urls);
+    }
+
+    public function test_avisa_de_las_paginas_del_generador_nuevas_o_cambiadas(): void
+    {
+        $pages = $this->pageDates();
+        $changed = array_key_last($pages);
+        $pages[$changed] = '2000-01-01';
+        $state = ['last_run' => now()->subHour()->toIso8601String(), 'guides' => $this->guideDates(), 'pages' => $pages];
+
+        $this->assertSame([url($changed)], IndexNow::changes($state, now())['urls']);
+
+        // Un estado anterior a estas páginas las manda todas una vez.
+        $first = IndexNow::changes(['pages' => null] + $state, now());
+        $this->assertCount(count($pages), $first['urls']);
+        $this->assertSame([], IndexNow::changes($first['state'], now())['urls']);
+    }
+
+    /** @return array<string, string> */
+    private function pageDates(): array
+    {
+        return array_column(PromptGenerator::pages(), 'updated', 'path');
     }
 
     private function skill(string $slug, $updatedAt, string $status = 'published'): Skill

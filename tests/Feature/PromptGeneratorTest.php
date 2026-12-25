@@ -39,6 +39,43 @@ class PromptGeneratorTest extends TestCase
         $this->assertCount(count(PromptGenerator::cases()), json_decode($m[1], true, 512, JSON_THROW_ON_ERROR));
     }
 
+    public function test_las_paginas_por_tema_son_paginas_propias(): void
+    {
+        $titles = $bodies = [];
+
+        foreach (PromptGenerator::pages() as $key => $page) {
+            $html = $this->get($page['path'])->assertOk()->getContent();
+            $this->assertStringContainsString('<title inertia>'.$page['title'].' | ia-skills', $html, $key);
+            $this->assertStringContainsString('<link rel="canonical" href="'.route($page['route']).'">', $html);
+            $this->assertSame(1, substr_count($html, '<h1'), $key);
+            $this->assertSame(count(PromptGenerator::casesFor($key)), substr_count($html, 'data-form="'), $key);
+            $this->assertLessThanOrEqual(158, mb_strlen($page['description']), $key);
+            foreach ($page['examples'] as $slug) {
+                $this->assertArrayHasKey('example', PromptGenerator::find($slug), $slug);
+            }
+            // Cada una enlaza a las demás.
+            foreach (PromptGenerator::pages() as $other) {
+                $this->assertStringContainsString('href="'.route($other['route']).'"', $html, $key);
+            }
+            // Los enlaces del texto existen.
+            preg_match_all('#href="(/guias/([^"\#]+))#', $page['body'], $m);
+            foreach ($m[2] as $guide) {
+                $this->assertNotNull(Guides::find($guide), "{$key}: no existe la guía {$guide}");
+            }
+            $titles[] = $page['title'];
+            $bodies[] = $page['body'];
+        }
+
+        $this->assertSame($titles, array_unique($titles));
+        $this->assertSame($bodies, array_unique($bodies));
+    }
+
+    public function test_solo_ofrece_las_ia_que_sirven_para_el_caso(): void
+    {
+        $this->assertMatchesRegularExpression('/data-open="claude" +hidden/', $this->get(route('prompt-generator.images'))->getContent());
+        $this->assertDoesNotMatchRegularExpression('/data-open="claude" +hidden/', $this->get(route('prompt-generator.improver'))->getContent());
+    }
+
     public function test_cada_caso_esta_bien_escrito(): void
     {
         $groups = array_column(PromptGenerator::groups(), 'slug');
@@ -158,14 +195,18 @@ class PromptGeneratorTest extends TestCase
         $this->get(route('skills.show', $other))->assertInertia(fn ($page) => $page->where('generator', null));
 
         $this->get(route('guides.show', 'escribir-correos-con-ia'))->assertSee(route('prompt-generator').'#correo', false);
-        $this->get(route('guides.show', 'como-escribir-prompts-efectivos'))->assertSee('#mejorar-mi-prompt', false);
+        $this->get(route('guides.show', 'como-escribir-prompts-efectivos'))->assertSee(route('prompt-generator.improver').'#mejorar-mi-prompt', false);
         $this->get(route('guides.show', 'chatgpt-no-funciona'))->assertDontSee('Crear mi prompt');
 
         $this->get('/')->assertInertia(fn ($page) => $page->has('generator', 6)
             ->where('generator.0.prompt', fn (string $p) => str_contains($p, 'mi abuela en la cocina')));
 
-        $this->get(route('sitemap.pages'))->assertSee(route('prompt-generator'), false)->assertSee(route('about'), false);
-        $this->get('/llms.txt')->assertSee(route('prompt-generator'), false);
+        $sitemap = $this->get(route('sitemap.pages'))->assertSee(route('about'), false);
+        $llms = $this->get('/llms.txt');
+        foreach (PromptGenerator::pages() as $page) {
+            $sitemap->assertSee('<loc>'.route($page['route']).'</loc>', false);
+            $llms->assertSee('('.route($page['route']).')', false);
+        }
     }
 
     public function test_acerca_de_responde_y_no_promete_lo_que_no_se_puede_demostrar(): void

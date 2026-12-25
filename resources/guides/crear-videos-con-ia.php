@@ -4,13 +4,13 @@ return [
     'title' => 'Crear vídeos con IA: herramientas, pasos y qué esperar del resultado',
     'navTitle' => 'Crear vídeos con IA',
     'seoTitle' => 'Crear vídeos con IA: herramientas y pasos',
-    'description' => 'Cómo crear vídeos con IA desde un texto o una foto: Veo, Sora, Kling o CapCut, cómo escribir la instrucción y qué se puede hacer gratis.',
+    'description' => 'Cómo crear vídeos con IA desde un texto o una foto: Veo, Kling o CapCut, cómo escribir la instrucción y qué se puede hacer gratis.',
     'excerpt' => 'Escribir una frase y recibir un vídeo de ocho segundos ya es rutina. Montar con eso algo que alguien quiera ver hasta el final no lo es. Qué herramienta conviene para cada caso, cómo pedir las tomas y cómo unirlas en un vídeo con sentido.',
     'category' => 'Práctica',
     'published' => '2026-10-05',
-    'updated' => '2026-12-10',
-    'readingMinutes' => 8,
-    'words' => 1351,
+    'updated' => '2026-12-25',
+    'readingMinutes' => 9,
+    'words' => 1409,
     'about' => 'Generación y montaje de vídeos con herramientas de inteligencia artificial',
     'related' => ['animar-una-foto-con-ia', 'crear-un-avatar-con-ia', 'synthesia-vs-heygen', 'restaurar-fotos-antiguas-con-ia', 'convertir-texto-a-voz-con-ia', 'video-y-audio-con-ia-en-el-trabajo', 'crear-imagenes-con-ia', 'ia-para-redes-sociales', 'crear-musica-con-ia', 'pasar-audio-a-texto-con-ia', 'imagenes-con-ia-derechos-y-uso-comercial'],
     'toc' => [
@@ -22,8 +22,9 @@ return [
         'limites' => 'Límites y lo que hay que etiquetar',
     ],
     'faq' => [
-        '¿Cuál es la mejor IA para crear vídeos?' => 'Depende del tipo de vídeo. Para tomas realistas a partir de un texto, Veo (dentro de Gemini) y Sora dan hoy los resultados más convincentes, con sonido incluido. Kling y Runway ofrecen más control sobre el movimiento de cámara. Para montar un vídeo para redes con subtítulos, música y cortes, CapCut es la opción más práctica.',
+        '¿Cuál es la mejor IA para crear vídeos?' => 'Depende del tipo de vídeo. Para tomas realistas a partir de un texto, Veo (dentro de Gemini) es hoy de los más convincentes, con sonido incluido. Kling y Runway ofrecen más control sobre el movimiento de cámara. Para montar un vídeo para redes con subtítulos, música y cortes, CapCut es la opción más práctica.',
         '¿Se pueden crear vídeos con IA gratis?' => 'Sí, con límites. CapCut tiene funciones de IA gratuitas para montar, subtitular y quitar fondos. Varias herramientas de generación, como Kling, dan créditos diarios o de bienvenida que alcanzan para unas pocas tomas cortas. Las versiones gratuitas suelen añadir marca de agua y limitar la duración y la resolución.',
+        '¿Se puede seguir usando Sora?' => 'No. OpenAI cerró la web y la aplicación de Sora el 26 de abril de 2026, y el acceso para programadores el 24 de septiembre. Para lo mismo puedes usar Veo dentro de Gemini, Kling o Runway: las instrucciones que escribías en Sora sirven casi sin cambios.',
         '¿Cuánto dura un vídeo hecho con IA?' => 'Cada toma generada dura entre cinco y veinte segundos según la herramienta y el plan. Un vídeo más largo se construye uniendo varias tomas en un editor. Pedir directamente un vídeo de un minuto suele dar peor resultado que generar seis tomas de diez segundos bien descritas y montarlas.',
         '¿Puedo convertir una foto en vídeo con IA?' => 'Sí. La mayoría de generadores aceptan una imagen como punto de partida y la animan según tu instrucción: que la persona gire la cabeza, que el agua se mueva, que la cámara se acerque. Es la forma más fiable de mantener el aspecto de un producto o un personaje entre tomas.',
         '¿Puedo subir a YouTube o TikTok un vídeo hecho con IA?' => 'Sí, pero ambas plataformas piden marcar el contenido sintético realista, y en la Unión Europea el Reglamento de IA obliga desde agosto de 2026 a avisar cuando un vídeo aparenta ser real sin serlo. Revisa también si el plan de la herramienta permite uso comercial si vas a monetizar.',
@@ -49,7 +50,7 @@ return [
 
 <ul>
     <li><strong>Veo, dentro de Gemini:</strong> tomas realistas con sonido y diálogo sincronizado. Se usa desde la propia aplicación de Gemini con un plan de pago, y de forma limitada en algunas pruebas gratuitas.</li>
-    <li><strong>Sora:</strong> el generador de OpenAI, con aplicación propia. Muy bueno en escenas con personas y en mantener la física creíble.</li>
+    <li><strong>Sora ya no está disponible.</strong> OpenAI <a href="https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation" rel="noopener">cerró la web y la aplicación</a> el 26 de abril de 2026. Si una lista de herramientas todavía lo recomienda, está anticuada.</li>
     <li><strong>Kling, Hailuo y Runway:</strong> generadores especializados con más control sobre la cámara, la duración y el paso de imagen a vídeo. Kling suele ser el más generoso con los créditos gratuitos.</li>
     <li><strong>CapCut:</strong> editor gratuito con subtítulos automáticos, eliminación de fondos, voces y plantillas. Para redes sociales es casi imprescindible.</li>
     <li><strong>Canva:</strong> si ya haces ahí tus diseños, permite generar clips cortos y montar vídeos sencillos con tu identidad visual.</li>

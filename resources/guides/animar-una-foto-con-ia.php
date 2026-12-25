@@ -8,9 +8,9 @@ return [
     'excerpt' => 'Subir una foto y verla sonreír, girar la cabeza o mecerse con el viento está al alcance de cualquiera. Que el resultado no dé grima depende de tres cosas: la foto que eliges, cómo describes el movimiento y saber cuándo parar.',
     'category' => 'Práctica',
     'published' => '2026-10-26',
-    'updated' => '2026-10-26',
+    'updated' => '2026-12-25',
     'readingMinutes' => 7,
-    'words' => 1220,
+    'words' => 1240,
     'about' => 'Animación de fotografías fijas con generadores de vídeo de inteligencia artificial',
     'related' => ['crear-videos-con-ia', 'restaurar-fotos-antiguas-con-ia', 'mejorar-calidad-de-una-foto-con-ia', 'estafas-con-ia-deepfakes-y-suplantacion', 'imagenes-con-ia-derechos-y-uso-comercial', 'herramientas-de-ia-gratis'],
     'toc' => [
@@ -46,7 +46,6 @@ return [
 <ul>
     <li><strong>Veo, dentro de Gemini</strong>: subes la foto, describes el movimiento y genera un clip corto con sonido. Muy convincente con personas y paisajes; la cuenta gratuita tiene un cupo pequeño.</li>
     <li><strong>Kling</strong>: da créditos diarios gratuitos y bastante control sobre el movimiento de cámara. Buena opción para probar sin pagar.</li>
-    <li><strong>Sora</strong>: la aplicación de vídeo de OpenAI también parte de imágenes, con restricciones fuertes cuando aparecen personas reales.</li>
     <li><strong>Runway y Luma</strong>: más orientadas a uso profesional, con controles finos de cámara y de duración.</li>
     <li><strong>Aplicaciones de genealogía como MyHeritage</strong>: animan solo la cara de un retrato con gestos predefinidos. Menos libertad, pero muy sencillas para fotos familiares.</li>
 </ul>

@@ -6,7 +6,7 @@
     },
     {
       "slug": "crear",
-      "name": "Crear imágenes y vídeo"
+      "name": "Crear imagen, vídeo o música"
     },
     {
       "slug": "escribir",
@@ -175,6 +175,11 @@
           "{*que}",
           "- No apliques filtros ni cambies el estilo."
         ]
+      ],
+      "tools": [
+        "chatgpt",
+        "gemini",
+        "copilot"
       ]
     },
     {
@@ -265,7 +270,12 @@
       "example": {
         "cambio": 0,
         "detalle": "una playa al atardecer"
-      }
+      },
+      "tools": [
+        "chatgpt",
+        "gemini",
+        "copilot"
+      ]
     },
     {
       "slug": "quitar-de-una-foto",
@@ -340,6 +350,11 @@
           "- {quedan}: sin cambiar caras, ropa ni postura.",
           "- El encuadre, los colores y la luz general."
         ]
+      ],
+      "tools": [
+        "chatgpt",
+        "gemini",
+        "copilot"
       ]
     },
     {
@@ -437,6 +452,11 @@
           "- No rejuvenezcas ni embellezcas a nadie.",
           "- Mantén el encuadre completo y el grano de la foto: tiene que parecer una foto de la época bien conservada, no una ilustración."
         ]
+      ],
+      "tools": [
+        "chatgpt",
+        "gemini",
+        "copilot"
       ]
     },
     {
@@ -549,6 +569,11 @@
           "- Conserva exactamente la cara, el tono de piel, el pelo y la edad de cada una.",
           "- No mezcles rasgos entre ellas ni las embellezcas."
         ]
+      ],
+      "tools": [
+        "chatgpt",
+        "gemini",
+        "copilot"
       ]
     },
     {
@@ -644,6 +669,11 @@
           "- No me adelgaces, no me rejuvenezcas y no me alises la piel.",
           "- Tiene que parecer una foto real, no un retrato generado."
         ]
+      ],
+      "tools": [
+        "chatgpt",
+        "gemini",
+        "copilot"
       ]
     },
     {
@@ -788,6 +818,111 @@
           "{!texto}- No pongas texto, letras ni firmas."
         ],
         "Antes de darla por buena, revisa manos, ojos y proporciones."
+      ],
+      "tools": [
+        "chatgpt",
+        "gemini",
+        "copilot"
+      ]
+    },
+    {
+      "slug": "prompt-desde-imagen",
+      "group": "crear",
+      "name": "Sacar el prompt de una imagen",
+      "short": "Prompt desde una imagen",
+      "blurb": "Sube una imagen que te guste y la IA te escribe el prompt para hacer otra parecida.",
+      "guides": [],
+      "skill": "prompt-para-sacar-el-prompt-de-una-imagen-y-poder-recrearla-con-ia",
+      "cta": "¿Lo quieres en español, en inglés o con algún cambio?",
+      "image": true,
+      "note": "Úsalo para aprender de un estilo y crear imágenes tuyas, no para copiar la obra de otra persona.",
+      "example": {
+        "para": 1,
+        "cambio": "que sea una calle nevada",
+        "idioma": 2,
+        "largo": 1
+      },
+      "fields": [
+        {
+          "key": "para",
+          "label": "¿Para qué lo quieres?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Crear algo parecido",
+              "value": "crear una imagen nueva con un aire parecido"
+            },
+            {
+              "label": "Usar solo el estilo",
+              "value": "usar el mismo estilo con otro tema"
+            },
+            {
+              "label": "Aprender cómo está hecha",
+              "value": "entender cómo está hecha"
+            }
+          ]
+        },
+        {
+          "key": "cambio",
+          "label": "¿Qué quieres cambiar? (opcional)",
+          "type": "text",
+          "placeholder": "que sea de noche y en invierno"
+        },
+        {
+          "key": "idioma",
+          "label": "¿En qué idioma?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Español",
+              "value": "en español"
+            },
+            {
+              "label": "Inglés",
+              "value": "en inglés"
+            },
+            {
+              "label": "Los dos",
+              "value": "en español y en inglés"
+            }
+          ]
+        },
+        {
+          "key": "largo",
+          "label": "¿Cómo de largo?",
+          "type": "choice",
+          "default": 1,
+          "options": [
+            {
+              "label": "Corto",
+              "value": "de unas 40 palabras"
+            },
+            {
+              "label": "Detallado",
+              "value": "de 80 a 120 palabras"
+            }
+          ]
+        }
+      ],
+      "template": [
+        "Analiza la imagen que te he subido y escribe el prompt que hace falta para {para}.",
+        [
+          "Fíjate en esto:",
+          "- Qué aparece, dónde está y qué ocurre.",
+          "- Tipo de imagen y estilo, explicados con palabras generales.",
+          "- Encuadre, luz y colores principales.",
+          "- Textura, acabado y ambiente."
+        ],
+        [
+          "Cómo quiero el prompt:",
+          "- Escríbelo {idioma}, {largo}.",
+          "- Empieza por lo que se ve y sigue con el estilo, el encuadre, la luz y el formato.",
+          "- Cambia esto respecto a la imagen: {cambio}.",
+          "- No nombres artistas, marcas ni personajes."
+        ],
+        "Si algo no se distingue bien, dímelo en lugar de inventarlo."
       ]
     },
     {
@@ -878,6 +1013,11 @@
           "- Deja márgenes amplios."
         ],
         "Revisa letra por letra que el texto no tenga faltas."
+      ],
+      "tools": [
+        "chatgpt",
+        "gemini",
+        "copilot"
       ]
     },
     {
@@ -968,6 +1108,18 @@
           "- Fondo blanco liso, solo el logo."
         ],
         "No imites el logo de ninguna marca conocida. Dame primero tres ideas distintas en una frase cada una y espera a que elija."
+      ],
+      "example": {
+        "nombre": "La Espiga",
+        "que": "panadería artesana",
+        "tipo": 0,
+        "estilo": 0,
+        "colores": "verde oscuro y crema"
+      },
+      "tools": [
+        "chatgpt",
+        "gemini",
+        "copilot"
       ]
     },
     {
@@ -1078,6 +1230,263 @@
           "- Sonido: {sonido}."
         ],
         "Un solo plano, sin cortes, con movimiento natural y lento. Sin texto en pantalla. Las formas y las caras no deben cambiar durante el vídeo."
+      ],
+      "tools": [
+        "gemini"
+      ],
+      "example": {
+        "escena": "una taza de café humeante junto a una ventana con lluvia",
+        "camara": 1,
+        "estilo": 0,
+        "formato": 1,
+        "sonido": 0
+      },
+      "note": "Va en un generador de vídeo, como el de Gemini o Kling. En un chat normal solo te contestará con texto."
+    },
+    {
+      "slug": "animar-foto",
+      "group": "crear",
+      "name": "Dar movimiento a una foto",
+      "short": "Animar una foto",
+      "blurb": "Convierte una foto en un clip de unos segundos sin que cambie la cara.",
+      "guides": [
+        "animar-una-foto-con-ia"
+      ],
+      "skill": "prompt-para-animar-una-foto-con-ia-y-darle-movimiento-sutil",
+      "cta": "¿Quieres elegir qué se mueve y qué se queda quieto?",
+      "image": true,
+      "tools": [
+        "gemini"
+      ],
+      "note": "Va en un generador de vídeo que admita una foto de partida, como el de Gemini. Usa fotos tuyas o con permiso de quien sale.",
+      "example": {
+        "que": "mi abuelo sentado en un banco del parque",
+        "mueve": [
+          0,
+          3
+        ],
+        "camara": 1,
+        "sonido": 0
+      },
+      "fields": [
+        {
+          "key": "que",
+          "label": "¿Quién o qué sale en la foto?",
+          "type": "text",
+          "placeholder": "mi perro en el jardín",
+          "hole": "quién o qué sale en la foto"
+        },
+        {
+          "key": "mueve",
+          "label": "¿Qué se mueve?",
+          "type": "checks",
+          "options": [
+            {
+              "label": "La cara, muy poco",
+              "value": "La persona parpadea, respira y sonríe un poco.",
+              "on": true
+            },
+            {
+              "label": "Pelo y ropa",
+              "value": "El pelo y la ropa se mueven con una brisa suave.",
+              "on": false
+            },
+            {
+              "label": "El agua",
+              "value": "El agua tiene un movimiento tranquilo.",
+              "on": false
+            },
+            {
+              "label": "Hojas y plantas",
+              "value": "Las hojas se mecen con el viento.",
+              "on": false
+            },
+            {
+              "label": "Nubes o humo",
+              "value": "Las nubes o el humo avanzan despacio.",
+              "on": false
+            }
+          ]
+        },
+        {
+          "key": "camara",
+          "label": "¿Y la cámara?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Quieta",
+              "value": "fija"
+            },
+            {
+              "label": "Se acerca muy despacio",
+              "value": "se acerca muy despacio"
+            },
+            {
+              "label": "Se desplaza de lado",
+              "value": "se desplaza de lado, muy despacio"
+            }
+          ]
+        },
+        {
+          "key": "sonido",
+          "label": "¿Sonido?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Ambiente",
+              "value": "sonido ambiente, sin música ni voces"
+            },
+            {
+              "label": "Sin sonido",
+              "value": "sin sonido"
+            }
+          ]
+        }
+      ],
+      "template": [
+        "Anima esta foto de {que} con un movimiento sutil y realista.",
+        [
+          "Qué se mueve:",
+          "{*mueve}",
+          "- Cámara: {camara}."
+        ],
+        [
+          "Qué no cambia:",
+          "- La cara, los rasgos y la ropa.",
+          "- El encuadre, el fondo y la luz.",
+          "- No aparecen personas ni objetos nuevos."
+        ],
+        "Movimiento lento y natural, sin cortes ni efectos. Audio: {sonido}."
+      ]
+    },
+    {
+      "slug": "cancion",
+      "group": "crear",
+      "name": "Canción con Suno",
+      "short": "Canción con Suno",
+      "blurb": "La letra y la descripción del estilo, listas para pegar por separado.",
+      "guides": [
+        "crear-musica-con-ia"
+      ],
+      "skill": "prompt-para-crear-una-cancion-con-suno-letra-estilo-y-estructura",
+      "cta": "¿Quieres elegir género, voz y emoción?",
+      "note": "Pega este prompt en ChatGPT, Claude o Gemini. Lo que te devuelvan es lo que se copia en Suno.",
+      "fields": [
+        {
+          "key": "tema",
+          "label": "¿De qué habla la canción?",
+          "type": "text",
+          "placeholder": "el cumpleaños de mi madre, que cumple 60 y adora el mar",
+          "hole": "de qué habla la canción"
+        },
+        {
+          "key": "para",
+          "label": "¿Para qué es? (opcional)",
+          "type": "text",
+          "placeholder": "ponerla en la fiesta"
+        },
+        {
+          "key": "genero",
+          "label": "¿Qué género?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Pop",
+              "value": "pop"
+            },
+            {
+              "label": "Rumba",
+              "value": "rumba"
+            },
+            {
+              "label": "Balada",
+              "value": "balada"
+            },
+            {
+              "label": "Rock",
+              "value": "rock"
+            },
+            {
+              "label": "Electrónica",
+              "value": "electrónica"
+            },
+            {
+              "label": "Infantil",
+              "value": "canción infantil"
+            }
+          ]
+        },
+        {
+          "key": "animo",
+          "label": "¿Qué emoción?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Alegre",
+              "value": "alegre"
+            },
+            {
+              "label": "Emotiva",
+              "value": "emotiva"
+            },
+            {
+              "label": "Divertida",
+              "value": "divertida"
+            },
+            {
+              "label": "Tranquila",
+              "value": "tranquila"
+            }
+          ]
+        },
+        {
+          "key": "voz",
+          "label": "¿Qué voz?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Femenina",
+              "value": "femenina"
+            },
+            {
+              "label": "Masculina",
+              "value": "masculina"
+            },
+            {
+              "label": "Dúo",
+              "value": "a dúo"
+            }
+          ]
+        },
+        {
+          "key": "frases",
+          "label": "Palabras que deben salir (opcional)",
+          "type": "text",
+          "placeholder": "Carmen, la playa de siempre"
+        }
+      ],
+      "template": [
+        "Escribe una canción original para Suno. Habla de esto: {tema}.",
+        [
+          "Cómo tiene que ser:",
+          "- Es para {para}.",
+          "- Género: {genero}.",
+          "- Emoción: {animo}.",
+          "- Voz {voz}.",
+          "- Tienen que salir estas palabras: {frases}.",
+          "- Estribillo corto y fácil de recordar."
+        ],
+        [
+          "Dámela en dos partes, para copiarlas por separado:",
+          "- La letra, en español, con las etiquetas [Verse], [Chorus] y [Bridge] en líneas aparte.",
+          "- El estilo, en una sola línea en inglés de menos de 200 caracteres: género, ritmo, instrumentos, voz y ambiente."
+        ],
+        "No imites a ningún artista ni copies letras que ya existan."
       ]
     },
     {
@@ -1286,6 +1695,142 @@
           "{*extras}",
           "- No inventes cifras, premios ni opiniones de clientes."
         ]
+      ]
+    },
+    {
+      "slug": "guion-de-video",
+      "group": "escribir",
+      "name": "Guion para un vídeo",
+      "short": "Guion de vídeo",
+      "blurb": "Para redes, YouTube o la web de tu negocio, ajustado al tiempo.",
+      "guides": [],
+      "skill": "crear-guiones-de-video-con-ia",
+      "cta": "¿Quieres el prompt con la duración y el tono que necesitas?",
+      "example": {
+        "tema": "cómo regar una orquídea sin matarla",
+        "donde": 0,
+        "dura": 1,
+        "quien": "gente que se acaba de comprar la primera",
+        "tono": 0,
+        "extras": [
+          0,
+          1
+        ]
+      },
+      "fields": [
+        {
+          "key": "tema",
+          "label": "¿De qué va el vídeo?",
+          "type": "text",
+          "placeholder": "cómo regar una orquídea sin matarla",
+          "hole": "de qué va el vídeo"
+        },
+        {
+          "key": "donde",
+          "label": "¿Dónde se va a ver?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Reels, TikTok o Shorts",
+              "value": "un vídeo vertical para redes"
+            },
+            {
+              "label": "YouTube",
+              "value": "un vídeo de YouTube"
+            },
+            {
+              "label": "Web de un negocio",
+              "value": "un vídeo de presentación de un negocio"
+            }
+          ]
+        },
+        {
+          "key": "dura",
+          "label": "¿Cuánto dura?",
+          "type": "choice",
+          "default": 1,
+          "options": [
+            {
+              "label": "30 segundos",
+              "value": "30 segundos"
+            },
+            {
+              "label": "1 minuto",
+              "value": "1 minuto"
+            },
+            {
+              "label": "5 minutos",
+              "value": "5 minutos"
+            },
+            {
+              "label": "10 minutos",
+              "value": "10 minutos"
+            }
+          ]
+        },
+        {
+          "key": "quien",
+          "label": "¿Para quién es? (opcional)",
+          "type": "text",
+          "placeholder": "gente que empieza con las plantas"
+        },
+        {
+          "key": "tono",
+          "label": "¿Qué tono?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Cercano",
+              "value": "cercano"
+            },
+            {
+              "label": "Divertido",
+              "value": "divertido"
+            },
+            {
+              "label": "Serio",
+              "value": "serio y claro"
+            }
+          ]
+        },
+        {
+          "key": "extras",
+          "label": "Además",
+          "type": "checks",
+          "options": [
+            {
+              "label": "Tres comienzos para elegir",
+              "value": "Dame tres frases distintas para empezar.",
+              "on": true
+            },
+            {
+              "label": "Qué se ve en cada parte",
+              "value": "Indica qué se ve en pantalla en cada parte.",
+              "on": true
+            },
+            {
+              "label": "Texto en pantalla",
+              "value": "Indica qué texto poner en pantalla.",
+              "on": false
+            }
+          ]
+        }
+      ],
+      "template": [
+        "Escribe el guion de {donde}. Trata de esto: {tema}.",
+        [
+          "Cómo tiene que ser:",
+          "- Duración: {dura}. Calcula unas 150 palabras habladas por minuto.",
+          "- Es para {quien}.",
+          "- Tono {tono}.",
+          "- La primera frase dice ya qué se lleva quien lo vea.",
+          "- Frases cortas, para leer en voz alta.",
+          "- Termina con una sola cosa que hacer.",
+          "{*extras}"
+        ],
+        "No inventes datos ni ejemplos: si te falta algo, pregúntamelo antes de escribir."
       ]
     },
     {
@@ -1970,6 +2515,11 @@
               "label": "Que revise",
               "value": "Antes de darme el resultado, comprueba que cumple todo lo anterior.",
               "on": false
+            },
+            {
+              "label": "Que lo reescriba primero",
+              "value": "Antes de responder, reescribe este prompt para que sea más claro, enséñamelo y espera a que te diga que sí.",
+              "on": false
             }
           ]
         }
@@ -1985,6 +2535,221 @@
           "- Tono {tono}.",
           "{*extras}"
         ]
+      ],
+      "skill": "prompt-para-mejorar-tus-prompts-en-chatgpt-claude-o-gemini",
+      "cta": "¿Quieres ver qué le falta al tuyo?",
+      "example": {
+        "prompt": "hazme un plan de marketing para mi tienda",
+        "contexto": "tienda de ropa infantil en Sevilla, sin dinero para anuncios",
+        "publico": "la dueña, que no sabe de marketing",
+        "formato": 3,
+        "largo": 2,
+        "tono": 3,
+        "extras": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "slug": "mejorar-prompt-de-imagen",
+      "group": "trabajar",
+      "name": "Mejorar un prompt de imagen",
+      "short": "Mejorar un prompt de imagen",
+      "blurb": "Pega el tuyo y mira qué le falta: estilo, luz, encuadre, colores o formato.",
+      "guides": [],
+      "guide": "crear-imagenes-con-ia",
+      "tools": [
+        "chatgpt",
+        "gemini",
+        "copilot"
+      ],
+      "audit": {
+        "field": "prompt",
+        "parts": [
+          {
+            "label": "Estilo",
+            "hint": "foto, acuarela, 3D…",
+            "pattern": "(foto|ilustraci|acuarela|óleo|\\b3d\\b|dibujo|realista|pintura|render|animaci|cómic|vectorial|minimalista|estilo)"
+          },
+          {
+            "label": "Luz",
+            "hint": "de día, atardecer, suave…",
+            "pattern": "(\\bluz\\b|\\bluces\\b|\\bsol\\b|soleado|atardecer|amanecer|noche|nocturn|sombra|contraluz|ilumina|neón|de día)"
+          },
+          {
+            "label": "Encuadre",
+            "hint": "primer plano, cuerpo entero…",
+            "pattern": "(\\bplano\\b|encuadre|cenital|de cerca|cuerpo entero|retrato|desde arriba|desde abajo|de perfil|vista aérea|panorámic)"
+          },
+          {
+            "label": "Colores",
+            "hint": "tonos cálidos, azul y crema…",
+            "pattern": "(color|\\btonos?\\b|cálid|pastel|blanco y negro|sepia|\\b(roj|amarill|negr|blanc|dorad|morad)[oa]s?\\b|\\b(azul|verde|gris|rosa|naranja|crema|beige)(es|s)?\\b)"
+          },
+          {
+            "label": "Formato",
+            "hint": "vertical, cuadrado, 16:9…",
+            "pattern": "(\\d+:\\d+|cuadrad|vertical|horizontal|apaisad|\\ba4\\b|panorámic)"
+          },
+          {
+            "label": "Qué no quieres",
+            "hint": "sin texto, sin gente…",
+            "pattern": "\\b(no|sin|evita|nada de)\\b"
+          }
+        ]
+      },
+      "example": {
+        "prompt": "un perro en la playa",
+        "estilo": 1,
+        "luz": 2,
+        "encuadre": 2,
+        "color": "tonos cálidos",
+        "formato": 2,
+        "evitar": "gente ni texto"
+      },
+      "fields": [
+        {
+          "key": "prompt",
+          "label": "Tu prompt",
+          "type": "text",
+          "placeholder": "un perro en la playa",
+          "hole": "pega aquí tu prompt",
+          "long": true
+        },
+        {
+          "key": "estilo",
+          "label": "¿Qué estilo?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Sin indicar",
+              "value": ""
+            },
+            {
+              "label": "Foto realista",
+              "value": "fotografía realista, sin aspecto artificial"
+            },
+            {
+              "label": "Ilustración",
+              "value": "ilustración digital de trazo limpio"
+            },
+            {
+              "label": "Acuarela",
+              "value": "acuarela con textura de papel"
+            },
+            {
+              "label": "3D",
+              "value": "3D de formas suaves"
+            }
+          ]
+        },
+        {
+          "key": "luz",
+          "label": "¿Qué luz?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Sin indicar",
+              "value": ""
+            },
+            {
+              "label": "De día",
+              "value": "luz de día, suave"
+            },
+            {
+              "label": "Atardecer",
+              "value": "luz de atardecer"
+            },
+            {
+              "label": "De noche",
+              "value": "de noche, con pocas luces"
+            },
+            {
+              "label": "De estudio",
+              "value": "luz de estudio"
+            }
+          ]
+        },
+        {
+          "key": "encuadre",
+          "label": "¿Qué encuadre?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Sin indicar",
+              "value": ""
+            },
+            {
+              "label": "De cerca",
+              "value": "primer plano con el fondo desenfocado"
+            },
+            {
+              "label": "Cuerpo entero",
+              "value": "cuerpo entero"
+            },
+            {
+              "label": "De lejos",
+              "value": "plano general, con mucho paisaje"
+            },
+            {
+              "label": "Desde arriba",
+              "value": "visto desde arriba"
+            }
+          ]
+        },
+        {
+          "key": "color",
+          "label": "Colores (opcional)",
+          "type": "text",
+          "placeholder": "tonos cálidos"
+        },
+        {
+          "key": "formato",
+          "label": "¿Qué formato?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Sin indicar",
+              "value": ""
+            },
+            {
+              "label": "Cuadrado",
+              "value": "cuadrado (1:1)"
+            },
+            {
+              "label": "Vertical",
+              "value": "vertical (9:16)"
+            },
+            {
+              "label": "Horizontal",
+              "value": "horizontal (16:9)"
+            }
+          ]
+        },
+        {
+          "key": "evitar",
+          "label": "¿Qué no debe salir? (opcional)",
+          "type": "text",
+          "placeholder": "gente ni texto"
+        }
+      ],
+      "template": [
+        "{prompt}",
+        [
+          "Detalles:",
+          "- Estilo: {estilo}.",
+          "- Luz: {luz}.",
+          "- Encuadre: {encuadre}.",
+          "- Colores: {color}.",
+          "- Formato {formato}.",
+          "- Que no salga {evitar}."
+        ],
+        "Antes de darla por buena, revisa manos, ojos y proporciones."
       ]
     }
   ]

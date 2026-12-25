@@ -42,7 +42,7 @@ class SiteData
         // el menú de la cuenta, /guardadas y el pie.
         // «Generador» sustituyó a «Cómo funciona» (25-12-2026), de lo menos
         // visitado de la cabecera; sigue en la portada y en el pie.
-        ['label' => 'Generador',     'route' => 'prompt-generator',  'inertia' => false, 'active' => 'prompt-generator'],
+        ['label' => 'Generador',     'route' => 'prompt-generator',  'inertia' => false, 'active' => 'prompt-generator*'],
         ['label' => 'Guardadas',     'route' => 'skills.saved',      'inertia' => true,  'active' => 'skills.saved'],
     ];
 

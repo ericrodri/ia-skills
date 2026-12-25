@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Generador de prompts (/generador-de-prompts): se elige qué se quiere hacer,
+ * Generador de prompts (/generador-de-prompts y páginas por tema): se elige qué se quiere hacer,
  * se marcan unas opciones y sale el prompt escrito. No usa ninguna IA ni manda
  * nada al servidor: junta frases de resources/data/prompt-generator.json.
  *
@@ -39,6 +39,43 @@ class PromptGenerator
 
     /** @var array{groups: list<array<string, string>>, cases: list<array<string, mixed>>}|null */
     private static ?array $data = null;
+
+    /** @var array<string, array<string, mixed>>|null */
+    private static ?array $pages = null;
+
+    /**
+     * Página general y páginas por tema (resources/data/prompt-generator-pages.php).
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public static function pages(): array
+    {
+        return self::$pages ??= require resource_path('data/prompt-generator-pages.php');
+    }
+
+    /**
+     * Casos que enseña una página, en su orden.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function casesFor(string $page): array
+    {
+        $slugs = self::pages()[$page]['cases'];
+
+        return $slugs === null ? self::cases() : array_map(fn (string $slug) => self::find($slug), $slugs);
+    }
+
+    /**
+     * Dirección de un caso: su página por tema si la tiene (la primera en la
+     * que sale) o la general.
+     */
+    public static function url(string $caseSlug): string
+    {
+        $page = collect(self::pages())->first(fn (array $p) => in_array($caseSlug, $p['cases'] ?? [], true))
+            ?? self::pages()['generador'];
+
+        return route($page['route']).'#'.$caseSlug;
+    }
 
     /**
      * @return list<array{slug: string, name: string}>
@@ -74,7 +111,7 @@ class PromptGenerator
         $case = collect(self::cases())->first(fn (array $c) => ($c['skill'] ?? null) === $skillSlug);
 
         return $case === null ? null : [
-            'url' => route('prompt-generator').'#'.$case['slug'],
+            'url' => self::url($case['slug']),
             'text' => $case['cta'] ?? $case['blurb'],
         ];
     }
@@ -89,7 +126,7 @@ class PromptGenerator
         $case = collect(self::cases())->first(fn (array $c) => in_array($guideSlug, $c['guides'], true));
 
         return $case === null ? null : [
-            'url' => route('prompt-generator').'#'.$case['slug'],
+            'url' => self::url($case['slug']),
             'name' => $case['name'],
             'blurb' => $case['blurb'],
         ];
