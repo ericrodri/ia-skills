@@ -128,7 +128,7 @@ const boxClass = 'flex-1 min-w-0 rounded-lg border border-gray-200 dark:border-g
                             <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-3 py-2 font-mono text-xs text-gray-700 dark:text-gray-300">
                                 {{ apiTokenPrefix ? `${apiTokenPrefix}${'•'.repeat(40)}` : '••••••••' }}
                             </div>
-                            <p class="mt-1.5 text-xs text-gray-400 dark:text-gray-500">{{ lastUsedLabel }}</p>
+                            <p class="mt-1.5 text-xs text-gray-500 dark:text-gray-400">{{ lastUsedLabel }}</p>
                         </div>
                         <p class="text-sm text-gray-500 dark:text-gray-400">Solo guardamos un resumen cifrado de tu clave, así que no podemos volver a enseñártela. Si no la tienes, genera una nueva.</p>
                         <div class="flex items-center gap-4">

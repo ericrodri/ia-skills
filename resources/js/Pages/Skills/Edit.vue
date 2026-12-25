@@ -145,7 +145,7 @@ const inputClass = 'w-full rounded-xl border border-gray-200 dark:border-gray-70
                                 <input type="radio" :value="opt.value" v-model="form.resource_type" class="sr-only" />
                                 <span class="text-xl">{{ opt.icon }}</span>
                                 <span class="text-xs font-semibold" :class="form.resource_type === opt.value ? 'text-brand-700 dark:text-brand-300' : 'text-gray-700 dark:text-gray-300'">{{ opt.label }}</span>
-                                <span class="text-xs text-gray-400 dark:text-gray-500 leading-tight">{{ opt.desc }}</span>
+                                <span class="text-xs text-gray-500 dark:text-gray-400 leading-tight">{{ opt.desc }}</span>
                             </label>
                         </div>
                     </div>
@@ -187,7 +187,7 @@ const inputClass = 'w-full rounded-xl border border-gray-200 dark:border-gray-70
                                 <input type="radio" :value="opt.value" v-model="form.difficulty" class="sr-only" />
                                 <span class="text-xl">{{ opt.icon }}</span>
                                 <span class="text-xs font-semibold" :class="form.difficulty === opt.value ? 'text-brand-700 dark:text-brand-300' : 'text-gray-700 dark:text-gray-300'">{{ opt.label }}</span>
-                                <span class="text-xs text-gray-400 dark:text-gray-500 leading-tight">{{ opt.desc }}</span>
+                                <span class="text-xs text-gray-500 dark:text-gray-400 leading-tight">{{ opt.desc }}</span>
                             </label>
                         </div>
                     </div>
@@ -208,7 +208,7 @@ const inputClass = 'w-full rounded-xl border border-gray-200 dark:border-gray-70
                         />
                         <div class="flex justify-between mt-1.5">
                             <p data-field-error v-if="form.errors.title" class="text-xs text-red-500">{{ form.errors.title }}</p>
-                            <p class="text-xs text-gray-400 dark:text-gray-500 ml-auto">{{ form.title.length }}/200</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 ml-auto">{{ form.title.length }}/200</p>
                         </div>
                     </div>
 
@@ -223,7 +223,7 @@ const inputClass = 'w-full rounded-xl border border-gray-200 dark:border-gray-70
                         />
                         <div class="flex justify-between mt-1.5">
                             <p data-field-error v-if="form.errors.description" class="text-xs text-red-500">{{ form.errors.description }}</p>
-                            <p class="text-xs text-gray-400 dark:text-gray-500 ml-auto">{{ form.description.length }}/1000</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 ml-auto">{{ form.description.length }}/1000</p>
                         </div>
                     </div>
 
@@ -231,7 +231,7 @@ const inputClass = 'w-full rounded-xl border border-gray-200 dark:border-gray-70
                     <div>
                         <div class="flex items-baseline justify-between mb-1.5">
                             <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Prompt / Workflow <span class="text-red-400">*</span></label>
-                            <span class="text-xs text-gray-400 dark:text-gray-500">Usa [TEXTO EN MAYÚSCULAS] para campos variables</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400">Usa [TEXTO EN MAYÚSCULAS] para campos variables</span>
                         </div>
                         <textarea
                             v-model="form.prompt_content"
@@ -269,7 +269,7 @@ const inputClass = 'w-full rounded-xl border border-gray-200 dark:border-gray-70
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
                             Tiempo estimado
-                            <span class="text-gray-400 dark:text-gray-500 font-normal ml-1">(minutos, opcional)</span>
+                            <span class="text-gray-500 dark:text-gray-400 font-normal ml-1">(minutos, opcional)</span>
                         </label>
                         <input
                             v-model="form.estimated_minutes"
@@ -285,7 +285,7 @@ const inputClass = 'w-full rounded-xl border border-gray-200 dark:border-gray-70
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
                             Caso de uso real
-                            <span class="text-gray-400 dark:text-gray-500 font-normal ml-1">(opcional)</span>
+                            <span class="text-gray-500 dark:text-gray-400 font-normal ml-1">(opcional)</span>
                         </label>
                         <textarea
                             v-model="form.use_case"

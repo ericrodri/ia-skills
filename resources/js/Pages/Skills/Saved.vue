@@ -191,7 +191,7 @@ function forgetLocal() {
                 <div v-if="skills.data.length" class="flex flex-col gap-3">
                     <SkillCard v-for="skill in skills.data" :key="skill.id" :skill="skill" />
                 </div>
-                <div v-else class="text-center py-20 text-gray-400 dark:text-gray-500">
+                <div v-else class="text-center py-20 text-gray-500 dark:text-gray-400">
                     <p class="text-lg">Aún no has guardado ninguna skill.</p>
                     <Link :href="route('skills.index')" class="btn-primary mt-4">Explorar skills</Link>
                 </div>

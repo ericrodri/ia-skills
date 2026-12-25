@@ -15,7 +15,7 @@
                 <a href="{{ $tool['href'] }}" target="_blank" rel="sponsored noopener" data-afiliado class="btn-secondary shrink-0 justify-center">{{ $tool['cta'] }} ↗</a>
             </div>
         @endforeach
-        <p class="mt-4 text-xs text-gray-400 dark:text-gray-500">{{ \App\Support\Affiliates::DISCLOSURE }}</p>
+        <p class="mt-4 text-xs text-gray-500 dark:text-gray-400">{{ \App\Support\Affiliates::DISCLOSURE }}</p>
     </section>
     {{-- Marca el enlace como pulsado por una persona antes de seguirlo: el
          servidor solo cuenta los clics con la marca (los robots siguen el

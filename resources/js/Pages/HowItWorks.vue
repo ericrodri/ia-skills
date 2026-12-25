@@ -475,7 +475,7 @@ const faqItems = [
                             <div class="w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center text-xl">📋</div>
                             <div>
                                 <p class="font-bold text-gray-900 dark:text-white">Prompt</p>
-                                <p class="text-xs text-gray-400 dark:text-gray-500">El tipo más común</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">El tipo más común</p>
                             </div>
                         </div>
                         <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">
@@ -500,7 +500,7 @@ const faqItems = [
                             <div class="w-10 h-10 rounded-xl bg-violet-100 dark:bg-violet-900/30 flex items-center justify-center text-xl">📄</div>
                             <div>
                                 <p class="font-bold text-gray-900 dark:text-white">Claude Code Skill</p>
-                                <p class="text-xs text-gray-400 dark:text-gray-500">Archivo SKILL.md</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Archivo SKILL.md</p>
                             </div>
                         </div>
                         <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">
@@ -525,7 +525,7 @@ const faqItems = [
                             <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center text-xl">🔌</div>
                             <div>
                                 <p class="font-bold text-gray-900 dark:text-white">Claude Code Plugin</p>
-                                <p class="text-xs text-gray-400 dark:text-gray-500">Extensión oficial</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Extensión oficial</p>
                             </div>
                         </div>
                         <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">
@@ -547,7 +547,7 @@ const faqItems = [
                     <table class="w-full text-sm">
                         <thead>
                             <tr class="border-b border-gray-200 dark:border-gray-700">
-                                <th class="text-left px-5 py-3 text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider w-1/4"></th>
+                                <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider w-1/4"></th>
                                 <th class="text-center px-4 py-3 text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Prompt</th>
                                 <th class="text-center px-4 py-3 text-xs font-semibold text-violet-600 dark:text-violet-400 uppercase tracking-wider">Skill</th>
                                 <th class="text-center px-4 py-3 text-xs font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wider">Plugin</th>
@@ -644,7 +644,7 @@ const faqItems = [
 
                     <!-- Template example -->
                     <div>
-                        <p class="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-3">Plantilla base</p>
+                        <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">Plantilla base</p>
                         <div class="bg-gray-900 dark:bg-gray-950 rounded-xl p-5 font-mono text-sm overflow-x-auto border border-gray-800">
                             <div class="text-gray-400 mb-3 text-xs">// Tu skill empieza así 👇</div>
                             <div class="space-y-1 leading-relaxed">

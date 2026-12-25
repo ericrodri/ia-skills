@@ -30,7 +30,7 @@ const memberSince = new Date(props.author.created_at).toLocaleDateString('es-ES'
                         {{ author.name }}
                         <span v-if="author.is_verified_expert" class="ml-1 align-middle text-sm font-medium text-brand-600 dark:text-brand-400" title="Experto verificado">✓ Experto</span>
                     </h1>
-                    <p class="text-sm text-gray-400 dark:text-gray-500">@{{ author.username }} · en ia-skills desde {{ memberSince }}</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">@{{ author.username }} · en ia-skills desde {{ memberSince }}</p>
                     <p v-if="author.bio" class="mt-2 text-gray-600 dark:text-gray-400">{{ author.bio }}</p>
                 </div>
             </header>
@@ -54,7 +54,7 @@ const memberSince = new Date(props.author.created_at).toLocaleDateString('es-ES'
             <div v-if="skills.data.length" class="flex flex-col gap-3">
                 <SkillCard v-for="skill in skills.data" :key="skill.id" :skill="skill" />
             </div>
-            <p v-else class="text-gray-400 dark:text-gray-500 py-10 text-center">Todavía no ha publicado ninguna skill.</p>
+            <p v-else class="text-gray-500 dark:text-gray-400 py-10 text-center">Todavía no ha publicado ninguna skill.</p>
 
             <Pagination :paginator="skills" />
         </div>

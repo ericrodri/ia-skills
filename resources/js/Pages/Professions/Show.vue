@@ -55,7 +55,7 @@ function clearSearch() {
         <!-- Header -->
         <div class="bg-gradient-to-b from-brand-50 to-white dark:from-gray-800 dark:to-gray-900 border-b border-gray-100 dark:border-gray-700">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-                <div class="flex items-center gap-2 text-sm text-gray-400 dark:text-gray-500 mb-4">
+                <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-4">
                     <Link :href="route('professions.index')" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Profesiones</Link>
                     <span>/</span>
                     <span class="text-gray-700 dark:text-gray-300">{{ profession.name }}</span>
@@ -88,7 +88,7 @@ function clearSearch() {
             <!-- Tareas y colecciones de la profesión -->
             <div v-if="tasks.length || collections.length" class="mb-8 space-y-4">
                 <div v-if="tasks.length" class="flex flex-wrap items-center gap-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mr-1">Por tarea</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mr-1">Por tarea</span>
                     <Link
                         v-for="task in tasks"
                         :key="task.slug"
@@ -112,7 +112,7 @@ function clearSearch() {
 
             <!-- Buscador dentro de la profesión -->
             <div class="relative mb-6">
-                <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                 </svg>
                 <input
@@ -148,7 +148,7 @@ function clearSearch() {
             </div>
 
             <!-- Sin resultados de búsqueda: la profesión sí tiene skills -->
-            <div v-else-if="filters?.q" class="text-center py-16 text-gray-400 dark:text-gray-500">
+            <div v-else-if="filters?.q" class="text-center py-16 text-gray-500 dark:text-gray-400">
                 <p class="text-lg font-medium">Ninguna skill de {{ profession.name }} coincide con «{{ filters.q }}».</p>
                 <div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-sm">
                     <button @click="clearSearch" class="text-brand-600 dark:text-brand-400 hover:underline">
@@ -160,7 +160,7 @@ function clearSearch() {
                 </div>
             </div>
 
-            <div v-else class="text-center py-20 text-gray-400 dark:text-gray-500">
+            <div v-else class="text-center py-20 text-gray-500 dark:text-gray-400">
                 <p class="text-lg font-medium">Aún no hay skills para esta profesión.</p>
                 <Link :href="route('skills.create')" class="btn-primary mt-4">Sé el primero en compartir →</Link>
             </div>

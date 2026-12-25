@@ -35,7 +35,7 @@ function copy(kind) {
 
     <AppLayout>
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
-            <nav class="flex items-center gap-2 text-sm text-gray-400 dark:text-gray-500 mb-6" aria-label="Migas de pan">
+            <nav class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-6" aria-label="Migas de pan">
                 <Link :href="route('collections.index')" class="hover:text-brand-600">Colecciones</Link>
                 <span>/</span>
                 <span class="text-gray-600 dark:text-gray-400 truncate">{{ collection.title }}</span>
@@ -89,7 +89,7 @@ function copy(kind) {
                     <li v-for="c in others" :key="c.slug">
                         <Link :href="c.url" class="block h-full rounded-xl border border-gray-200 dark:border-gray-700 p-4 hover:border-brand-300 dark:hover:border-brand-500 transition-colors">
                             <p class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ c.title }}</p>
-                            <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">{{ c.count }} skills</p>
+                            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ c.count }} skills</p>
                         </Link>
                     </li>
                 </ul>

@@ -11,6 +11,7 @@ use App\Support\Affiliates;
 use App\Support\Analytics;
 use App\Support\MyPromptData;
 use App\Support\ProfessionPack;
+use App\Support\PromptGenerator;
 use App\Support\RelatedContent;
 use App\Support\SearchMisses;
 use App\Support\Seo;
@@ -330,6 +331,8 @@ class SkillController extends Controller
             'guides' => $guides,
             'neighbours' => $neighbours,
             'nextStep' => $nextStep,
+            // Solo en las fichas que tienen su caso en /generador-de-prompts.
+            'generator' => PromptGenerator::forSkill($skill->slug),
             // Respuesta rápida, pasos y preguntas frecuentes de las fichas con
             // más tráfico (resources/data/skill-content.json).
             'extra' => $extra,
@@ -560,7 +563,12 @@ class SkillController extends Controller
             'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $url],
             'tool' => $skill->tool_name ? [['@type' => 'HowToTool', 'name' => $skill->tool_name]] : null,
             'totalTime' => $skill->estimated_minutes ? "PT{$skill->estimated_minutes}M" : null,
-            'author' => $skill->author ? ['@type' => 'Person', 'name' => $skill->author->name] : null,
+            // La cuenta del equipo es la propia web, no una persona.
+            'author' => match (true) {
+                $skill->author === null => null,
+                $skill->author->name === 'IA Skills Team' => ['@id' => url('/').'#organization'],
+                default => ['@type' => 'Person', 'name' => $skill->author->name],
+            },
             'publisher' => ['@id' => url('/').'#organization'],
             'datePublished' => $skill->created_at?->toAtomString(),
             'dateModified' => $skill->updated_at?->toAtomString(),
@@ -604,6 +612,7 @@ class SkillController extends Controller
                 'links' => collect($skill->profession ? [
                     'Más prompts de IA para '.$skill->profession->name => route('professions.show', ['profession' => $skill->profession->slug]),
                 ] : [])
+                    ->merge(($generator = PromptGenerator::forSkill($skill->slug)) ? [$generator['text'].' Crear mi prompt' => $generator['url']] : [])
                     ->merge(collect($neighbours)->mapWithKeys(fn (array $n) => [$n['title'] => route('skills.show', ['skill' => $n['slug']])]))
                     ->merge(collect($guides)->mapWithKeys(fn (array $g) => ['Guía: '.$g['title'] => $g['url']]))
                     ->all(),

@@ -1,0 +1,1991 @@
+{
+  "groups": [
+    {
+      "slug": "fotos",
+      "name": "Editar una foto"
+    },
+    {
+      "slug": "crear",
+      "name": "Crear imágenes y vídeo"
+    },
+    {
+      "slug": "escribir",
+      "name": "Escribir"
+    },
+    {
+      "slug": "trabajar",
+      "name": "Trabajar y estudiar"
+    }
+  ],
+  "cases": [
+    {
+      "slug": "mejorar-calidad",
+      "group": "fotos",
+      "name": "Mejorar la calidad de una imagen",
+      "short": "Mejorar la calidad",
+      "blurb": "Más nitidez y resolución sin que la IA cambie lo que sale.",
+      "guides": [
+        "mejorar-calidad-de-una-foto-con-ia"
+      ],
+      "image": true,
+      "skill": "como-pedirle-a-chatgpt-que-mejore-la-calidad-de-una-imagen-y-la-amplie-a-alta-resolucion",
+      "cta": "¿Es un documento, un logo, una captura o la quieres en 4K?",
+      "example": {
+        "que": 0,
+        "detalle": "mi abuela en la cocina",
+        "problema": [
+          0,
+          2
+        ],
+        "tamano": 0
+      },
+      "fields": [
+        {
+          "key": "que",
+          "label": "¿Qué imagen es?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Una persona",
+              "value": "una foto de una persona",
+              "rules": [
+                "No cambies la cara: mismos rasgos, misma expresión y misma edad.",
+                "Conserva la textura real de la piel, sin suavizarla."
+              ]
+            },
+            {
+              "label": "Paisaje o lugar",
+              "value": "una foto de un lugar",
+              "rules": [
+                "Refuerza las texturas (piedra, hojas, agua) sin crear halos en los bordes."
+              ]
+            },
+            {
+              "label": "Documento",
+              "value": "una foto de un documento con texto",
+              "rules": [
+                "No cambies ni una palabra. Si una letra no se lee, déjala borrosa en lugar de inventarla."
+              ]
+            },
+            {
+              "label": "Logo o dibujo",
+              "value": "un logo o dibujo sencillo",
+              "rules": [
+                "Limpia los bordes y respeta los colores planos, sin añadir degradados."
+              ]
+            },
+            {
+              "label": "Captura de pantalla",
+              "value": "una captura de pantalla",
+              "rules": [
+                "Haz legible el texto sin cambiar ninguna palabra."
+              ]
+            },
+            {
+              "label": "Foto antigua",
+              "value": "una foto antigua",
+              "rules": [
+                "Quita arañazos, polvo y manchas, pero conserva el aspecto de la época.",
+                "No cambies la cara de nadie."
+              ]
+            },
+            {
+              "label": "Producto",
+              "value": "una foto de un producto",
+              "rules": [
+                "No cambies la forma, el color ni las etiquetas del producto."
+              ]
+            }
+          ]
+        },
+        {
+          "key": "detalle",
+          "label": "¿Qué se ve? (opcional)",
+          "type": "text",
+          "placeholder": "mi perro en la playa"
+        },
+        {
+          "key": "problema",
+          "label": "¿Qué le pasa?",
+          "type": "checks",
+          "options": [
+            {
+              "label": "Está borrosa",
+              "value": "Dale más nitidez y definición, de forma natural.",
+              "on": true
+            },
+            {
+              "label": "Se ve pixelada",
+              "value": "Elimina los cuadraditos y las marcas de compresión.",
+              "on": true
+            },
+            {
+              "label": "Está oscura",
+              "value": "Aclara las zonas oscuras sin quemar las claras.",
+              "on": false
+            },
+            {
+              "label": "Tiene grano o ruido",
+              "value": "Reduce el ruido y el grano.",
+              "on": false
+            },
+            {
+              "label": "Colores apagados",
+              "value": "Recupera los colores sin saturarlos.",
+              "on": false
+            }
+          ]
+        },
+        {
+          "key": "tamano",
+          "label": "¿A qué tamaño?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "El mayor posible",
+              "value": "Amplíala a la mayor resolución que puedas."
+            },
+            {
+              "label": "4K",
+              "value": "Amplíala hacia 4K (3840 píxeles en el lado largo). Si no llegas, dámela en la mayor resolución que puedas."
+            },
+            {
+              "label": "Para imprimir",
+              "value": "Prepárala para imprimir, con la mayor resolución que puedas."
+            },
+            {
+              "label": "Como está",
+              "value": "Mantén el tamaño original."
+            }
+          ]
+        }
+      ],
+      "template": [
+        "Mejora la calidad de esta imagen. Es {que}{detalle:: %}.",
+        [
+          "Haz esto:",
+          "{*problema}",
+          "- {tamano}"
+        ],
+        [
+          "Respeta esto:",
+          "- No cambies el contenido ni el encuadre: los mismos elementos, en el mismo sitio.",
+          "{*que}",
+          "- No apliques filtros ni cambies el estilo."
+        ]
+      ]
+    },
+    {
+      "slug": "sin-cambiar-la-cara",
+      "group": "fotos",
+      "name": "Editar una foto sin que cambie la cara",
+      "short": "Que no cambie la cara",
+      "blurb": "Cambia el fondo, la ropa o la luz y que sigas siendo tú.",
+      "guides": [
+        "editar-fotos-con-ia",
+        "prompts-para-editar-fotos-con-ia"
+      ],
+      "image": true,
+      "skill": "prompt-para-que-gemini-no-cambie-la-cara-al-editar-una-foto",
+      "cta": "¿Quieres cambiar el fondo, la ropa o el peinado?",
+      "fields": [
+        {
+          "key": "cambio",
+          "label": "¿Qué quieres cambiar?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "El fondo",
+              "value": "cambia solo el fondo"
+            },
+            {
+              "label": "La ropa",
+              "value": "cambia solo la ropa"
+            },
+            {
+              "label": "El peinado",
+              "value": "cambia solo el peinado"
+            },
+            {
+              "label": "La luz",
+              "value": "mejora solo la luz"
+            },
+            {
+              "label": "El estilo (dibujo, 3D…)",
+              "value": "cambia el estilo de la imagen",
+              "rules": [
+                "Aunque cambie el estilo, conserva las proporciones de la cara para que se reconozca a la persona."
+              ]
+            }
+          ]
+        },
+        {
+          "key": "detalle",
+          "label": "¿Cómo lo quieres?",
+          "type": "text",
+          "placeholder": "una playa al atardecer",
+          "hole": "describe cómo lo quieres"
+        },
+        {
+          "key": "cuantas",
+          "label": "¿Cuánta gente sale?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Una persona",
+              "value": ""
+            },
+            {
+              "label": "Varias",
+              "value": "",
+              "rules": [
+                "Aplica estas reglas a cada persona por separado."
+              ]
+            }
+          ]
+        }
+      ],
+      "template": [
+        "Edita esta foto: {cambio}. Lo quiero así: {detalle}.",
+        [
+          "La persona tiene que seguir siendo la misma:",
+          "- No cambies la forma de la cara, los ojos, la nariz, la boca ni la mandíbula.",
+          "- Conserva el tono de piel, las pecas, los lunares, las cicatrices y las arrugas.",
+          "- Misma expresión, misma mirada y misma edad aparente.",
+          "- No la embellezcas: ni más delgada, ni más joven, ni maquillada.",
+          "{*cambio}",
+          "{*cuantas}"
+        ],
+        "Cambia solo lo que te he pedido. Todo lo demás se queda igual."
+      ],
+      "example": {
+        "cambio": 0,
+        "detalle": "una playa al atardecer"
+      }
+    },
+    {
+      "slug": "quitar-de-una-foto",
+      "group": "fotos",
+      "name": "Quitar personas u objetos de una foto",
+      "short": "Quitar personas u objetos",
+      "blurb": "Borra lo que sobra y rellena el hueco sin que se note.",
+      "guides": [
+        "borrar-personas-de-una-foto-con-ia"
+      ],
+      "image": true,
+      "skill": "prompt-para-quitar-personas-u-objetos-de-una-foto-con-chatgpt-o-gemini",
+      "cta": "¿Quieres el prompt ya rellenado con tu caso?",
+      "note": "No sirve para quitar marcas de agua ni firmas de fotos ajenas.",
+      "fields": [
+        {
+          "key": "que",
+          "label": "¿Qué quieres quitar y dónde está?",
+          "type": "text",
+          "placeholder": "el hombre de camiseta roja, a la izquierda",
+          "hole": "qué quieres quitar y en qué parte de la foto está"
+        },
+        {
+          "key": "fondo",
+          "label": "¿Qué hay detrás?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "No lo sé",
+              "value": "lo que lógicamente habría detrás"
+            },
+            {
+              "label": "Cielo",
+              "value": "cielo"
+            },
+            {
+              "label": "Pared o fachada",
+              "value": "la pared"
+            },
+            {
+              "label": "Playa o mar",
+              "value": "arena y mar"
+            },
+            {
+              "label": "Calle",
+              "value": "la calle"
+            },
+            {
+              "label": "Plantas o césped",
+              "value": "la vegetación"
+            }
+          ]
+        },
+        {
+          "key": "quedan",
+          "label": "¿Quién o qué tiene que quedarse? (opcional)",
+          "type": "text",
+          "placeholder": "mi hermana y yo, en el centro"
+        }
+      ],
+      "template": [
+        "Elimina de esta foto: {que}.",
+        [
+          "Cómo rellenar el hueco:",
+          "- Continúa el fondo con {fondo}, con la misma perspectiva, textura y luz.",
+          "- Quita también las sombras y los reflejos de lo que borres.",
+          "- No añadas personas ni objetos nuevos."
+        ],
+        [
+          "Lo que no se toca:",
+          "- {quedan}: sin cambiar caras, ropa ni postura.",
+          "- El encuadre, los colores y la luz general."
+        ]
+      ]
+    },
+    {
+      "slug": "restaurar-foto-antigua",
+      "group": "fotos",
+      "name": "Restaurar una foto antigua",
+      "short": "Restaurar foto antigua",
+      "blurb": "Arañazos, manchas y color perdido, sin inventar caras.",
+      "guides": [
+        "restaurar-fotos-antiguas-con-ia"
+      ],
+      "image": true,
+      "skill": "prompt-para-restaurar-fotos-antiguas-o-danadas-con-chatgpt-o-gemini",
+      "cta": "¿Quieres el prompt según los daños de tu foto?",
+      "fields": [
+        {
+          "key": "quien",
+          "label": "¿Quién sale? (opcional)",
+          "type": "text",
+          "placeholder": "mis abuelos el día de su boda"
+        },
+        {
+          "key": "ano",
+          "label": "¿De qué año es, más o menos? (opcional)",
+          "type": "text",
+          "placeholder": "1965"
+        },
+        {
+          "key": "danos",
+          "label": "¿Qué daños tiene?",
+          "type": "checks",
+          "options": [
+            {
+              "label": "Arañazos y polvo",
+              "value": "Elimina arañazos, polvo y puntos blancos.",
+              "on": true
+            },
+            {
+              "label": "Dobleces o grietas",
+              "value": "Repara los dobleces y las grietas.",
+              "on": true
+            },
+            {
+              "label": "Manchas de humedad",
+              "value": "Quita las manchas de humedad.",
+              "on": false
+            },
+            {
+              "label": "Está desvaída",
+              "value": "Recupera el contraste perdido sin quemar las zonas claras.",
+              "on": true
+            },
+            {
+              "label": "Le falta un trozo",
+              "value": "Reconstruye lo que falta solo si es fondo o ropa. Si es parte de una cara, déjalo suave en lugar de inventarlo.",
+              "on": false
+            }
+          ]
+        },
+        {
+          "key": "color",
+          "label": "¿Y el color?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Dejar el blanco y negro",
+              "value": "Mantén el blanco y negro."
+            },
+            {
+              "label": "Dejar el sepia",
+              "value": "Mantén el tono sepia original."
+            },
+            {
+              "label": "Ya es en color",
+              "value": "Corrige el tono amarillento y recupera los colores originales."
+            },
+            {
+              "label": "Colorearla",
+              "value": "Coloréala con tonos realistas y discretos de la época."
+            }
+          ]
+        }
+      ],
+      "template": [
+        "Restaura esta fotografía antigua{ano: de hacia %}{quien:. Salen: %}.",
+        [
+          "Haz esto:",
+          "{*danos}",
+          "- {color}"
+        ],
+        [
+          "Respeta esto:",
+          "- No cambies los rasgos, la expresión, el peinado ni la ropa de nadie.",
+          "- No rejuvenezcas ni embellezcas a nadie.",
+          "- Mantén el encuadre completo y el grano de la foto: tiene que parecer una foto de la época bien conservada, no una ilustración."
+        ]
+      ]
+    },
+    {
+      "slug": "unir-personas",
+      "group": "fotos",
+      "name": "Juntar a dos personas en una foto",
+      "short": "Juntar a dos personas",
+      "blurb": "Una sola foto creíble a partir de dos.",
+      "guides": [],
+      "image": true,
+      "skill": "prompt-para-unir-a-dos-personas-en-una-foto-con-ia",
+      "cta": "¿Quieres elegir la postura, el lugar y el estilo?",
+      "note": "Úsalo con fotos propias o de personas que te hayan dado permiso.",
+      "fields": [
+        {
+          "key": "postura",
+          "label": "¿Cómo están?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "De pie, juntas",
+              "value": "de pie, una al lado de la otra"
+            },
+            {
+              "label": "Abrazadas",
+              "value": "abrazadas"
+            },
+            {
+              "label": "Sentadas",
+              "value": "sentadas una junto a la otra"
+            },
+            {
+              "label": "Brindando",
+              "value": "brindando en una mesa"
+            }
+          ]
+        },
+        {
+          "key": "lugar",
+          "label": "¿Dónde?",
+          "type": "text",
+          "placeholder": "una terraza al atardecer",
+          "hole": "el lugar"
+        },
+        {
+          "key": "plano",
+          "label": "¿Cuánto se ve?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Medio cuerpo",
+              "value": "de cintura para arriba"
+            },
+            {
+              "label": "Cuerpo entero",
+              "value": "de cuerpo entero"
+            },
+            {
+              "label": "Solo la cara y los hombros",
+              "value": "de hombros para arriba"
+            }
+          ]
+        },
+        {
+          "key": "altura",
+          "label": "¿Quién es más alto y cuánto? (opcional)",
+          "type": "text",
+          "placeholder": "él le saca unos 15 cm"
+        },
+        {
+          "key": "estilo",
+          "label": "¿Qué aspecto?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Foto de móvil natural",
+              "value": "una foto espontánea hecha con el móvil, con luz natural"
+            },
+            {
+              "label": "Foto de estudio",
+              "value": "una foto de estudio con luz suave"
+            },
+            {
+              "label": "Foto antigua",
+              "value": "una foto de los años 70, con el color algo desvaído"
+            }
+          ]
+        }
+      ],
+      "template": [
+        "Crea una sola fotografía realista en la que aparezcan juntas la persona de la imagen 1 y la persona de la imagen 2.",
+        [
+          "La escena:",
+          "- Están {postura}, en {lugar}.",
+          "- Se las ve {plano}.",
+          "- Estatura: {altura}.",
+          "- Tiene que parecer {estilo}."
+        ],
+        [
+          "Para que sea creíble:",
+          "- La misma luz, el mismo color y la misma nitidez en las dos.",
+          "- La misma altura de cámara y la misma perspectiva.",
+          "- Donde se tocan, que haya contacto real y sombras."
+        ],
+        [
+          "La identidad:",
+          "- Conserva exactamente la cara, el tono de piel, el pelo y la edad de cada una.",
+          "- No mezcles rasgos entre ellas ni las embellezcas."
+        ]
+      ]
+    },
+    {
+      "slug": "foto-profesional",
+      "group": "fotos",
+      "name": "Foto profesional para LinkedIn o el CV",
+      "short": "Foto para LinkedIn o CV",
+      "blurb": "De un selfie a un retrato serio en el que sigues siendo tú.",
+      "guides": [
+        "foto-de-perfil-profesional-con-ia"
+      ],
+      "image": true,
+      "skill": "prompt-para-hacer-una-foto-profesional-para-linkedin-o-el-curriculum-a-partir-de-un-selfie",
+      "cta": "¿Quieres elegir la ropa y el fondo?",
+      "fields": [
+        {
+          "key": "uso",
+          "label": "¿Para qué es?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "LinkedIn",
+              "value": "mi perfil de LinkedIn"
+            },
+            {
+              "label": "Currículum",
+              "value": "mi currículum"
+            },
+            {
+              "label": "Web de empresa",
+              "value": "la página del equipo de mi empresa"
+            }
+          ]
+        },
+        {
+          "key": "ropa",
+          "label": "¿Qué ropa?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "La que llevo",
+              "value": "Deja la ropa que llevo, bien colocada."
+            },
+            {
+              "label": "Camisa",
+              "value": "Ponme una camisa lisa."
+            },
+            {
+              "label": "Americana",
+              "value": "Ponme una americana oscura sobre una camisa clara."
+            },
+            {
+              "label": "Jersey",
+              "value": "Ponme un jersey liso de color neutro."
+            }
+          ]
+        },
+        {
+          "key": "fondo",
+          "label": "¿Qué fondo?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Gris claro",
+              "value": "Fondo liso gris claro."
+            },
+            {
+              "label": "Blanco",
+              "value": "Fondo blanco liso."
+            },
+            {
+              "label": "Oficina desenfocada",
+              "value": "Fondo de oficina luminosa, desenfocado."
+            }
+          ]
+        }
+      ],
+      "template": [
+        "Convierte este selfie en una foto profesional para {uso}.",
+        [
+          "Cómo la quiero:",
+          "- Encuadre de hombros para arriba, con la cara centrada y mirando a cámara.",
+          "- {ropa}",
+          "- {fondo}",
+          "- Luz suave de estudio, sin sombras duras."
+        ],
+        [
+          "Tengo que seguir siendo yo:",
+          "- No cambies mis rasgos, mi expresión, mi tono de piel ni mi edad.",
+          "- No me adelgaces, no me rejuvenezcas y no me alises la piel.",
+          "- Tiene que parecer una foto real, no un retrato generado."
+        ]
+      ]
+    },
+    {
+      "slug": "crear-imagen",
+      "group": "crear",
+      "name": "Crear una imagen desde cero",
+      "short": "Imagen desde cero",
+      "blurb": "Describe la idea y elige estilo, formato y luz.",
+      "guides": [
+        "crear-imagenes-con-ia"
+      ],
+      "guide": "crear-imagenes-con-ia",
+      "example": {
+        "que": "una cafetería pequeña de barrio con plantas en la ventana",
+        "estilo": 1,
+        "formato": 1,
+        "luz": 1,
+        "extras": [
+          1
+        ]
+      },
+      "fields": [
+        {
+          "key": "que",
+          "label": "¿Qué tiene que salir?",
+          "type": "text",
+          "placeholder": "un zorro leyendo un libro en un bosque",
+          "hole": "qué tiene que salir"
+        },
+        {
+          "key": "estilo",
+          "label": "¿Qué estilo?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Foto realista",
+              "value": "una fotografía realista"
+            },
+            {
+              "label": "Ilustración",
+              "value": "una ilustración digital de trazo limpio"
+            },
+            {
+              "label": "Acuarela",
+              "value": "una acuarela con textura de papel"
+            },
+            {
+              "label": "3D",
+              "value": "una imagen en 3D de formas suaves"
+            },
+            {
+              "label": "Para colorear",
+              "value": "un dibujo de línea negra sobre fondo blanco, sin sombras ni grises, para imprimir y colorear"
+            }
+          ]
+        },
+        {
+          "key": "formato",
+          "label": "¿Qué formato?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Cuadrado",
+              "value": "cuadrado (1:1)"
+            },
+            {
+              "label": "Vertical, para móvil",
+              "value": "vertical (9:16)"
+            },
+            {
+              "label": "Horizontal",
+              "value": "horizontal (16:9)"
+            },
+            {
+              "label": "Folio A4",
+              "value": "vertical, con las proporciones de un A4"
+            }
+          ]
+        },
+        {
+          "key": "luz",
+          "label": "¿Qué ambiente?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "El que mejor quede",
+              "value": ""
+            },
+            {
+              "label": "Cálido",
+              "value": "cálido, con luz de atardecer"
+            },
+            {
+              "label": "Luminoso",
+              "value": "luminoso, con luz de día"
+            },
+            {
+              "label": "Nocturno",
+              "value": "nocturno, con pocas luces"
+            },
+            {
+              "label": "Elegante",
+              "value": "sobrio y elegante"
+            }
+          ]
+        },
+        {
+          "key": "texto",
+          "label": "Texto que debe aparecer (opcional)",
+          "type": "text",
+          "placeholder": "Feliz cumpleaños"
+        },
+        {
+          "key": "extras",
+          "label": "Además",
+          "type": "checks",
+          "options": [
+            {
+              "label": "Fondo liso",
+              "value": "Fondo liso, sin elementos que distraigan.",
+              "on": false
+            },
+            {
+              "label": "Hueco para escribir",
+              "value": "Deja una zona vacía para añadir texto después.",
+              "on": false
+            }
+          ]
+        }
+      ],
+      "template": [
+        "Crea {estilo}: {que}.",
+        [
+          "Detalles:",
+          "- Formato {formato}.",
+          "- Ambiente {luz}.",
+          "{*extras}",
+          "- Escribe exactamente este texto, sin faltas y bien legible: «{texto}».",
+          "{!texto}- No pongas texto, letras ni firmas."
+        ],
+        "Antes de darla por buena, revisa manos, ojos y proporciones."
+      ]
+    },
+    {
+      "slug": "cartel",
+      "group": "crear",
+      "name": "Cartel o folleto",
+      "blurb": "Para un evento, un negocio o una clase.",
+      "guides": [
+        "hacer-un-cartel-con-ia"
+      ],
+      "guide": "hacer-un-cartel-con-ia",
+      "fields": [
+        {
+          "key": "que",
+          "label": "¿Qué anuncias?",
+          "type": "text",
+          "placeholder": "un mercadillo solidario",
+          "hole": "qué anuncias"
+        },
+        {
+          "key": "datos",
+          "label": "Datos que deben aparecer",
+          "type": "text",
+          "placeholder": "sábado 14, 10:00, plaza Mayor",
+          "hole": "fecha, hora, lugar y contacto"
+        },
+        {
+          "key": "estilo",
+          "label": "¿Qué estilo?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Moderno y limpio",
+              "value": "moderno, con mucho espacio en blanco"
+            },
+            {
+              "label": "Alegre",
+              "value": "alegre, con colores vivos"
+            },
+            {
+              "label": "Clásico",
+              "value": "clásico y elegante"
+            },
+            {
+              "label": "Infantil",
+              "value": "infantil, con ilustraciones sencillas"
+            }
+          ]
+        },
+        {
+          "key": "formato",
+          "label": "¿Dónde va?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Impreso, en A4",
+              "value": "vertical, con las proporciones de un A4"
+            },
+            {
+              "label": "Historia de Instagram",
+              "value": "vertical (9:16)"
+            },
+            {
+              "label": "Publicación de Instagram",
+              "value": "vertical (4:5)"
+            },
+            {
+              "label": "Pantalla",
+              "value": "horizontal (16:9)"
+            }
+          ]
+        }
+      ],
+      "template": [
+        "Diseña un cartel para anunciar {que}.",
+        [
+          "Texto exacto, sin añadir ni cambiar nada:",
+          "- {datos}"
+        ],
+        [
+          "Diseño:",
+          "- Estilo {estilo}.",
+          "- Formato {formato}.",
+          "- El título, muy grande y legible desde lejos. Los datos, más pequeños y agrupados.",
+          "- Dos tipos de letra como mucho y tres colores.",
+          "- Deja márgenes amplios."
+        ],
+        "Revisa letra por letra que el texto no tenga faltas."
+      ]
+    },
+    {
+      "slug": "logo",
+      "group": "crear",
+      "name": "Logo para un negocio",
+      "short": "Logo",
+      "blurb": "Ideas sencillas que funcionan también en pequeño.",
+      "guides": [
+        "crear-un-logo-con-ia"
+      ],
+      "guide": "crear-un-logo-con-ia",
+      "fields": [
+        {
+          "key": "nombre",
+          "label": "Nombre del negocio",
+          "type": "text",
+          "placeholder": "La Espiga",
+          "hole": "nombre del negocio"
+        },
+        {
+          "key": "que",
+          "label": "¿A qué se dedica?",
+          "type": "text",
+          "placeholder": "panadería artesana",
+          "hole": "a qué se dedica"
+        },
+        {
+          "key": "tipo",
+          "label": "¿Qué tipo de logo?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Símbolo y nombre",
+              "value": "un símbolo sencillo con el nombre al lado"
+            },
+            {
+              "label": "Solo el nombre",
+              "value": "solo el nombre, con una letra trabajada"
+            },
+            {
+              "label": "Solo símbolo",
+              "value": "solo un símbolo, sin texto"
+            }
+          ]
+        },
+        {
+          "key": "estilo",
+          "label": "¿Qué transmite?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Cercano",
+              "value": "cercano y artesanal"
+            },
+            {
+              "label": "Moderno",
+              "value": "moderno y minimalista"
+            },
+            {
+              "label": "Serio",
+              "value": "serio y de confianza"
+            },
+            {
+              "label": "Divertido",
+              "value": "divertido y colorido"
+            }
+          ]
+        },
+        {
+          "key": "colores",
+          "label": "Colores (opcional)",
+          "type": "text",
+          "placeholder": "verde oscuro y crema"
+        }
+      ],
+      "template": [
+        "Diseña un logo para {nombre}, un negocio de {que}.",
+        [
+          "Cómo lo quiero:",
+          "- Formato: {tipo}.",
+          "- Tiene que transmitir algo {estilo}.",
+          "- Colores: {colores}.",
+          "- Formas simples y planas, sin degradados, sombras ni detalles finos.",
+          "- Que se entienda en un tamaño muy pequeño y en blanco y negro.",
+          "- Fondo blanco liso, solo el logo."
+        ],
+        "No imites el logo de ninguna marca conocida. Dame primero tres ideas distintas en una frase cada una y espera a que elija."
+      ]
+    },
+    {
+      "slug": "video",
+      "group": "crear",
+      "name": "Vídeo corto",
+      "blurb": "Escena, cámara y sonido para un clip de unos segundos.",
+      "guides": [
+        "crear-videos-con-ia"
+      ],
+      "guide": "crear-videos-con-ia",
+      "fields": [
+        {
+          "key": "escena",
+          "label": "¿Qué pasa en el vídeo?",
+          "type": "text",
+          "placeholder": "una taza de café humeante junto a una ventana con lluvia",
+          "hole": "qué pasa en la escena"
+        },
+        {
+          "key": "camara",
+          "label": "¿Cómo se mueve la cámara?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Quieta",
+              "value": "cámara fija"
+            },
+            {
+              "label": "Se acerca despacio",
+              "value": "la cámara se acerca despacio"
+            },
+            {
+              "label": "Gira alrededor",
+              "value": "la cámara gira despacio alrededor"
+            },
+            {
+              "label": "Sigue la acción",
+              "value": "la cámara sigue la acción"
+            }
+          ]
+        },
+        {
+          "key": "estilo",
+          "label": "¿Qué aspecto?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Realista",
+              "value": "realista, como grabado con una buena cámara"
+            },
+            {
+              "label": "Animación",
+              "value": "animación en 3D"
+            },
+            {
+              "label": "Dibujo animado",
+              "value": "dibujo animado en 2D"
+            }
+          ]
+        },
+        {
+          "key": "formato",
+          "label": "¿Qué formato?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Vertical",
+              "value": "vertical (9:16)"
+            },
+            {
+              "label": "Horizontal",
+              "value": "horizontal (16:9)"
+            }
+          ]
+        },
+        {
+          "key": "sonido",
+          "label": "¿Sonido?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Ambiente",
+              "value": "solo sonido ambiente, sin música ni voces"
+            },
+            {
+              "label": "Música suave",
+              "value": "música instrumental suave"
+            },
+            {
+              "label": "Sin sonido",
+              "value": "sin sonido"
+            }
+          ]
+        }
+      ],
+      "template": [
+        "Crea un vídeo corto: {escena}.",
+        [
+          "Detalles:",
+          "- Cámara: {camara}.",
+          "- Aspecto: {estilo}.",
+          "- Formato {formato}.",
+          "- Sonido: {sonido}."
+        ],
+        "Un solo plano, sin cortes, con movimiento natural y lento. Sin texto en pantalla. Las formas y las caras no deben cambiar durante el vídeo."
+      ]
+    },
+    {
+      "slug": "correo",
+      "group": "escribir",
+      "name": "Correo electrónico",
+      "blurb": "Con el tono justo y sin rodeos.",
+      "guides": [
+        "escribir-correos-con-ia"
+      ],
+      "guide": "escribir-correos-con-ia",
+      "example": {
+        "para": "un cliente que lleva dos semanas de retraso con un pago",
+        "objetivo": "que pague esta semana sin perder la relación",
+        "datos": "factura 23, 450 €, vencida el día 5",
+        "tono": 2,
+        "trato": 1
+      },
+      "fields": [
+        {
+          "key": "para",
+          "label": "¿A quién escribes?",
+          "type": "text",
+          "placeholder": "un cliente que no ha pagado una factura",
+          "hole": "a quién escribes"
+        },
+        {
+          "key": "objetivo",
+          "label": "¿Qué quieres conseguir?",
+          "type": "text",
+          "placeholder": "que pague esta semana sin perder la relación",
+          "hole": "qué quieres conseguir"
+        },
+        {
+          "key": "datos",
+          "label": "Datos que hay que incluir (opcional)",
+          "type": "text",
+          "placeholder": "factura 23, 450 €, vencida el día 5",
+          "long": true
+        },
+        {
+          "key": "tono",
+          "label": "¿Qué tono?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Cercano",
+              "value": "cercano y educado"
+            },
+            {
+              "label": "Formal",
+              "value": "formal"
+            },
+            {
+              "label": "Firme",
+              "value": "firme, pero respetuoso"
+            },
+            {
+              "label": "De disculpa",
+              "value": "de disculpa sincera, sin excusas"
+            }
+          ]
+        },
+        {
+          "key": "trato",
+          "label": "¿De tú o de usted?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "De tú",
+              "value": "Trata de tú."
+            },
+            {
+              "label": "De usted",
+              "value": "Trata de usted."
+            }
+          ]
+        }
+      ],
+      "template": [
+        "Escribe un correo para {para}. Quiero conseguir esto: {objetivo}.",
+        [
+          "Datos que tienen que aparecer:",
+          "- {datos}"
+        ],
+        [
+          "Cómo lo quiero:",
+          "- Tono {tono}. {trato}",
+          "- Menos de 150 palabras, con párrafos cortos.",
+          "- La petición, clara y en las dos primeras frases.",
+          "- Sin fórmulas de relleno como «espero que este correo te encuentre bien».",
+          "- Si falta algún dato, déjalo entre corchetes. No te lo inventes."
+        ],
+        "Dame el asunto y el correo, listo para enviar."
+      ]
+    },
+    {
+      "slug": "publicacion-en-redes",
+      "group": "escribir",
+      "name": "Publicación para redes sociales",
+      "short": "Publicación en redes",
+      "blurb": "Para Instagram, LinkedIn, TikTok, X o Facebook.",
+      "guides": [
+        "ia-para-redes-sociales"
+      ],
+      "guide": "ia-para-redes-sociales",
+      "fields": [
+        {
+          "key": "red",
+          "label": "¿Para qué red?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Instagram",
+              "value": "Instagram"
+            },
+            {
+              "label": "LinkedIn",
+              "value": "LinkedIn"
+            },
+            {
+              "label": "TikTok (guion)",
+              "value": "TikTok, en forma de guion hablado de 30 segundos"
+            },
+            {
+              "label": "X",
+              "value": "X, en menos de 280 caracteres"
+            },
+            {
+              "label": "Facebook",
+              "value": "Facebook"
+            }
+          ]
+        },
+        {
+          "key": "tema",
+          "label": "¿De qué va?",
+          "type": "text",
+          "placeholder": "abrimos los domingos a partir de enero",
+          "hole": "de qué va"
+        },
+        {
+          "key": "publico",
+          "label": "¿A quién le hablas?",
+          "type": "text",
+          "placeholder": "vecinos del barrio",
+          "hole": "a quién le hablas"
+        },
+        {
+          "key": "objetivo",
+          "label": "¿Qué buscas?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Que comenten",
+              "value": "que la gente comente"
+            },
+            {
+              "label": "Que vengan o compren",
+              "value": "que vengan o compren"
+            },
+            {
+              "label": "Que aprendan algo",
+              "value": "enseñar algo útil"
+            },
+            {
+              "label": "Que nos conozcan",
+              "value": "que nos conozcan mejor"
+            }
+          ]
+        },
+        {
+          "key": "extras",
+          "label": "Además",
+          "type": "checks",
+          "options": [
+            {
+              "label": "3 versiones",
+              "value": "Dame tres versiones con enfoques distintos.",
+              "on": true
+            },
+            {
+              "label": "Sin emojis",
+              "value": "No uses emojis.",
+              "on": false
+            },
+            {
+              "label": "Con hashtags",
+              "value": "Añade entre 3 y 5 hashtags concretos.",
+              "on": false
+            }
+          ]
+        }
+      ],
+      "template": [
+        "Escribe una publicación para {red}. Tema: {tema}. Le hablo a {publico} y busco {objetivo}.",
+        [
+          "Cómo la quiero:",
+          "- La primera frase tiene que dar un motivo para seguir leyendo, sin preguntas trilladas.",
+          "- Frases cortas y palabras normales, como lo diría una persona.",
+          "- Termina con una sola petición clara.",
+          "{*extras}",
+          "- No inventes cifras, premios ni opiniones de clientes."
+        ]
+      ]
+    },
+    {
+      "slug": "resumir",
+      "group": "escribir",
+      "name": "Resumir un texto o un PDF",
+      "short": "Resumir texto o PDF",
+      "blurb": "Lo importante, sin que se invente nada.",
+      "guides": [
+        "resumir-documentos-largos-con-ia"
+      ],
+      "guide": "resumir-documentos-largos-con-ia",
+      "fields": [
+        {
+          "key": "que",
+          "label": "¿Qué vas a resumir?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Un artículo o informe",
+              "value": "este documento"
+            },
+            {
+              "label": "Notas de una reunión",
+              "value": "estas notas de una reunión",
+              "rules": [
+                "Separa lo decidido, lo pendiente, quién se encarga y para cuándo."
+              ]
+            },
+            {
+              "label": "Un vídeo (transcripción)",
+              "value": "la transcripción de este vídeo"
+            },
+            {
+              "label": "Apuntes o un tema",
+              "value": "estos apuntes"
+            },
+            {
+              "label": "Un contrato",
+              "value": "este contrato",
+              "rules": [
+                "Señala aparte plazos, penalizaciones, renovaciones automáticas y cualquier punto que me perjudique.",
+                "Recuérdame qué debería revisar un profesional."
+              ]
+            }
+          ]
+        },
+        {
+          "key": "para",
+          "label": "¿Para qué lo necesitas?",
+          "type": "text",
+          "placeholder": "decidir si me interesa",
+          "hole": "para qué lo necesito"
+        },
+        {
+          "key": "largo",
+          "label": "¿Cómo de largo?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "5 puntos",
+              "value": "en 5 puntos de una o dos frases"
+            },
+            {
+              "label": "Un párrafo",
+              "value": "en un solo párrafo de menos de 100 palabras"
+            },
+            {
+              "label": "Una página",
+              "value": "en una página, con subtítulos"
+            },
+            {
+              "label": "Tabla",
+              "value": "en una tabla con dos columnas: idea y dato que la apoya"
+            }
+          ]
+        },
+        {
+          "key": "extras",
+          "label": "Además",
+          "type": "checks",
+          "options": [
+            {
+              "label": "Cifras y fechas",
+              "value": "Conserva las cifras, las fechas y los nombres exactos.",
+              "on": true
+            },
+            {
+              "label": "Dónde lo dice",
+              "value": "Indica en qué página o apartado está cada idea.",
+              "on": false
+            },
+            {
+              "label": "Qué falta",
+              "value": "Di al final qué preguntas deja sin responder.",
+              "on": false
+            }
+          ]
+        }
+      ],
+      "template": [
+        "Resume {que} {largo}. Lo necesito para {para}.",
+        [
+          "Reglas:",
+          "- Usa solo lo que dice el texto. Si algo no aparece, dilo en lugar de suponerlo.",
+          "{*que}",
+          "{*extras}",
+          "- Empieza por la conclusión, no por la introducción."
+        ]
+      ],
+      "example": {
+        "que": 0,
+        "para": "decidir si me interesa",
+        "largo": 0,
+        "extras": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "slug": "corregir-texto",
+      "group": "escribir",
+      "name": "Corregir o mejorar un texto",
+      "short": "Corregir un texto",
+      "blurb": "Que siga sonando a ti.",
+      "guides": [
+        "corregir-ortografia-con-ia"
+      ],
+      "guide": "corregir-ortografia-con-ia",
+      "fields": [
+        {
+          "key": "que",
+          "label": "¿Qué necesitas?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Corregir faltas",
+              "value": "Corrige la ortografía, las tildes y la puntuación",
+              "rules": [
+                "No cambies el vocabulario ni el estilo."
+              ]
+            },
+            {
+              "label": "Que se entienda mejor",
+              "value": "Reescríbelo para que se entienda a la primera"
+            },
+            {
+              "label": "Acortarlo",
+              "value": "Acórtalo a la mitad sin perder ningún dato"
+            },
+            {
+              "label": "Que no suene a IA",
+              "value": "Reescríbelo para que suene a persona y no a texto de IA",
+              "rules": [
+                "Quita frases hechas, listas innecesarias y adjetivos vacíos. Alterna frases cortas y largas."
+              ]
+            },
+            {
+              "label": "Hacerlo más formal",
+              "value": "Pásalo a un registro más formal, sin que resulte rebuscado"
+            }
+          ]
+        },
+        {
+          "key": "publico",
+          "label": "¿Quién lo va a leer? (opcional)",
+          "type": "text",
+          "placeholder": "mi jefa"
+        },
+        {
+          "key": "extras",
+          "label": "Además",
+          "type": "checks",
+          "options": [
+            {
+              "label": "Explicar los cambios",
+              "value": "Al final, enumera los cambios importantes y por qué los has hecho.",
+              "on": true
+            },
+            {
+              "label": "Señalar dudas",
+              "value": "Marca con [¿?] lo que no te quede claro en lugar de interpretarlo.",
+              "on": false
+            }
+          ]
+        },
+        {
+          "key": "texto",
+          "label": "Pega aquí tu texto (opcional)",
+          "type": "text",
+          "placeholder": "También puedes pegarlo después en el chat",
+          "hole": "pega aquí tu texto",
+          "long": true
+        }
+      ],
+      "template": [
+        "{que}{publico:. Lo va a leer %}.",
+        [
+          "Reglas:",
+          "- No añadas información ni cambies el sentido.",
+          "- Conserva los nombres, las cifras y las citas tal como están.",
+          "{*que}",
+          "{*extras}"
+        ],
+        [
+          "Texto:",
+          "{texto}"
+        ]
+      ]
+    },
+    {
+      "slug": "estudiar",
+      "group": "trabajar",
+      "name": "Estudiar o entender un tema",
+      "short": "Estudiar un tema",
+      "blurb": "Explicación, esquema, test o tarjetas de repaso.",
+      "guides": [
+        "estudiar-con-ia"
+      ],
+      "guide": "estudiar-con-ia",
+      "fields": [
+        {
+          "key": "tema",
+          "label": "¿Qué tema?",
+          "type": "text",
+          "placeholder": "la fotosíntesis",
+          "hole": "el tema"
+        },
+        {
+          "key": "nivel",
+          "label": "¿Qué nivel?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Empiezo de cero",
+              "value": "alguien que empieza de cero"
+            },
+            {
+              "label": "ESO",
+              "value": "un estudiante de la ESO"
+            },
+            {
+              "label": "Bachillerato",
+              "value": "un estudiante de bachillerato"
+            },
+            {
+              "label": "Universidad",
+              "value": "un estudiante universitario"
+            },
+            {
+              "label": "Profesional",
+              "value": "un profesional que quiere ponerse al día"
+            }
+          ]
+        },
+        {
+          "key": "forma",
+          "label": "¿Cómo lo quieres?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Explicación",
+              "value": "Explícamelo paso a paso, con un ejemplo cotidiano en cada idea."
+            },
+            {
+              "label": "Esquema",
+              "value": "Hazme un esquema con las ideas principales y lo que depende de cada una."
+            },
+            {
+              "label": "Test",
+              "value": "Hazme un test de 10 preguntas con cuatro opciones. Pregúntame de una en una y corrígeme antes de pasar a la siguiente."
+            },
+            {
+              "label": "Tarjetas de repaso",
+              "value": "Hazme 15 tarjetas de repaso en una tabla: pregunta a la izquierda y respuesta corta a la derecha."
+            }
+          ]
+        },
+        {
+          "key": "extras",
+          "label": "Además",
+          "type": "checks",
+          "options": [
+            {
+              "label": "Errores típicos",
+              "value": "Avísame de los errores más habituales en este tema.",
+              "on": true
+            },
+            {
+              "label": "Usar mis apuntes",
+              "value": "Básate solo en los apuntes que te paso. Si falta algo, dímelo.",
+              "on": false
+            },
+            {
+              "label": "Comprobar que lo entiendo",
+              "value": "Al final, hazme dos preguntas para comprobar que lo he entendido.",
+              "on": false
+            }
+          ]
+        }
+      ],
+      "template": [
+        "Ayúdame a estudiar {tema}. Explícalo para {nivel}.",
+        "{forma}",
+        [
+          "Ten en cuenta:",
+          "{*extras}",
+          "- Si no estás seguro de un dato, dilo."
+        ]
+      ]
+    },
+    {
+      "slug": "formula-de-excel",
+      "group": "trabajar",
+      "name": "Fórmula de Excel o Google Sheets",
+      "short": "Fórmula de Excel",
+      "blurb": "Di qué quieres calcular y qué hay en cada columna.",
+      "guides": [
+        "ia-en-excel-y-google-sheets"
+      ],
+      "guide": "ia-en-excel-y-google-sheets",
+      "example": {
+        "programa": 0,
+        "que": "sumar las ventas de cada vendedor solo en enero",
+        "columnas": "A fecha, B vendedor y C importe, desde la fila 2",
+        "extras": [
+          0,
+          1
+        ]
+      },
+      "fields": [
+        {
+          "key": "programa",
+          "label": "¿Qué usas?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Excel en español",
+              "value": "Excel en español",
+              "rules": [
+                "Usa los nombres de función en español y punto y coma como separador."
+              ]
+            },
+            {
+              "label": "Excel en inglés",
+              "value": "Excel en inglés",
+              "rules": [
+                "Usa los nombres de función en inglés y coma como separador."
+              ]
+            },
+            {
+              "label": "Google Sheets",
+              "value": "Google Sheets"
+            }
+          ]
+        },
+        {
+          "key": "que",
+          "label": "¿Qué quieres calcular?",
+          "type": "text",
+          "placeholder": "sumar las ventas de cada vendedor solo en enero",
+          "hole": "qué quiero calcular"
+        },
+        {
+          "key": "columnas",
+          "label": "¿Qué hay en cada columna?",
+          "type": "text",
+          "placeholder": "A fecha, B vendedor, C importe",
+          "hole": "qué hay en cada columna y desde qué fila"
+        },
+        {
+          "key": "extras",
+          "label": "Además",
+          "type": "checks",
+          "options": [
+            {
+              "label": "Explicármela",
+              "value": "Explícame en dos frases qué hace cada parte.",
+              "on": true
+            },
+            {
+              "label": "Evitar errores",
+              "value": "Haz que no salga un error si hay celdas vacías.",
+              "on": true
+            },
+            {
+              "label": "Alternativa sin fórmula",
+              "value": "Dime si se puede hacer más fácil con una tabla dinámica o un filtro.",
+              "on": false
+            }
+          ]
+        }
+      ],
+      "template": [
+        "Necesito una fórmula para {programa}. Quiero {que}.",
+        "Mis datos: {columnas}.",
+        [
+          "Reglas:",
+          "{*programa}",
+          "{*extras}",
+          "- Dime en qué celda la pego y cómo la copio hacia abajo.",
+          "- Si te falta algún dato para acertar, pregúntamelo antes."
+        ]
+      ]
+    },
+    {
+      "slug": "cualquier-tarea",
+      "group": "trabajar",
+      "name": "Cualquier otra tarea",
+      "blurb": "La estructura que sirve para casi todo.",
+      "guides": [],
+      "guide": "como-escribir-prompts-efectivos",
+      "fields": [
+        {
+          "key": "tarea",
+          "label": "¿Qué quieres que haga?",
+          "type": "text",
+          "placeholder": "preparar el orden del día de una reunión de equipo",
+          "hole": "qué quiero que haga"
+        },
+        {
+          "key": "contexto",
+          "label": "¿Qué tiene que saber? (opcional)",
+          "type": "text",
+          "placeholder": "somos 6, dura 45 minutos y hay que decidir el presupuesto",
+          "long": true
+        },
+        {
+          "key": "publico",
+          "label": "¿Para quién es? (opcional)",
+          "type": "text",
+          "placeholder": "mi equipo"
+        },
+        {
+          "key": "formato",
+          "label": "¿Qué forma tiene que tener?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Lista",
+              "value": "una lista de puntos cortos"
+            },
+            {
+              "label": "Tabla",
+              "value": "una tabla"
+            },
+            {
+              "label": "Pasos",
+              "value": "pasos numerados"
+            },
+            {
+              "label": "Texto",
+              "value": "un texto corrido con párrafos cortos"
+            },
+            {
+              "label": "Lo que mejor encaje",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "key": "largo",
+          "label": "¿Cómo de largo?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Corto",
+              "value": "corto: lo imprescindible"
+            },
+            {
+              "label": "Medio",
+              "value": "media página"
+            },
+            {
+              "label": "Detallado",
+              "value": "detallado, con ejemplos"
+            }
+          ]
+        },
+        {
+          "key": "extras",
+          "label": "Además",
+          "type": "checks",
+          "options": [
+            {
+              "label": "Que pregunte antes",
+              "value": "Antes de empezar, hazme las preguntas que necesites para hacerlo bien.",
+              "on": true
+            },
+            {
+              "label": "Que no invente",
+              "value": "No inventes datos. Si no sabes algo, dilo.",
+              "on": true
+            },
+            {
+              "label": "Varias opciones",
+              "value": "Dame dos opciones distintas y dime cuál elegirías y por qué.",
+              "on": false
+            }
+          ]
+        }
+      ],
+      "template": [
+        "Quiero que hagas esto: {tarea}.",
+        "Contexto: {contexto}.",
+        [
+          "Cómo lo quiero:",
+          "- Es para {publico}.",
+          "- Formato: {formato}.",
+          "- Extensión: {largo}.",
+          "{*extras}"
+        ]
+      ]
+    },
+    {
+      "slug": "mejorar-mi-prompt",
+      "group": "trabajar",
+      "name": "Mejorar un prompt que ya tienes",
+      "short": "Mejorar mi prompt",
+      "blurb": "Pégalo y mira qué le falta para que la IA acierte.",
+      "guides": [
+        "como-escribir-prompts-efectivos"
+      ],
+      "guide": "como-escribir-prompts-efectivos",
+      "audit": {
+        "field": "prompt",
+        "parts": [
+          {
+            "label": "Contexto",
+            "hint": "quién eres o qué situación es",
+            "pattern": "\\b(soy|somos|trabajo|trabajamos|tengo|tenemos|estoy|estamos|contexto|mi (empresa|negocio|cliente|equipo|web|clase|proyecto|tienda|jef[ea]))\\b"
+          },
+          {
+            "label": "Para quién es",
+            "hint": "quién va a leerlo o usarlo",
+            "pattern": "\\b(dirigid[oa]|destinatari[oa]s?|p[uú]blico|para (mis?|un[oa]?s?|el|la|los|las|gente|personas|clientes|alumn\\w+|niñ\\w+|principiantes))\\b"
+          },
+          {
+            "label": "Forma",
+            "hint": "tabla, lista, pasos, correo…",
+            "pattern": "\\b(tabla|lista|puntos|viñetas|p[aá]rrafos?|esquema|correo|email|guion|pasos|columnas|titulares?|resumen)\\b"
+          },
+          {
+            "label": "Extensión",
+            "hint": "corto, media página, 200 palabras…",
+            "pattern": "\\b(\\d+\\s*(palabras|l[ií]neas|frases|p[aá]rrafos|minutos|caracteres|ideas|puntos|pasos|p[aá]ginas?)|breves?|cort[oa]s?|larg[oa]s?|detallad[oa]s?|p[aá]gina)\\b"
+          },
+          {
+            "label": "Tono",
+            "hint": "cercano, formal, sencillo…",
+            "pattern": "\\b(tono|formal|informal|cercan[oa]|profesional|divertid[oa]|sencill[oa]|seri[oa]|amable|usted)\\b"
+          },
+          {
+            "label": "Límites",
+            "hint": "qué no debe hacer",
+            "pattern": "\\b(no|sin|evita|nunca|solo|únicamente)\\b"
+          }
+        ]
+      },
+      "fields": [
+        {
+          "key": "prompt",
+          "label": "Tu prompt",
+          "type": "text",
+          "placeholder": "hazme un plan de marketing para mi tienda",
+          "hole": "pega aquí tu prompt",
+          "long": true
+        },
+        {
+          "key": "contexto",
+          "label": "Contexto (quién eres, qué situación)",
+          "type": "text",
+          "placeholder": "tienda de ropa infantil en Sevilla, sin presupuesto para anuncios"
+        },
+        {
+          "key": "publico",
+          "label": "¿Para quién es el resultado?",
+          "type": "text",
+          "placeholder": "la dueña, que no sabe de marketing"
+        },
+        {
+          "key": "formato",
+          "label": "¿Qué forma tiene que tener?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Sin indicar",
+              "value": ""
+            },
+            {
+              "label": "Lista",
+              "value": "una lista de puntos cortos"
+            },
+            {
+              "label": "Tabla",
+              "value": "una tabla"
+            },
+            {
+              "label": "Pasos",
+              "value": "pasos numerados"
+            },
+            {
+              "label": "Texto",
+              "value": "un texto con párrafos cortos"
+            }
+          ]
+        },
+        {
+          "key": "largo",
+          "label": "¿Cómo de largo?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Sin indicar",
+              "value": ""
+            },
+            {
+              "label": "Corto",
+              "value": "corto, lo imprescindible"
+            },
+            {
+              "label": "Media página",
+              "value": "media página"
+            },
+            {
+              "label": "Detallado",
+              "value": "detallado, con ejemplos"
+            }
+          ]
+        },
+        {
+          "key": "tono",
+          "label": "¿Qué tono?",
+          "type": "choice",
+          "default": 0,
+          "options": [
+            {
+              "label": "Sin indicar",
+              "value": ""
+            },
+            {
+              "label": "Cercano",
+              "value": "cercano"
+            },
+            {
+              "label": "Profesional",
+              "value": "profesional"
+            },
+            {
+              "label": "Muy sencillo",
+              "value": "muy sencillo, sin palabras técnicas"
+            }
+          ]
+        },
+        {
+          "key": "extras",
+          "label": "Además",
+          "type": "checks",
+          "options": [
+            {
+              "label": "Que pregunte antes",
+              "value": "Antes de empezar, hazme las preguntas que necesites para hacerlo bien.",
+              "on": true
+            },
+            {
+              "label": "Que no invente",
+              "value": "No inventes datos. Si no sabes algo, dilo.",
+              "on": true
+            },
+            {
+              "label": "Que revise",
+              "value": "Antes de darme el resultado, comprueba que cumple todo lo anterior.",
+              "on": false
+            }
+          ]
+        }
+      ],
+      "template": [
+        "{prompt}",
+        [
+          "Ten en cuenta:",
+          "- Contexto: {contexto}.",
+          "- Es para {publico}.",
+          "- Formato: {formato}.",
+          "- Extensión: {largo}.",
+          "- Tono {tono}.",
+          "{*extras}"
+        ]
+      ]
+    }
+  ]
+}

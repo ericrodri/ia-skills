@@ -30,6 +30,8 @@ const props = defineProps({
     neighbours: { type: Array, default: () => [] },
     // «Siguiente paso» bajo el prompt: { skills: [{slug, title}], guide: {url, title, excerpt} | null }
     nextStep: { type: Object, default: () => ({ skills: [], guide: null }) },
+    // Su caso en /generador-de-prompts (Blade: <a>): { url, text }
+    generator: { type: Object, default: null },
     // Nota con enlace de afiliado dentro de un paso: { slug, step, text, cta, href }
     toolTip: { type: Object, default: null },
     // Respuesta rápida, pasos y preguntas frecuentes de las fichas con más
@@ -518,12 +520,12 @@ function submitComment() {
 
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
             <!-- Breadcrumb -->
-            <div class="flex items-center gap-2 text-sm text-gray-400 dark:text-gray-500 mb-6">
+            <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-6">
                 <Link :href="route('skills.index')" class="hover:text-brand-600 transition-colors">Skills</Link>
                 <span>/</span>
                 <Link :href="route('professions.show', skill.profession.slug)" class="hover:text-brand-600 transition-colors">{{ skill.profession.name }}</Link>
                 <span>/</span>
-                <span class="text-gray-600 dark:text-gray-400 dark:text-gray-500 truncate">{{ skill.title }}</span>
+                <span class="text-gray-600 dark:text-gray-400 truncate">{{ skill.title }}</span>
             </div>
 
             <div class="lg:flex gap-10">
@@ -546,7 +548,7 @@ function submitComment() {
                         </span>
 
                         <span :class="difficultyClass[skill.difficulty]" class="badge">{{ difficultyLabel[skill.difficulty] }}</span>
-                        <span v-if="skill.estimated_minutes" class="badge bg-gray-50 dark:bg-gray-900 text-gray-500 dark:text-gray-400 dark:text-gray-500">⏱ {{ skill.estimated_minutes }} min</span>
+                        <span v-if="skill.estimated_minutes" class="badge bg-gray-50 dark:bg-gray-900 text-gray-500 dark:text-gray-400">⏱ {{ skill.estimated_minutes }} min</span>
                     </div>
 
                     <!-- Info box: diferencia Plugin vs Skill -->
@@ -590,7 +592,7 @@ function submitComment() {
                         </button>
                         </div>
                     </div>
-                    <p class="mt-3 text-gray-600 dark:text-gray-400 dark:text-gray-500 leading-relaxed">{{ skill.description }}</p>
+                    <p class="mt-3 text-gray-600 dark:text-gray-400 leading-relaxed">{{ skill.description }}</p>
 
                     <!-- Respuesta rápida: quien llega desde Google pregunta «cómo le
                          pido a ChatGPT que…»; aquí está la respuesta antes del prompt. -->
@@ -607,7 +609,7 @@ function submitComment() {
                                     <span v-if="toolTip && toolTip.step === i + 1" class="mt-2 block rounded-lg bg-gray-50 dark:bg-gray-900 px-3 py-2">
                                         {{ toolTip.text }}
                                         <a :href="toolTip.href" target="_blank" rel="sponsored noopener" @pointerdown="markPressed" @click="markPressed" class="font-semibold text-brand-600 dark:text-brand-400 hover:underline whitespace-nowrap">{{ toolTip.cta }} ↗</a>
-                                        <span class="block mt-1 text-xs text-gray-400 dark:text-gray-500">{{ affiliateDisclosure }}</span>
+                                        <span class="block mt-1 text-xs text-gray-500 dark:text-gray-400">{{ affiliateDisclosure }}</span>
                                     </span>
                                 </span>
                             </li>
@@ -615,7 +617,7 @@ function submitComment() {
                     </section>
 
                     <!-- Use case -->
-                    <div v-if="skill.use_case" class="mt-5 p-4 bg-brand-50 dark:bg-brand-900/20 rounded-xl border border-brand-100 dark:border-brand-800/50">
+                    <div v-if="skill.use_case && !extra?.answer" class="mt-5 p-4 bg-brand-50 dark:bg-brand-900/20 rounded-xl border border-brand-100 dark:border-brand-800/50">
                         <p class="text-xs font-semibold text-brand-700 dark:text-brand-400 uppercase tracking-wider mb-1">Caso de uso</p>
                         <p class="text-sm text-brand-800 dark:text-brand-200">{{ skill.use_case }}</p>
                     </div>
@@ -683,7 +685,7 @@ function submitComment() {
                                         v-click-outside="() => showAIMenu = false"
                                         class="absolute top-full right-0 mt-1.5 w-52 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg z-20 py-1 overflow-hidden"
                                     >
-                                        <p class="px-3 py-1.5 text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Otras IA</p>
+                                        <p class="px-3 py-1.5 text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Otras IA</p>
                                         <button
                                             v-for="t in otherTools"
                                             :key="t.id"
@@ -727,7 +729,8 @@ function submitComment() {
                             <p v-if="!showFields && prefilledCount && filledCount" class="px-4 pb-2.5 -mt-1 text-xs text-amber-700 dark:text-amber-400">
                                 ¿No son para esta vez? <button type="button" @click="clearFields" class="font-medium underline hover:no-underline">Quitar mis datos de este prompt</button>
                             </p>
-                            <div v-else class="p-4">
+                            <!-- v-if propio: con v-else dependía del aviso de arriba y salía siempre abierto (13 al 25-12-2026). -->
+                            <div v-if="showFields" class="p-4">
                                 <div class="flex items-center justify-between gap-3 mb-3">
                                     <p class="text-sm font-semibold text-amber-900 dark:text-amber-200">
                                         Tus datos <span class="font-normal text-amber-700 dark:text-amber-400">· {{ filledCount }} de {{ fields.length }}</span>
@@ -779,6 +782,16 @@ function submitComment() {
                                 </p>
                             </div>
                         </div>
+                        <!-- Blade: <a>, no <Link> -->
+                        <a
+                            v-if="generator"
+                            :href="generator.url"
+                            @click="track('generador')"
+                            class="mb-3 flex items-center justify-between gap-3 rounded-xl border border-brand-200 dark:border-brand-700/60 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:border-brand-400 dark:hover:border-brand-500 transition-colors"
+                        >
+                            <span>{{ generator.text }}</span>
+                            <span class="shrink-0 font-semibold text-brand-700 dark:text-brand-300">Crear mi prompt →</span>
+                        </a>
                         <div class="relative">
                             <button
                                 type="button"
@@ -816,7 +829,7 @@ function submitComment() {
                             @click="track('siguiente')"
                             class="mt-3 block rounded-lg bg-gray-50 dark:bg-gray-900 px-3 py-2.5 hover:bg-brand-50 dark:hover:bg-brand-900/20 transition-colors"
                         >
-                            <span class="block text-xs text-gray-400 dark:text-gray-500">Guía</span>
+                            <span class="block text-xs text-gray-500 dark:text-gray-400">Guía</span>
                             <span class="block text-sm font-medium text-gray-800 dark:text-gray-200">{{ nextStep.guide.title }}</span>
                         </a>
                     </section>
@@ -898,7 +911,7 @@ function submitComment() {
                         <summary class="cursor-pointer list-none flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
                             <span class="text-xs transition-transform group-open:rotate-90" aria-hidden="true">▶</span>
                             Historial de versiones
-                            <span class="text-xs font-normal text-gray-400 dark:text-gray-500">({{ versions.length }} versiones · actual v{{ skill.version }})</span>
+                            <span class="text-xs font-normal text-gray-500 dark:text-gray-400">({{ versions.length }} versiones · actual v{{ skill.version }})</span>
                         </summary>
                         <ol class="mt-4 space-y-3 border-l-2 border-gray-100 dark:border-gray-800 pl-4">
                             <li v-for="v in versions" :key="v.id" class="text-sm">
@@ -916,7 +929,7 @@ function submitComment() {
                                         class="text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline"
                                     >{{ v.version === 1 ? 'Ver contenido' : 'Ver cambios' }}</button>
                                 </div>
-                                <p class="mt-0.5 text-xs text-gray-400 dark:text-gray-500">
+                                <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
                                     {{ v.editor?.name ?? 'Autor desconocido' }} ·
                                     {{ new Date(v.created_at).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) }}
                                 </p>
@@ -939,7 +952,7 @@ function submitComment() {
                                 <template v-else>{{ skill.author.name }}</template>
                                 <span v-if="skill.author.is_verified_expert" class="ml-1 text-brand-500 text-xs" title="Experto verificado">✓ Experto</span>
                             </p>
-                            <p class="text-xs text-gray-400 dark:text-gray-500">{{ skill.author.reputation }} puntos de reputación</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">{{ skill.author.reputation }} puntos de reputación</p>
                         </div>
                     </div>
 
@@ -959,7 +972,7 @@ function submitComment() {
                                 <li v-for="g in guides" :key="g.url">
                                     <!-- Guías = Blade: <a>, no <Link> -->
                                     <a :href="g.url" class="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">{{ g.title }}</a>
-                                    <p class="text-xs text-gray-400 dark:text-gray-500 line-clamp-2 mt-0.5">{{ g.excerpt }}</p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 mt-0.5">{{ g.excerpt }}</p>
                                 </li>
                             </ul>
                         </div>
@@ -979,25 +992,25 @@ function submitComment() {
                             />
                             <button @click="submitComment" class="mt-2 btn-primary text-sm">Publicar comentario</button>
                         </div>
-                        <div v-else class="mb-8 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                        <div v-else class="mb-8 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl text-sm text-gray-500 dark:text-gray-400">
                             <Link :href="route('login')" class="text-brand-600 font-medium hover:underline">Inicia sesión</Link> para comentar.
                         </div>
 
                         <div class="space-y-5">
                             <div v-for="comment in skill.comments" :key="comment.id" class="flex gap-3">
-                                <div class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-900 text-gray-600 dark:text-gray-400 dark:text-gray-500 font-semibold flex items-center justify-center text-xs shrink-0 mt-0.5">
+                                <div class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-900 text-gray-600 dark:text-gray-400 font-semibold flex items-center justify-center text-xs shrink-0 mt-0.5">
                                     {{ comment.user.name.charAt(0).toUpperCase() }}
                                 </div>
                                 <div class="flex-1">
                                     <div class="flex items-center gap-2 mb-1">
                                         <span class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ comment.user.name }}</span>
-                                        <span class="text-xs text-gray-400 dark:text-gray-500">{{ new Date(comment.created_at).toLocaleDateString('es-ES') }}</span>
+                                        <span class="text-xs text-gray-500 dark:text-gray-400">{{ new Date(comment.created_at).toLocaleDateString('es-ES') }}</span>
                                     </div>
                                     <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{{ comment.content }}</p>
                                     <!-- Replies -->
                                     <div v-if="comment.replies?.length" class="mt-3 pl-4 border-l-2 border-gray-100 dark:border-gray-800 space-y-3">
                                         <div v-for="reply in comment.replies" :key="reply.id" class="flex gap-2">
-                                            <div class="w-6 h-6 rounded-full bg-gray-100 dark:bg-gray-900 text-gray-600 dark:text-gray-400 dark:text-gray-500 font-semibold flex items-center justify-center text-xs shrink-0">
+                                            <div class="w-6 h-6 rounded-full bg-gray-100 dark:bg-gray-900 text-gray-600 dark:text-gray-400 font-semibold flex items-center justify-center text-xs shrink-0">
                                                 {{ reply.user.name.charAt(0).toUpperCase() }}
                                             </div>
                                             <div>
@@ -1013,45 +1026,52 @@ function submitComment() {
                 </article>
 
                 <!-- Sidebar actions -->
-                <aside class="lg:w-48 shrink-0 mt-8 lg:mt-0">
+                <aside class="lg:w-52 shrink-0 mt-8 lg:mt-0">
                     <div class="sticky top-20 flex flex-col gap-3">
-                        <template v-if="!isPrivate">
-                        <!-- Vote -->
-                        <div class="flex lg:flex-col items-center gap-2 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
-                            <button
-                                @click="vote(1)"
-                                aria-label="Me ha servido"
-                                :class="['w-10 h-10 rounded-lg flex items-center justify-center transition-colors', currentVote === 1 ? 'bg-brand-600 text-white' : 'bg-gray-50 dark:bg-gray-900 text-gray-500 dark:text-gray-400 dark:text-gray-500 hover:bg-brand-50 hover:text-brand-600']"
-                            >
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 17a.75.75 0 01-.75-.75V5.612L5.29 9.77a.75.75 0 01-1.08-1.04l5.25-5.5a.75.75 0 011.08 0l5.25 5.5a.75.75 0 11-1.08 1.04l-3.96-4.158V16.25A.75.75 0 0110 17z" clip-rule="evenodd"/></svg>
-                            </button>
-                            <span v-if="voteScore !== 0" class="text-xl font-bold text-gray-900 dark:text-gray-100 lg:text-2xl">{{ voteScore }}</span>
-                            <span v-else class="text-xs text-center text-gray-500 dark:text-gray-400">¿Te ha servido?</span>
-                            <button
-                                @click="vote(-1)"
-                                aria-label="No me ha servido"
-                                :class="['w-10 h-10 rounded-lg flex items-center justify-center transition-colors', currentVote === -1 ? 'bg-red-500 text-white' : 'bg-gray-50 dark:bg-gray-900 text-gray-500 dark:text-gray-400 dark:text-gray-500 hover:bg-red-50 hover:text-red-500']"
-                            >
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 3a.75.75 0 01.75.75v10.638l3.96-4.158a.75.75 0 111.08 1.04l-5.25 5.5a.75.75 0 01-1.08 0l-5.25-5.5a.75.75 0 111.08-1.04l3.96 4.158V3.75A.75.75 0 0110 3z" clip-rule="evenodd"/></svg>
-                            </button>
+                        <!-- Lo que casi todos vienen a hacer, a mano sin bajar hasta el
+                             prompt. En el móvil ya lo hace la barra fija. -->
+                        <div v-if="isPromptFicha" class="hidden lg:flex flex-col gap-2">
+                            <button type="button" @click="copyPrompt" class="btn-primary justify-center py-2.5">{{ copied ? '¡Copiado!' : 'Copiar prompt' }}</button>
+                            <button type="button" @click="openIn(primaryTool.id)" class="btn-secondary justify-center py-2.5">Abrir en {{ primaryTool.name }}</button>
                         </div>
 
+                        <template v-if="!isPrivate">
                         <!-- Save -->
                         <button
                             @click="toggleSave"
-                            :class="['w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors', saved ? 'bg-brand-50 border-brand-300 text-brand-700' : 'border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 dark:text-gray-500 hover:border-brand-300 hover:bg-brand-50']"
+                            :class="['w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border transition-colors', saved ? 'bg-brand-50 border-brand-300 text-brand-700' : 'border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-brand-300 hover:bg-brand-50']"
                         >
                             <svg class="w-4 h-4" viewBox="0 0 20 20" :fill="saved ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linejoin="round" d="M5 3.5h10a.5.5 0 0 1 .5.5v12.8a.3.3 0 0 1-.48.24L10 13.5l-5.02 3.54a.3.3 0 0 1-.48-.24V4a.5.5 0 0 1 .5-.5z"/></svg>
                             {{ saved ? 'Guardada' : 'Guardar' }}
                         </button>
+
+                        <!-- Vote -->
+                        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-700">
+                            <button
+                                @click="vote(1)"
+                                aria-label="Me ha servido"
+                                :class="['order-1 w-9 h-9 rounded-lg flex items-center justify-center transition-colors', currentVote === 1 ? 'bg-brand-600 text-white' : 'bg-gray-50 dark:bg-gray-900 text-gray-500 dark:text-gray-400 hover:bg-brand-50 hover:text-brand-600']"
+                            >
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 17a.75.75 0 01-.75-.75V5.612L5.29 9.77a.75.75 0 01-1.08-1.04l5.25-5.5a.75.75 0 011.08 0l5.25 5.5a.75.75 0 11-1.08 1.04l-3.96-4.158V16.25A.75.75 0 0110 17z" clip-rule="evenodd"/></svg>
+                            </button>
+                            <span v-if="voteScore !== 0" class="flex-1 text-base font-semibold text-gray-900 dark:text-gray-100">{{ voteScore }}</span>
+                            <span v-else class="text-sm text-gray-600 dark:text-gray-300 flex-1">¿Te ha servido?</span>
+                            <button
+                                @click="vote(-1)"
+                                aria-label="No me ha servido"
+                                :class="['order-1 w-9 h-9 rounded-lg flex items-center justify-center transition-colors', currentVote === -1 ? 'bg-red-500 text-white' : 'bg-gray-50 dark:bg-gray-900 text-gray-500 dark:text-gray-400 hover:bg-red-50 hover:text-red-500']"
+                            >
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 3a.75.75 0 01.75.75v10.638l3.96-4.158a.75.75 0 111.08 1.04l-5.25 5.5a.75.75 0 01-1.08 0l-5.25-5.5a.75.75 0 111.08-1.04l3.96 4.158V3.75A.75.75 0 0110 3z" clip-rule="evenodd"/></svg>
+                            </button>
+                        </div>
                         </template>
 
-                        <!-- Stats -->
-                        <div class="p-4 rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 space-y-2 text-sm">
-                            <div v-if="savesCount > 0" class="flex justify-between text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                        <!-- Stats: una «v1» sola no dice nada -->
+                        <div v-if="savesCount > 0 || skill.version > 1" class="p-4 rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 space-y-2 text-sm">
+                            <div v-if="savesCount > 0" class="flex justify-between text-gray-500 dark:text-gray-400">
                                 <span>Guardadas</span><span class="font-medium text-gray-700 dark:text-gray-300">{{ savesCount }}</span>
                             </div>
-                            <div class="flex justify-between text-gray-500 dark:text-gray-400 dark:text-gray-500">
+                            <div class="flex justify-between text-gray-500 dark:text-gray-400">
                                 <span>Versión</span><span class="font-medium text-gray-700 dark:text-gray-300">v{{ skill.version }}</span>
                             </div>
                         </div>
@@ -1114,7 +1134,7 @@ function submitComment() {
                     @click="track('vuelta_clic')"
                     class="mt-2 block rounded-lg bg-gray-50 dark:bg-gray-800/60 px-3 py-2.5 hover:bg-brand-50 dark:hover:bg-brand-900/20"
                 >
-                    <span class="block text-xs text-gray-400 dark:text-gray-500">Guía</span>
+                    <span class="block text-xs text-gray-500 dark:text-gray-400">Guía</span>
                     <span class="block text-sm font-medium text-gray-800 dark:text-gray-200">{{ nextStep.guide.title }}</span>
                 </a>
             </div>

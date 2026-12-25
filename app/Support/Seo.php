@@ -159,6 +159,7 @@ class Seo
             'name' => self::SITE_NAME,
             'alternateName' => ['IA Skills', 'iaskills'],
             'url' => url('/'),
+            'publishingPrinciples' => route('about'),
             'logo' => [
                 '@type' => 'ImageObject',
                 'url' => url('/favicon.svg'),

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Support\Guides;
+use App\Support\PromptGenerator;
 use App\Support\RelatedContent;
 use App\Support\Seo;
 use App\Support\SiteData;
@@ -106,6 +107,7 @@ class GuideController extends Controller
             'guide' => $guide,
             'related' => Guides::related($guide),
             'relatedSkills' => RelatedContent::skillsForGuide($slug),
+            'generator' => PromptGenerator::forGuide($slug),
             'skillsCount' => SiteData::skillsCountLabel(),
             'footerProfessions' => SiteData::professions(),
         ]);

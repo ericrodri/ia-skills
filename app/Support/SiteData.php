@@ -40,7 +40,9 @@ class SiteData
         // /mcp (usar ia-skills dentro de Claude) no va aquí: con sesión iniciada
         // no cabía y descolocaba la cabecera. Se enlaza desde «Cómo funciona»,
         // el menú de la cuenta, /guardadas y el pie.
-        ['label' => 'Cómo funciona', 'route' => 'how-it-works',      'inertia' => true,  'active' => 'how-it-works'],
+        // «Generador» sustituyó a «Cómo funciona» (25-12-2026), de lo menos
+        // visitado de la cabecera; sigue en la portada y en el pie.
+        ['label' => 'Generador',     'route' => 'prompt-generator',  'inertia' => false, 'active' => 'prompt-generator'],
         ['label' => 'Guardadas',     'route' => 'skills.saved',      'inertia' => true,  'active' => 'skills.saved'],
     ];
 

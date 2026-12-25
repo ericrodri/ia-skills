@@ -113,7 +113,7 @@ function clearAll() {
             <div class="mb-8">
                 <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4">Explorar skills de IA</h1>
                 <div class="relative">
-                    <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                     </svg>
                     <input
@@ -142,7 +142,7 @@ function clearAll() {
                     <div class="space-y-6 sticky top-20">
                         <!-- Sort -->
                         <div>
-                            <button @click="showOrdenar = !showOrdenar" class="flex items-center justify-between w-full text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                            <button @click="showOrdenar = !showOrdenar" class="flex items-center justify-between w-full text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
                                 <span>Ordenar</span>
                                 <svg :class="['w-3.5 h-3.5 transition-transform duration-200', showOrdenar ? 'rotate-180' : '']" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                             </button>
@@ -158,7 +158,7 @@ function clearAll() {
 
                         <!-- Profession -->
                         <div>
-                            <button @click="showProfesion = !showProfesion" class="flex items-center justify-between w-full text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                            <button @click="showProfesion = !showProfesion" class="flex items-center justify-between w-full text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
                                 <span>Profesión</span>
                                 <svg :class="['w-3.5 h-3.5 transition-transform duration-200', showProfesion ? 'rotate-180' : '']" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                             </button>
@@ -170,7 +170,7 @@ function clearAll() {
 
                         <!-- Type -->
                         <div>
-                            <button @click="showTipo = !showTipo" class="flex items-center justify-between w-full text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                            <button @click="showTipo = !showTipo" class="flex items-center justify-between w-full text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
                                 <span>Tipo</span>
                                 <svg :class="['w-3.5 h-3.5 transition-transform duration-200', showTipo ? 'rotate-180' : '']" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                             </button>
@@ -185,7 +185,7 @@ function clearAll() {
 
                         <!-- Tool (collapsed by default) -->
                         <div>
-                            <button @click="showHerramienta = !showHerramienta" class="flex items-center justify-between w-full text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                            <button @click="showHerramienta = !showHerramienta" class="flex items-center justify-between w-full text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
                                 <span>Herramienta</span>
                                 <svg :class="['w-3.5 h-3.5 transition-transform duration-200', showHerramienta ? 'rotate-180' : '']" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                             </button>
@@ -197,7 +197,7 @@ function clearAll() {
 
                         <!-- Difficulty (collapsed by default) -->
                         <div>
-                            <button @click="showDificultad = !showDificultad" class="flex items-center justify-between w-full text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                            <button @click="showDificultad = !showDificultad" class="flex items-center justify-between w-full text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
                                 <span>Dificultad</span>
                                 <svg :class="['w-3.5 h-3.5 transition-transform duration-200', showDificultad ? 'rotate-180' : '']" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                             </button>
@@ -211,7 +211,7 @@ function clearAll() {
                 <!-- Results -->
                 <div class="flex-1 min-w-0">
                     <div class="flex items-center justify-between mb-4">
-                        <p class="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-500">{{ skills.total }} skills encontradas</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">{{ skills.total }} skills encontradas</p>
                         <Link :href="route('skills.create')" class="btn-primary text-xs">+ Compartir skill</Link>
                     </div>
 
@@ -246,7 +246,7 @@ function clearAll() {
                             <SkillCard v-for="skill in suggestions" :key="skill.id" :skill="skill" />
                         </div>
                     </div>
-                    <div v-else class="text-center py-20 text-gray-400 dark:text-gray-500">
+                    <div v-else class="text-center py-20 text-gray-500 dark:text-gray-400">
                         <p class="text-lg">No hay skills con esos filtros.</p>
                         <button @click="clearAll" class="mt-4 text-sm text-brand-600 hover:underline">
                             Limpiar filtros
@@ -261,7 +261,7 @@ function clearAll() {
                             :href="link.url || '#'"
                             :class="[
                                 'px-3 py-1.5 rounded-lg text-sm border transition-colors',
-                                link.active ? 'bg-brand-600 text-white border-brand-600' : 'border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 dark:text-gray-500 hover:border-brand-300',
+                                link.active ? 'bg-brand-600 text-white border-brand-600' : 'border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-brand-300',
                                 !link.url ? 'opacity-40 pointer-events-none' : ''
                             ]"
                             v-html="link.label"

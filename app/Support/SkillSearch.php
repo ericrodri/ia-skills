@@ -125,6 +125,9 @@ class SkillSearch
         'fronted' => ['frontend'],
         // «front desing» no encontraba nada (24-12-2026).
         'front' => ['frontend'],
+        // «class» y «teacher» no encontraban nada (25-12-2026).
+        'class' => ['clase', 'aula'],
+        'teacher' => ['profesor', 'docente'],
         'desing' => ['design', 'diseno'],
         'desgin' => ['design', 'diseno'],
         // «sfx» y «casación vinculante…» (14-12-2026): las fichas dicen

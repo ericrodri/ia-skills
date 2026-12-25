@@ -18,7 +18,7 @@ defineProps({
 
     <AppLayout>
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
-            <nav class="flex items-center gap-2 text-sm text-gray-400 dark:text-gray-500 mb-6" aria-label="Migas de pan">
+            <nav class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-6" aria-label="Migas de pan">
                 <Link :href="route('tools.index')" class="hover:text-brand-600">Herramientas</Link>
                 <span>/</span>
                 <span class="text-gray-600 dark:text-gray-400 truncate">{{ tool.name }}</span>

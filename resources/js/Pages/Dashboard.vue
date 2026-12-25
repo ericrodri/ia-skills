@@ -74,7 +74,7 @@ const formatNumber = (n) => new Intl.NumberFormat('es-ES').format(n ?? 0)
                     <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
                         <h2 class="font-semibold text-gray-900 dark:text-gray-100">
                             Solo para ti
-                            <span class="ml-2 text-xs font-normal text-gray-400 dark:text-gray-500">skills privadas: solo tú y quien tenga su enlace</span>
+                            <span class="ml-2 text-xs font-normal text-gray-500 dark:text-gray-400">skills privadas: solo tú y quien tenga su enlace</span>
                         </h2>
                         <div v-if="private.length" class="flex items-center gap-4">
                             <a :href="route('profile.edit') + '#conector'" class="text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline">Úsalas desde Claude</a>
@@ -92,7 +92,7 @@ const formatNumber = (n) => new Intl.NumberFormat('es-ES').format(n ?? 0)
                         <li v-for="skill in private" :key="skill.id" class="p-4 flex items-start justify-between gap-4">
                             <div class="min-w-0">
                                 <Link :href="route('skills.show', skill.slug)" class="font-medium text-gray-900 dark:text-gray-100 hover:text-brand-600 dark:hover:text-brand-400 line-clamp-2">{{ skill.title }}</Link>
-                                <p class="mt-0.5 text-xs text-gray-400 dark:text-gray-500">
+                                <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
                                     <span v-if="skill.profession">{{ skill.profession.name }} · </span>v{{ skill.version }}
                                 </p>
                             </div>
@@ -110,7 +110,7 @@ const formatNumber = (n) => new Intl.NumberFormat('es-ES').format(n ?? 0)
 
                     <div v-if="!skills.length" class="rounded-xl border border-dashed border-gray-300 dark:border-gray-700 p-8 text-center">
                         <p class="text-gray-600 dark:text-gray-400">Todavía no has compartido ninguna skill.</p>
-                        <p class="mt-1 text-sm text-gray-400 dark:text-gray-500">¿Tienes un prompt que te ahorra tiempo cada semana? Es justo lo que buscamos.</p>
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">¿Tienes un prompt que te ahorra tiempo cada semana? Es justo lo que buscamos.</p>
                         <Link :href="route('skills.create')" class="mt-4 inline-flex btn-primary text-sm">Compartir mi primera skill</Link>
                     </div>
 
@@ -118,8 +118,8 @@ const formatNumber = (n) => new Intl.NumberFormat('es-ES').format(n ?? 0)
                         <li v-for="skill in skills" :key="skill.id" class="p-4">
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="text-[11px] font-medium px-2 py-0.5 rounded-md border" :class="statusClass[skill.status]">{{ statusLabel[skill.status] }}</span>
-                                <span v-if="skill.profession" class="text-xs text-gray-400 dark:text-gray-500">{{ skill.profession.name }}</span>
-                                <span class="text-xs text-gray-400 dark:text-gray-500">· v{{ skill.version }} · {{ formatDate(skill.created_at) }}</span>
+                                <span v-if="skill.profession" class="text-xs text-gray-500 dark:text-gray-400">{{ skill.profession.name }}</span>
+                                <span class="text-xs text-gray-500 dark:text-gray-400">· v{{ skill.version }} · {{ formatDate(skill.created_at) }}</span>
                             </div>
                             <div class="mt-1.5 flex items-start justify-between gap-4">
                                 <Link :href="route('skills.show', skill.slug)" class="font-medium text-gray-900 dark:text-gray-100 hover:text-brand-600 dark:hover:text-brand-400 line-clamp-2">{{ skill.title }}</Link>
@@ -145,11 +145,11 @@ const formatNumber = (n) => new Intl.NumberFormat('es-ES').format(n ?? 0)
                     <!-- Comentarios recibidos -->
                     <section>
                         <h2 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Últimos comentarios</h2>
-                        <p v-if="!recentComments.length" class="text-sm text-gray-400 dark:text-gray-500">Cuando alguien comente tus skills, lo verás aquí.</p>
+                        <p v-if="!recentComments.length" class="text-sm text-gray-500 dark:text-gray-400">Cuando alguien comente tus skills, lo verás aquí.</p>
                         <ul v-else class="space-y-4">
                             <li v-for="c in recentComments" :key="c.id" class="text-sm">
                                 <p class="text-gray-700 dark:text-gray-300 line-clamp-3">«{{ c.content }}»</p>
-                                <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">
+                                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                                     {{ c.user?.name }} en
                                     <Link :href="route('skills.show', c.skill.slug) + '#comentarios'" class="text-brand-600 dark:text-brand-400 hover:underline">{{ c.skill.title }}</Link>
                                 </p>

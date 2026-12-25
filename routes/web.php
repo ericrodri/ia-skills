@@ -22,6 +22,7 @@ use App\Http\Controllers\ProfessionController;
 use App\Http\Controllers\ProfessionPackController;
 use App\Http\Controllers\ThemePackController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PromptGeneratorController;
 use App\Http\Controllers\RankingController;
 use App\Http\Controllers\SavedSkillController;
 use App\Http\Controllers\MyDataController;
@@ -83,6 +84,9 @@ Route::get('/colecciones/{slug}', [CollectionController::class, 'show'])->where(
 Route::get('/herramientas', [ToolController::class, 'index'])->name('tools.index');
 Route::get('/herramientas/{slug}', [ToolController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('tools.show');
 
+// Generador de prompts (App\Support\PromptGenerator)
+Route::get('/generador-de-prompts', PromptGeneratorController::class)->name('prompt-generator');
+
 // Ranking y perfiles públicos de autor
 Route::get('/ranking', [RankingController::class, 'index'])->name('rankings.index');
 Route::get('/autores/{user:username}', [AuthorController::class, 'show'])->name('authors.show');
@@ -110,6 +114,7 @@ Route::get('/guias/{slug}', [GuideController::class, 'show'])->name('guides.show
 // Skills
 Route::get('/skills', [SkillController::class, 'index'])->name('skills.index');
 Route::get('/como-funciona', [PageController::class, 'howItWorks'])->name('how-it-works');
+Route::get('/acerca-de', [PageController::class, 'about'])->name('about');
 Route::get('/mcp', McpController::class)->name('mcp');
 Route::get('/privacidad', [LegalController::class, 'privacy'])->name('legal.privacy');
 

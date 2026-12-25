@@ -91,7 +91,7 @@ const difficultyLabel = { beginner: 'Principiante', intermediate: 'Intermedio', 
                     <div class="flex items-start justify-between gap-4">
                         <div class="flex-1 min-w-0">
                             <!-- Meta -->
-                            <div class="flex flex-wrap items-center gap-2 text-xs text-gray-400 dark:text-gray-500 mb-2">
+                            <div class="flex flex-wrap items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2">
                                 <span class="font-medium text-brand-600 dark:text-brand-400">{{ skill.profession.name }}</span>
                                 <span>·</span>
                                 <span>{{ skill.tool_name }}</span>
@@ -146,7 +146,7 @@ const difficultyLabel = { beginner: 'Principiante', intermediate: 'Intermedio', 
             </div>
 
             <!-- Empty state -->
-            <div v-else class="text-center py-20 text-gray-400 dark:text-gray-500">
+            <div v-else class="text-center py-20 text-gray-500 dark:text-gray-400">
                 <p class="text-4xl mb-3">{{ filters.status === 'draft' ? '🎉' : '📭' }}</p>
                 <p class="text-lg font-medium">
                     {{ filters.status === 'draft' ? 'No hay skills pendientes de revisión.' : 'No hay skills en este estado.' }}

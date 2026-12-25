@@ -73,6 +73,22 @@ guardados (26 reales) puestos por los seeders, y ordenaba el catálogo con ellos
 - Los valores antiguos están en la tabla `skill_seeded_counters`, por si hay
   que deshacer la migración.
 
+## Generador de prompts (`/generador-de-prompts`)
+
+Los casos viven en `resources/data/prompt-generator.json` (campos, plantilla,
+ficha y guías relacionadas). De ahí salen la página, la muestra de la portada
+(`HomeController::HERO_CASES`), el enlace de las fichas y el de las guías.
+
+- El prompt se monta en dos sitios con la misma lógica:
+  `App\Support\PromptGenerator` (HTML para buscadores) y
+  `resources/js/utils/promptGenerator.js` (al cambiar opciones).
+  `PromptGeneratorTest` compara los dos con todos los casos: necesita Node.
+- Lo que escribe la gente no sale del navegador; solo se cuenta el caso y el
+  botón (`prompt_generator_uses`). Lo dicen la página y la política de
+  privacidad: si cambia, hay que cambiar las dos.
+- `/acerca-de` solo afirma lo que se puede comprobar en el código. Si cambia el
+  orden del catálogo o de qué vive la web, cámbialo también ahí.
+
 ## Skills nuevas y correcciones: `database/imports/`
 
 El deploy importa cada `database/imports/*.json` con `php artisan skills:import`

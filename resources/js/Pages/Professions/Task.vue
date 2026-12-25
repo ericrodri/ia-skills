@@ -22,7 +22,7 @@ defineProps({
     <AppLayout>
         <div class="bg-gradient-to-b from-brand-50 to-white dark:from-gray-800 dark:to-gray-900 border-b border-gray-100 dark:border-gray-800">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-                <nav class="flex flex-wrap items-center gap-2 text-sm text-gray-400 dark:text-gray-500 mb-4" aria-label="Migas de pan">
+                <nav class="flex flex-wrap items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-4" aria-label="Migas de pan">
                     <Link :href="route('professions.index')" class="hover:text-brand-600">Profesiones</Link>
                     <span>/</span>
                     <Link :href="route('professions.show', profession.slug)" class="hover:text-brand-600">{{ profession.name }}</Link>

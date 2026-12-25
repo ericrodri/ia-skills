@@ -22,6 +22,6 @@ defineProps({
             </div>
             <a :href="tool.href" target="_blank" rel="sponsored noopener" @pointerdown="markPressed" @click="markPressed" class="btn-secondary shrink-0 justify-center">{{ tool.cta }} ↗</a>
         </div>
-        <p class="mt-4 text-xs text-gray-400 dark:text-gray-500">{{ disclosure }}</p>
+        <p class="mt-4 text-xs text-gray-500 dark:text-gray-400">{{ disclosure }}</p>
     </section>
 </template>

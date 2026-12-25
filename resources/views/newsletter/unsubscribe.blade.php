@@ -26,7 +26,7 @@
                 @csrf
                 <button type="submit" class="btn-primary">Sí, darme de baja</button>
             </form>
-            <p class="mt-4 text-sm text-gray-400 dark:text-gray-500">
+            <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
                 <a href="{{ route('home') }}" class="underline hover:text-brand-600">No, quiero seguir recibiéndolo</a>
             </p>
         @endif

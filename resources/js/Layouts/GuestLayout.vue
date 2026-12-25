@@ -19,7 +19,7 @@ import { Link } from '@inertiajs/vue3'
         </div>
 
         <!-- Back to home -->
-        <p class="mt-6 text-sm text-gray-400 dark:text-gray-500">
+        <p class="mt-6 text-sm text-gray-500 dark:text-gray-400">
             <Link :href="route('home')" class="hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
                 ← Volver al inicio
             </Link>

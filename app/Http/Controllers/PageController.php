@@ -4,11 +4,40 @@ namespace App\Http\Controllers;
 
 use App\Support\Seo;
 use App\Support\SiteData;
+use Illuminate\Contracts\View\View;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class PageController extends Controller
 {
+    /** /acerca-de: Blade puro, como las guías. */
+    public function about(): View
+    {
+        Seo::share([
+            'title' => 'Acerca de ia-skills: qué es y cómo funciona la web',
+            'description' => 'Qué es ia-skills, cómo se ordenan los prompts, de qué vive la web y cómo avisar de un error. Prompts y guías de IA en español, gratis y sin cuenta.',
+            'canonical' => route('about'),
+            'schema' => [
+                Seo::organization(),
+                Seo::breadcrumbs(['Inicio' => route('home'), 'Acerca de' => route('about')]),
+                [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'AboutPage',
+                    'url' => route('about'),
+                    'name' => 'Acerca de ia-skills',
+                    'inLanguage' => 'es',
+                    'mainEntity' => ['@id' => url('/').'#organization'],
+                ],
+            ],
+        ]);
+
+        return view('about', [
+            'skillsCount' => SiteData::skillsCountLabel(),
+            'email' => config('legal.email'),
+            'footerProfessions' => SiteData::professions(),
+        ]);
+    }
+
     public function howItWorks(): Response
     {
         $count = SiteData::skillsCountLabel();

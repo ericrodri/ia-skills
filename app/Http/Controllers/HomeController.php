@@ -6,6 +6,7 @@ use App\Models\Profession;
 use App\Models\Skill;
 use App\Support\Collections;
 use App\Support\Guides;
+use App\Support\PromptGenerator;
 use App\Support\Seo;
 use App\Support\SiteData;
 use App\Support\ToolPages;
@@ -29,6 +30,24 @@ class HomeController extends Controller
         'Una skill de IA es un procedimiento reutilizable que le explica a un asistente como Claude, ChatGPT o Gemini cómo hacer una tarea concreta de tu trabajo: qué contexto necesita, qué pasos seguir y qué formato debe tener el resultado. Un prompt resuelve una petición; una skill convierte esa petición en un método que puedes repetir cada semana con el mismo nivel de calidad.',
         'En ia-skills reunimos skills y prompts para marketing, desarrollo, diseño, ventas, RRHH, finanzas o legal. Los que más se usan salen primero. Puedes copiarlos gratis y sin registro, o descargarlos como SKILL.md para usarlos en Claude Code.',
     ];
+
+    /**
+     * Casos del generador que enseña la cabecera de la portada, con su
+     * `example` (resources/data/prompt-generator.json).
+     */
+    private const HERO_CASES = [
+        'mejorar-calidad' => 'Mejorar una foto',
+        'sin-cambiar-la-cara' => 'Cambiar el fondo',
+        'crear-imagen' => 'Crear una imagen',
+        'correo' => 'Escribir un correo',
+        'resumir' => 'Resumir un texto',
+        'formula-de-excel' => 'Fórmula de Excel',
+    ];
+
+    private static function lead(string $count): string
+    {
+        return 'Más de '.ltrim($count, '+').' prompts gratis para ChatGPT, Claude y Gemini, ordenados por profesión. Búscalo, cópialo y úsalo, sin registrarte.';
+    }
 
     /**
      * Guías de temporada que la portada enlaza solo dentro de su ventana
@@ -94,9 +113,9 @@ class HomeController extends Controller
             'description' => "IA Skills: {$count} skills de IA y prompts gratis para tu profesión. Instálalos en Claude Code o úsalos en ChatGPT y Gemini, sin registrarte.",
             'canonical' => route('home'),
             'fallback' => [
-                'heading' => 'Skills de IA y prompts que usan los mejores profesionales',
+                'heading' => 'Skills de IA y prompts en español, listos para usar',
                 'paragraphs' => [
-                    'Skills, workflows y prompts de IA organizados por profesión, listos para copiar o instalar en Claude Code.',
+                    self::lead($count),
                     ...self::WHAT_IS_A_SKILL,
                 ],
                 // toBase(): merge() de una colección Eloquent espera modelos y
@@ -109,6 +128,7 @@ class HomeController extends Controller
                     ])
                 )->merge([
                     'Qué es una skill de IA y en qué se diferencia de un prompt' => route('guides.show', ['slug' => 'que-es-un-skill-de-ia']),
+                    'Generador de prompts' => route('prompt-generator'),
                     'Qué son los skills de Claude Code' => route('guides.show', ['slug' => 'que-son-los-skills-de-claude-code']),
                     'Prompts de IA por profesión' => route('guides.show', ['slug' => 'prompts-de-ia-por-profesion']),
                 ])->merge(
@@ -141,7 +161,7 @@ class HomeController extends Controller
                 [
                     '@context' => 'https://schema.org',
                     '@type' => 'ItemList',
-                    'name' => 'Skills de IA mejor valoradas',
+                    'name' => 'Skills de IA más usadas',
                     'itemListOrder' => 'https://schema.org/ItemListOrderDescending',
                     'numberOfItems' => $topSkills->count(),
                     'itemListElement' => $topSkills->values()->map(fn (Skill $skill, int $i) => [
@@ -162,6 +182,15 @@ class HomeController extends Controller
             'tools' => $tools,
             'topSkills' => $topSkills,
             'whatIsASkill' => self::WHAT_IS_A_SKILL,
+            'lead' => self::lead($count),
+            // Prompts ya montados para la muestra de la cabecera.
+            'generator' => collect(self::HERO_CASES)
+                ->map(fn (string $label, string $slug) => [
+                    'slug' => $slug,
+                    'label' => $label,
+                    'prompt' => PromptGenerator::build($case = PromptGenerator::find($slug), $case['example']),
+                    'url' => route('prompt-generator').'#'.$slug,
+                ])->values()->all(),
             'seasonalGuides' => $seasonal,
             'collections' => collect(Collections::all())
                 ->take(3)

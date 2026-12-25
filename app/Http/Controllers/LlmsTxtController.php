@@ -79,6 +79,8 @@ class LlmsTxtController extends Controller
             '## Páginas principales',
             '',
             '- ['.'Catálogo completo]('.route('skills.index').'): todas las skills y prompts, filtrables por profesión.',
+            '- [Generador de prompts]('.route('prompt-generator').'): prompts a medida para editar fotos, crear imágenes, escribir, estudiar y Excel. Gratis y sin registro.',
+            '- [Acerca de]('.route('about').'): qué es la web, cómo se ordena el catálogo y cómo avisar de un error.',
             '- [Profesiones]('.route('professions.index').'): índice de áreas cubiertas.',
             '- [Guías]('.route('guides.index').'): contenido editorial sobre skills, prompts y automatización.',
             '- [Cómo funciona]('.route('how-it-works').'): cómo usar un prompt o un skill del catálogo en Claude, ChatGPT o Gemini.',

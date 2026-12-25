@@ -4,7 +4,7 @@
     <article>
         <header class="bg-gradient-to-b from-brand-50 to-white dark:from-gray-800 dark:to-gray-900 border-b border-gray-100 dark:border-gray-800">
             <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-                <nav aria-label="Migas de pan" class="flex flex-wrap items-center gap-2 text-sm text-gray-400 dark:text-gray-500 mb-4">
+                <nav aria-label="Migas de pan" class="flex flex-wrap items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-4">
                     <a href="{{ route('home') }}" class="hover:text-brand-600 dark:hover:text-brand-400">Inicio</a>
                     <span>/</span>
                     <a href="{{ route('guides.index') }}" class="hover:text-brand-600 dark:hover:text-brand-400">Guías</a>
@@ -14,7 +14,7 @@
                 <p class="text-xs font-semibold uppercase tracking-wide text-brand-600 dark:text-brand-400">{{ $guide['category'] }}</p>
                 <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">{{ $guide['title'] }}</h1>
                 <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">{{ $guide['excerpt'] }}</p>
-                <p class="mt-4 text-xs text-gray-400 dark:text-gray-500">
+                <p class="mt-4 text-xs text-gray-500 dark:text-gray-400">
                     {{ $guide['readingMinutes'] }} min de lectura · actualizada el
                     <time datetime="{{ $guide['updated'] }}">{{ \Illuminate\Support\Carbon::parse($guide['updated'])->locale('es')->translatedFormat('j F Y') }}</time>
                 </p>
@@ -31,6 +31,14 @@
                         @endforeach
                     </ol>
                 </nav>
+            @endif
+
+            @if($generator)
+                {{-- Caso del generador que hace lo de esta guía (App\Support\PromptGenerator::forGuide) --}}
+                <a href="{{ $generator['url'] }}" class="mb-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-xl border border-brand-200 dark:border-brand-700/60 px-5 py-4 hover:border-brand-400 dark:hover:border-brand-500 transition-colors">
+                    <span class="text-gray-700 dark:text-gray-200"><strong class="font-semibold text-gray-900 dark:text-white">Generador de prompts: {{ mb_strtolower(mb_substr($generator['name'], 0, 1)).mb_substr($generator['name'], 1) }}.</strong> {{ $generator['blurb'] }}</span>
+                    <span class="shrink-0 font-semibold text-brand-700 dark:text-brand-300">Crear mi prompt →</span>
+                </a>
             @endif
 
             <div class="guide-content">
@@ -62,7 +70,7 @@
                                 <a href="{{ route('skills.show', ['skill' => $item['slug']]) }}" class="font-semibold text-gray-900 dark:text-white hover:text-brand-700 dark:hover:text-brand-400 line-clamp-2">{{ $item['title'] }}</a>
                                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 line-clamp-2">{{ $item['description'] }}</p>
                                 @if($item['profession'])
-                                    <p class="mt-2 text-xs text-gray-400 dark:text-gray-500">{{ $item['profession'] }}</p>
+                                    <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">{{ $item['profession'] }}</p>
                                 @endif
                             </li>
                         @endforeach

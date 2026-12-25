@@ -259,6 +259,8 @@ function logout() {
                         <Link :href="route('professions.index')" class="hover:text-gray-900 dark:hover:text-white transition-colors">Profesiones</Link>
                         <Link :href="route('collections.index')" class="hover:text-gray-900 dark:hover:text-white transition-colors">Colecciones</Link>
                         <Link :href="route('tools.index')" class="hover:text-gray-900 dark:hover:text-white transition-colors">Herramientas</Link>
+                        <!-- Blade, no Inertia: enlace normal -->
+                        <a :href="route('prompt-generator')" class="hover:text-gray-900 dark:hover:text-white transition-colors">Generador de prompts</a>
                         <Link :href="route('rankings.index')" class="hover:text-gray-900 dark:hover:text-white transition-colors">Ranking</Link>
                         <a href="/guias" class="hover:text-gray-900 dark:hover:text-white transition-colors">Guías</a>
                         <a href="/feed.xml" class="hover:text-gray-900 dark:hover:text-white transition-colors">RSS</a>
@@ -267,6 +269,7 @@ function logout() {
                         <Link :href="route('how-it-works')" class="hover:text-gray-900 dark:hover:text-white transition-colors">Cómo funciona</Link>
                         <Link :href="route('skills.saved')" class="hover:text-gray-900 dark:hover:text-white transition-colors">Guardadas</Link>
                         <Link v-if="!auth?.user" :href="route('register')" class="hover:text-gray-900 dark:hover:text-white transition-colors">Registrarse</Link>
+                        <a :href="route('about')" class="hover:text-gray-900 dark:hover:text-white transition-colors">Acerca de</a>
                         <a :href="route('legal.privacy')" class="hover:text-gray-900 dark:hover:text-white transition-colors">Privacidad</a>
                     </nav>
                 </div>
@@ -303,7 +306,7 @@ function logout() {
                     </form>
                 </div>
 
-                <p class="mt-8 text-xs text-gray-400 dark:text-gray-500">
+                <p class="mt-8 text-xs text-gray-500 dark:text-gray-400">
                     © {{ new Date().getFullYear() }} ia-skills.com ·
                     <!-- Misma dirección que Seo::INSTAGRAM -->
                     <a href="https://www.instagram.com/ia_skills/" rel="me noopener" target="_blank" class="hover:text-gray-900 dark:hover:text-white transition-colors">Instagram</a>

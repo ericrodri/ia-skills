@@ -40,7 +40,7 @@ const updatePassword = () => {
                 Cambiar la contraseña
             </h2>
 
-            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
                 Usa una contraseña larga y que no uses en ninguna otra web.
             </p>
         </header>
@@ -110,7 +110,7 @@ const updatePassword = () => {
                 >
                     <p
                         v-if="form.recentlySuccessful"
-                        class="text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500"
+                        class="text-sm text-gray-600 dark:text-gray-400"
                     >
                         Guardada.
                     </p>

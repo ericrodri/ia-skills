@@ -45,7 +45,7 @@ const closeModal = () => {
                 Eliminar la cuenta
             </h2>
 
-            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
                 Se borrará para siempre, con todas tus skills (también las
                 privadas), comentarios, votos, guardadas y aplicaciones
                 conectadas. Si quieres conservar algún prompt, cópialo antes.
@@ -62,7 +62,7 @@ const closeModal = () => {
                     ¿Seguro que quieres eliminar tu cuenta?
                 </h2>
 
-                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400 dark:text-gray-500">
+                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
                     Se borrará para siempre, con todo lo que contiene, y no se
                     puede deshacer. Escribe tu contraseña para confirmarlo.
                 </p>

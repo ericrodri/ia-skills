@@ -28,7 +28,7 @@ const href = computed(() => route('google.redirect', props.guardar ? { guardar: 
             </svg>
             Continuar con Google
         </a>
-        <div class="my-4 flex items-center gap-3 text-xs text-gray-400 dark:text-gray-500">
+        <div class="my-4 flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
             <span class="h-px flex-1 bg-gray-200 dark:bg-gray-700"></span>
             o con tu email
             <span class="h-px flex-1 bg-gray-200 dark:bg-gray-700"></span>

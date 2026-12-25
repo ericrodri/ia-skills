@@ -3,7 +3,7 @@
 return [
     'title' => 'Memoria e historial de ChatGPT: cómo verlos, borrarlos y qué hacer si la memoria está llena',
     'navTitle' => 'Memoria e historial de ChatGPT',
-    'seoTitle' => 'Memoria de ChatGPT: borrarla, llena e historial',
+    'seoTitle' => 'Memoria de ChatGPT: llena, borrar historial y papelera',
     'description' => 'Cómo funciona la memoria de ChatGPT, qué hacer si está llena, cómo borrar el historial en el móvil o el ordenador y cómo evitar que guarde lo que le cuentas.',
     'excerpt' => 'ChatGPT recuerda cosas de ti de dos formas distintas, y borrar una no borra la otra. Esta guía explica dónde está cada una, cómo limpiarlas y qué hacer cuando aparece el aviso de memoria llena.',
     'category' => 'Herramientas',

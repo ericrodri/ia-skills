@@ -228,6 +228,20 @@ const mcpCards = [
                 </dl>
             </section>
 
+            <!-- /generador-de-prompts (App\Support\PromptGenerator) -->
+            <section class="rounded-2xl border border-gray-100 dark:border-gray-800 p-5">
+                <h2 class="font-semibold text-gray-900 dark:text-white">Generador de prompts</h2>
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ n(report.generator.total) }} prompts copiados o abiertos en una IA. Registro desde el 25 de diciembre de 2026.</p>
+                <div v-if="report.generator.total" class="mt-4 grid gap-6 lg:grid-cols-2">
+                    <ul v-for="(list, i) in [report.generator.tasks, report.generator.actions]" :key="i" class="space-y-1.5 text-sm">
+                        <li v-for="r in list" :key="r.label" class="flex justify-between gap-3">
+                            <span class="text-gray-700 dark:text-gray-300">{{ r.label }}</span>
+                            <span class="tabular-nums text-gray-900 dark:text-white">{{ n(r.hits) }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
             <!-- Uso de las fichas: botones pulsados (App\Support\SkillActions) -->
             <section class="rounded-2xl border border-gray-100 dark:border-gray-800 p-5">
                 <h2 class="font-semibold text-gray-900 dark:text-white">Uso de las fichas</h2>

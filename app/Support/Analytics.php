@@ -194,6 +194,7 @@ class Analytics
             'ai' => AiUsage::report($from, $to),
             'mcp' => McpUsage::report($from, $to),
             'skillActions' => SkillActions::report($from, $to),
+            'generator' => PromptGenerator::report($from, $to),
             'searchMisses' => SearchMisses::report($from, $to),
             'accounts' => AccountActivity::report($from, $to),
         ];

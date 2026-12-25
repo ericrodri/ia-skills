@@ -3,7 +3,7 @@
 @section('content')
     <section class="bg-gradient-to-b from-brand-50 to-white dark:from-gray-800 dark:to-gray-900 border-b border-gray-100 dark:border-gray-800">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 py-14">
-            <nav aria-label="Migas de pan" class="flex items-center gap-2 text-sm text-gray-400 dark:text-gray-500 mb-4">
+            <nav aria-label="Migas de pan" class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-4">
                 <a href="{{ route('home') }}" class="hover:text-brand-600 dark:hover:text-brand-400">Inicio</a>
                 <span>/</span>
                 <span class="text-gray-700 dark:text-gray-300">Guías</span>
@@ -26,7 +26,7 @@
                         <a href="{{ route('guides.show', ['slug' => $guide['slug']]) }}" class="hover:text-brand-700 dark:hover:text-brand-400">{{ $guide['title'] }}</a>
                     </h2>
                     <p class="mt-2 text-gray-600 dark:text-gray-400">{{ $guide['excerpt'] }}</p>
-                    <p class="mt-3 text-xs text-gray-400 dark:text-gray-500">
+                    <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">
                         {{ $guide['readingMinutes'] }} min de lectura · actualizada el
                         {{ \Illuminate\Support\Carbon::parse($guide['updated'])->locale('es')->translatedFormat('j F Y') }}
                     </p>

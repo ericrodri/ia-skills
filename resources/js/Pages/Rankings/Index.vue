@@ -63,7 +63,7 @@ const formatNumber = (n) => new Intl.NumberFormat('es-ES').format(n ?? 0)
                             :class="['px-3 py-2 text-sm -mb-px border-b-2 transition-colors', active === tab.key ? 'border-brand-600 text-brand-700 dark:text-brand-400 font-medium' : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200']"
                         >{{ tab.label }}</button>
                     </div>
-                    <p v-if="activeTab" class="mt-3 mb-4 text-xs text-gray-400 dark:text-gray-500">{{ activeTab.hint }}</p>
+                    <p v-if="activeTab" class="mt-3 mb-4 text-xs text-gray-500 dark:text-gray-400">{{ activeTab.hint }}</p>
 
                     <ol v-if="activeTab" class="flex flex-col gap-3">
                         <li v-for="(skill, i) in rankings[active]" :key="skill.id" class="flex items-start gap-3">
@@ -73,7 +73,7 @@ const formatNumber = (n) => new Intl.NumberFormat('es-ES').format(n ?? 0)
                             </div>
                         </li>
                     </ol>
-                    <p v-else class="py-16 text-center text-gray-400 dark:text-gray-500">Todavía no hay datos suficientes para este ranking.</p>
+                    <p v-else class="py-16 text-center text-gray-500 dark:text-gray-400">Todavía no hay datos suficientes para este ranking.</p>
                 </section>
 
                 <!-- Autores -->
@@ -87,7 +87,7 @@ const formatNumber = (n) => new Intl.NumberFormat('es-ES').format(n ?? 0)
                                 <Link :href="route('authors.show', a.username)" class="text-sm font-medium text-gray-900 dark:text-gray-100 hover:text-brand-600 dark:hover:text-brand-400 truncate block">
                                     {{ a.name }} <span v-if="a.is_verified_expert" class="text-brand-500" title="Experto verificado">✓</span>
                                 </Link>
-                                <p class="text-xs text-gray-400 dark:text-gray-500 tabular-nums">{{ formatNumber(a.skills) }} skills</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 tabular-nums">{{ formatNumber(a.skills) }} skills</p>
                             </div>
                         </li>
                     </ol>
