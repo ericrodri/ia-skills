@@ -9,6 +9,7 @@ use App\Support\Guides;
 use App\Support\PromptGenerator;
 use App\Support\Seo;
 use App\Support\SiteData;
+use App\Support\SkillExamples;
 use App\Support\ToolPages;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
@@ -191,6 +192,7 @@ class HomeController extends Controller
                     'prompt' => PromptGenerator::build($case = PromptGenerator::find($slug), $case['example']),
                     'url' => PromptGenerator::url($slug),
                 ])->values()->all(),
+            'examples' => $this->examples(),
             'seasonalGuides' => $seasonal,
             'collections' => collect(Collections::all())
                 ->take(3)
@@ -205,6 +207,24 @@ class HomeController extends Controller
                 ->values()
                 ->all(),
         ]);
+    }
+
+    /**
+     * Tres resultados reales para la portada. Solo de fichas publicadas.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function examples(): array
+    {
+        $slugs = array_keys(array_filter(SkillExamples::all(), fn (array $e) => $e['kind'] === 'compare'));
+        $published = Skill::published()->whereIn('slug', $slugs)->pluck('slug')->all();
+
+        return collect($slugs)
+            ->filter(fn (string $slug) => in_array($slug, $published, true))
+            ->take(3)
+            ->map(fn (string $slug) => SkillExamples::for($slug) + ['url' => route('skills.show', ['skill' => $slug])])
+            ->values()
+            ->all();
     }
 
     /**

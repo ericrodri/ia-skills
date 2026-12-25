@@ -2,6 +2,7 @@
 import { Head, Link, router, usePage } from '@inertiajs/vue3'
 import { computed, ref } from 'vue'
 import AppLayout from '@/Layouts/AppLayout.vue'
+import ResultExample from '@/Components/ResultExample.vue'
 import SkillCard from '@/Components/SkillCard.vue'
 import RecentPrompts from '@/Components/RecentPrompts.vue'
 
@@ -16,6 +17,8 @@ const props = defineProps({
     lead: { type: String, default: '' },
     // Muestra del generador: [{ slug, label, prompt, url }]
     generator: { type: Array, default: () => [] },
+    // Resultados reales (App\Support\SkillExamples)
+    examples: { type: Array, default: () => [] },
 })
 
 const query = ref('')
@@ -115,6 +118,19 @@ const shareRoute = computed(() => auth?.user ? route('skills.create') : route('r
                 </template>
             </p>
         </div>
+
+        <!-- Lo que sale de verdad: en el móvil, dos; las demás, en sus fichas -->
+        <section v-if="examples.length" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Así quedan las fotos</h2>
+            <p class="mt-2 text-gray-600 dark:text-gray-400">Hechas en Gemini con estos prompts, sin retoques. Mueve el control para comparar.</p>
+            <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-lg:[&>*:nth-child(n+3)]:hidden">
+                <li v-for="e in examples" :key="e.url">
+                    <ResultExample :example="e" />
+                    <Link :href="e.url" class="mt-3 inline-block font-semibold text-gray-900 dark:text-gray-100 hover:text-brand-700 dark:hover:text-brand-300">{{ e.label }} <span aria-hidden="true">→</span></Link>
+                </li>
+            </ul>
+            <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">Las personas de las fotos son inventadas.</p>
+        </section>
 
         <!-- Lo más usado: las fichas con más visitantes en 7 días (HomeController::popularSkills) -->
         <section v-if="popularSkills.length" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12">

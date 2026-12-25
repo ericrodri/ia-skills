@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use App\Http\Controllers\Auth\GoogleController;
 use App\Support\BotGuard;
 use App\Support\SiteData;
+use App\Support\SkillExamples;
 use App\Support\SkillMarkdown;
 use App\Support\ToolPages;
 use Illuminate\Http\Request;
@@ -55,6 +56,8 @@ class HandleInertiaRequests extends Middleware
                 // tool_name => slug de /herramientas/{slug}: la etiqueta de
                 // herramienta de las fichas enlaza a su página.
                 'tools' => fn () => ToolPages::slugsByToolName(),
+                // slug => miniatura del resultado, para las tarjetas.
+                'thumbs' => fn () => SkillExamples::thumbs(),
             ],
             // Ficha antibots de los formularios públicos (App\Support\BotGuard).
             // Se renueva en cada visita; los formularios la leen al enviar.

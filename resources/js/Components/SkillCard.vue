@@ -18,6 +18,9 @@ const toolDots = [
 ]
 const toolDot = computed(() => toolDots.find(([re]) => re.test(props.skill.tool_name))?.[1] ?? 'bg-gray-400')
 
+// Miniatura del resultado, en los prompts de imagen que la tienen.
+const thumb = computed(() => page.props.nav?.thumbs?.[props.skill.slug] ?? null)
+
 const difficultyLabel = { beginner: 'Principiante', intermediate: 'Intermedio', advanced: 'Avanzado' }
 
 const resourceTypeLabel = { claude_skill: 'Skill', claude_plugin: 'Plugin', mcp_server: 'MCP' }
@@ -31,7 +34,9 @@ const resourceTypeClass = {
 <template>
     <!-- Se pulsa toda la tarjeta (el enlace del título la cubre con ::after); los
          enlaces de la línea de datos quedan por encima con z-10. -->
-    <article class="skill-card group">
+    <article class="skill-card group" :class="thumb ? 'min-h-[8rem] pr-28 sm:pr-36' : ''">
+        <!-- Antes del título para que el enlace que cubre la tarjeta quede encima -->
+        <img v-if="thumb" :src="thumb" alt="" width="192" height="192" loading="lazy" class="absolute right-4 top-4 h-20 w-20 sm:h-24 sm:w-24 rounded-lg object-cover">
         <h2 class="font-semibold text-gray-900 dark:text-gray-100 leading-snug line-clamp-2">
             <Link
                 :href="route('skills.show', skill.slug)"

@@ -17,6 +17,7 @@ use App\Support\SearchMisses;
 use App\Support\Seo;
 use App\Support\SiteData;
 use App\Support\SkillContent;
+use App\Support\SkillExamples;
 use App\Support\SkillMarkdown;
 use App\Support\SkillSearch;
 use App\Support\SkillTemplates;
@@ -336,6 +337,8 @@ class SkillController extends Controller
             // Respuesta rápida, pasos y preguntas frecuentes de las fichas con
             // más tráfico (resources/data/skill-content.json).
             'extra' => $extra,
+            // Resultado real del prompt, si es de imagen y lo tenemos
+            'example' => SkillExamples::for($skill->slug),
             // Recuadro de herramientas con enlace de afiliado: las que menciona la
             // ficha o, para las de `match` => 'title', las que encajan con su título.
             'affiliateTools' => $affiliateTools,
@@ -559,6 +562,7 @@ class SkillController extends Controller
             'description' => Seo::clean($skill->description),
             'disambiguatingDescription' => $skill->use_case ? Seo::clean($skill->use_case) : null,
             'text' => $skill->prompt_content,
+            'image' => array_column(SkillExamples::images($skill->slug), 'src'),
             'step' => collect(SkillContent::for($skill->slug)['steps'] ?? [])
                 ->map(fn (string $step, int $i) => ['@type' => 'HowToStep', 'position' => $i + 1, 'text' => $step])->all(),
             'inLanguage' => 'es',
@@ -610,6 +614,7 @@ class SkillController extends Controller
                     $skill->use_case ? 'Cuándo usarlo: '.Seo::clean($skill->use_case) : null,
                     $skill->tool_name ? 'Herramienta recomendada: '.$skill->tool_name : null,
                 ]), $extraParagraphs),
+                'images' => SkillExamples::images($skill->slug),
                 'pre' => $skill->prompt_content,
                 'links' => collect($skill->profession ? [
                     'Más prompts de IA para '.$skill->profession->name => route('professions.show', ['profession' => $skill->profession->slug]),

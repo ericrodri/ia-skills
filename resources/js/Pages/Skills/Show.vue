@@ -2,6 +2,7 @@
 import { Head, Link, router, usePage } from '@inertiajs/vue3'
 import { ref, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import AppLayout from '@/Layouts/AppLayout.vue'
+import ResultExample from '@/Components/ResultExample.vue'
 import AffiliateBox from '@/Components/AffiliateBox.vue'
 import SkillPackOffer, { markPackOffered, packOfferAllowed } from '@/Components/SkillPackOffer.vue'
 import axios from 'axios'
@@ -38,6 +39,8 @@ const props = defineProps({
     // tráfico: { answer, steps: [], faq: [{q, a}] } (App\Support\SkillContent).
     // El servidor emite lo mismo en el FAQPage y en <noscript>.
     extra: { type: Object, default: null },
+    // Resultado real del prompt (App\Support\SkillExamples)
+    example: { type: Object, default: null },
     // Herramientas con enlace de afiliado que menciona la ficha (App\Support\Affiliates)
     affiliateTools: { type: Array, default: () => [] },
     affiliateDisclosure: { type: String, default: '' },
@@ -593,6 +596,14 @@ function submitComment() {
                         </div>
                     </div>
                     <p class="mt-3 text-gray-600 dark:text-gray-400 leading-relaxed">{{ skill.description }}</p>
+
+                    <!-- Lo que sale de verdad con este prompt, con sus fallos -->
+                    <figure v-if="example" class="mt-6">
+                        <ResultExample :example="example" eager />
+                        <figcaption class="mt-2.5 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                            Hecho en Gemini con este prompt, sin retoques<template v-if="example.kind !== 'single'">; las personas son inventadas</template>. {{ example.note }}
+                        </figcaption>
+                    </figure>
 
                     <!-- Respuesta rápida: quien llega desde Google pregunta «cómo le
                          pido a ChatGPT que…»; aquí está la respuesta antes del prompt. -->

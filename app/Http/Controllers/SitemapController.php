@@ -6,6 +6,7 @@ use App\Models\Profession;
 use App\Models\Skill;
 use App\Models\User;
 use App\Support\Collections;
+use App\Support\SkillExamples;
 use App\Support\SkillMarkdown;
 use App\Support\Guides;
 use App\Support\PromptGenerator;
@@ -190,6 +191,7 @@ class SitemapController extends Controller
                 'lastmod' => $row['lastmod'],
                 'changefreq' => 'monthly',
                 'priority' => '0.7',
+                'images' => array_column(SkillExamples::images($row['slug']), 'src'),
             ])
             ->all();
 
@@ -207,9 +209,11 @@ class SitemapController extends Controller
                 ->get(['slug', 'updated_at', 'google_noindex'])
                 ->map(fn ($row) => [
                     'slug' => $row->slug,
-                    'lastmod' => $row->google_noindex
-                        ? max($this->atom($row->updated_at), self::GOOGLE_NOINDEX_SINCE)
-                        : $this->atom($row->updated_at),
+                    'lastmod' => max(array_filter([
+                        $this->atom($row->updated_at),
+                        $row->google_noindex ? self::GOOGLE_NOINDEX_SINCE : null,
+                        isset(SkillExamples::all()[$row->slug]) ? SkillExamples::UPDATED : null,
+                    ])),
                 ])
                 ->sortByDesc('lastmod')
                 ->values()

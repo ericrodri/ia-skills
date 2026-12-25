@@ -17,6 +17,9 @@
         @foreach($fallback['paragraphs'] ?? [] as $paragraph)
             <p>{{ $paragraph }}</p>
         @endforeach
+        @foreach($fallback['images'] ?? [] as $image)
+            <img src="{{ $image['src'] }}" alt="{{ $image['alt'] }}">
+        @endforeach
         @if(! empty($fallback['pre']))
             <pre>{{ $fallback['pre'] }}</pre>
         @endif

@@ -84,6 +84,18 @@ guardados (26 reales) puestos por los seeders, y ordenaba el catálogo con ellos
 - `/guias` lleva todas las guías en el HTML; `resources/js/guides.js` solo oculta.
 - No vuelvas a poner «Experto verificado»: no hay ninguna verificación detrás.
 
+### Ejemplos de imagen (`resources/data/skill-examples.php`)
+
+Seis fichas enseñan un resultado real (antes y después), hecho en Gemini con su
+propio prompt. De ahí salen la ficha, la miniatura de la tarjeta, la portada, el
+`<noscript>`, el JSON-LD y las imágenes del sitemap (`App\Support\SkillExamples`).
+
+- El resultado va sin retocar y el pie cuenta lo que no salió bien. Si la foto
+  de partida está estropeada a propósito, se dice.
+- Personas siempre inventadas con IA, nunca reales; nada de menores realistas.
+- Imágenes en `public/ejemplos/`, WebP de menos de 150 KB. Al añadir una, sube
+  `SkillExamples::UPDATED`: es la fecha que ve Google en el sitemap.
+
 ## Generador de prompts (`/generador-de-prompts`)
 
 Los casos viven en `resources/data/prompt-generator.json` (campos, plantilla,

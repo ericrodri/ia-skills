@@ -1,0 +1,77 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Skill;
+use App\Support\SkillExamples;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+/** Resultados reales de los prompts de imagen: ficha, tarjeta, portada y buscadores. */
+class SkillExamplesTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private const SLUG = 'prompt-para-que-gemini-no-cambie-la-cara-al-editar-una-foto';
+
+    public function test_cada_ejemplo_tiene_sus_imagenes_ligeras_y_del_tamano_que_declara(): void
+    {
+        foreach (SkillExamples::all() as $slug => $e) {
+            $example = SkillExamples::for($slug);
+            $this->assertNotEmpty($example['note'], $slug);
+
+            foreach (SkillExamples::images($slug) as $image) {
+                $file = public_path('ejemplos/'.basename($image['src']));
+                $this->assertFileExists($file);
+                $this->assertLessThan(150_000, filesize($file), basename($file));
+                $this->assertNotEmpty($image['alt']);
+            }
+
+            [$width, $height] = getimagesize(public_path("ejemplos/{$e['key']}-despues.webp"));
+            $this->assertSame([$example['width'], $example['height']], [$width, $height], $slug);
+            $this->assertSame([192, 192], array_slice(getimagesize(public_path("ejemplos/{$e['key']}-mini.webp")), 0, 2));
+        }
+    }
+
+    public function test_la_ficha_ensena_el_resultado_tambien_sin_javascript(): void
+    {
+        Skill::factory()->create(['slug' => self::SLUG, 'status' => 'published']);
+
+        $this->get(route('skills.show', ['skill' => self::SLUG]))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->where('example.kind', 'compare')->has('example.before.src')->has('example.after.alt'))
+            ->assertSee('<img src="'.asset('ejemplos/cambiar-fondo-despues.webp').'" alt="El mismo hombre', false)
+            ->assertSee('"image":["'.asset('ejemplos/cambiar-fondo-antes.webp').'"', false);
+    }
+
+    public function test_una_ficha_sin_ejemplo_no_ensena_nada(): void
+    {
+        $skill = Skill::factory()->create(['status' => 'published']);
+
+        $this->get(route('skills.show', ['skill' => $skill->slug]))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->where('example', null))
+            ->assertDontSee('"image":[]', false);
+    }
+
+    public function test_la_portada_solo_ensena_ejemplos_de_fichas_publicadas(): void
+    {
+        $this->get(route('home'))->assertOk()->assertInertia(fn ($page) => $page->has('examples', 0));
+
+        Skill::factory()->create(['slug' => self::SLUG, 'status' => 'published']);
+
+        $this->get(route('home'))->assertInertia(fn ($page) => $page->has('examples', 1)
+            ->where('examples.0.url', route('skills.show', ['skill' => self::SLUG]))
+            ->where('nav.thumbs.'.self::SLUG, asset('ejemplos/cambiar-fondo-mini.webp')));
+    }
+
+    public function test_el_sitemap_lleva_las_imagenes_y_la_fecha_del_ejemplo(): void
+    {
+        Skill::factory()->create(['slug' => self::SLUG, 'status' => 'published', 'updated_at' => '2026-10-01 10:00:00']);
+
+        $xml = simplexml_load_string($this->get(route('sitemap.skills', ['page' => 1]))->assertOk()->getContent());
+
+        $this->assertSame(SkillExamples::UPDATED, (string) $xml->url[0]->lastmod);
+        $this->assertCount(2, $xml->url[0]->children('image', true)->image);
+    }
+}
