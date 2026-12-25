@@ -29,7 +29,7 @@ return [
         '¿Qué datos no debo darle a la IA cuando planifico un viaje?' => 'No hace falta, ni conviene, pegar el número de pasaporte, los datos de la tarjeta ni los localizadores de reserva. Para planificar le basta con fechas, ciudad de salida, número de viajeros, presupuesto y gustos. Si subes una reserva para que te haga el resumen, tacha antes los datos personales.',
     ],
     'ctaTitle' => 'Instrucciones que ya funcionan',
-    'ctaBody' => 'Un itinerario es un buen ejercicio para aprender a dar contexto a la IA. En el <a href="/skills">catálogo de skills</a> hay instrucciones probadas para organizar y planificar, por ejemplo en <a href="/profesiones/freelancers">autónomos</a> y <a href="/profesiones/product-management">gestión de producto</a>.',
+    'ctaBody' => 'Un itinerario es un buen ejercicio para aprender a dar contexto a la IA. En el <a href="/skills">catálogo de skills</a> hay instrucciones ya escritas para organizar y planificar, por ejemplo en <a href="/profesiones/freelancers">autónomos</a> y <a href="/profesiones/product-management">gestión de producto</a>.',
     'body' => <<<'HTML'
 <p>Preparar un viaje solía significar una tarde con veinte pestañas abiertas: blogs, foros, mapas, webs de museos y comparadores. Un asistente de IA resume ese trabajo en unos minutos y propone un itinerario con orden lógico, tiempos y presupuesto. El problema es que lo hace con la misma seguridad cuando acierta que cuando se inventa que un mercado abre el domingo. Esta guía explica cómo pedirle el plan y, sobre todo, qué comprobar antes de pagar nada.</p>
 

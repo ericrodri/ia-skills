@@ -112,27 +112,16 @@ return [
 <p>Si prefieres una sola instrucción para guardar en los ajustes, está en el <a href="/skills/prompt-para-que-chatgpt-no-se-invente-datos-respuestas-con-fuentes-y-no-lo-se">prompt para que ChatGPT no se invente datos</a>. Y no hay que confundir inventar con adular: por qué el asistente tiende a darte la razón se explica en <a href="/guias/chatgpt-siempre-te-da-la-razon">cómo hacer que ChatGPT no te dé siempre la razón</a>.</p>
 
 <pre><code>1. PERMISO PARA NO SABER
-Responde solo con lo que aparezca en el texto que te paso.
-Si algo no aparece, escribe exactamente: NO APARECE EN EL TEXTO.
-No completes con conocimiento general. [pega el documento]
+Responde solo con lo que aparezca en el texto que te paso. Si algo no aparece, escribe exactamente: NO APARECE EN EL TEXTO. No completes con conocimiento general. [pega el documento]
 
 2. SEPARAR FUENTE DE MEMORIA
-Responde en dos bloques. BLOQUE A: lo que se deduce del material
-que te he dado, con la frase literal que lo sostiene. BLOQUE B:
-lo que añades de tu conocimiento general, marcado como no
-verificado. Si el bloque B está vacío, dilo.
+Responde en dos bloques. BLOQUE A: lo que se deduce del material que te he dado, con la frase literal que lo sostiene. BLOQUE B: lo que añades de tu conocimiento general, marcado como no verificado. Si el bloque B está vacío, dilo.
 
 3. AUTOCRÍTICA EN FRÍO
-Aquí tienes un texto. Enumera únicamente las afirmaciones
-comprobables (cifras, fechas, nombres, normas, citas) y para
-cada una di qué habría que consultar para verificarla.
-No verifiques tú ni añadas nada nuevo.
+Aquí tienes un texto. Enumera únicamente las afirmaciones comprobables (cifras, fechas, nombres, normas, citas) y para cada una di qué habría que consultar para verificarla. No verifiques tú ni añadas nada nuevo.
 
 4. GRADO DE CONFIANZA ÚTIL
-Para cada dato de tu respuesta indica: [DOCUMENTO] si sale del
-material aportado, [CONOCIDO] si es un hecho ampliamente
-documentado, [DUDOSO] si no estarías seguro. Prefiero tres
-datos marcados que diez sin marcar.</code></pre>
+Para cada dato de tu respuesta indica: [DOCUMENTO] si sale del material aportado, [CONOCIDO] si es un hecho ampliamente documentado, [DUDOSO] si no estarías seguro. Prefiero tres datos marcados que diez sin marcar.</code></pre>
 
 <p>El segundo es el que más rinde en el día a día, porque produce una lista corta y concreta de lo que hay que mirar en lugar de dejarte revisando el texto entero. El patrón general de instrucciones que se comportan así está en la <a href="/guias/como-escribir-prompts-efectivos">guía de prompts efectivos</a>.</p>
 

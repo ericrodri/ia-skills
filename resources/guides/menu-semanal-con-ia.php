@@ -29,7 +29,7 @@ return [
         '¿Los precios que da la IA para la compra son reales?' => 'No. Los precios son estimaciones que pueden estar desactualizadas o no corresponder a tu supermercado. Sirven para comparar opciones más o menos caras dentro del menú, pero el presupuesto real lo da el ticket. Si quieres controlar el gasto, anota lo que pagas y pásaselo la semana siguiente.',
     ],
     'ctaTitle' => 'Instrucciones que se reutilizan',
-    'ctaBody' => 'Un menú semanal es el ejemplo perfecto de instrucción que repites cada semana. En el <a href="/skills">catálogo de skills</a> hay instrucciones probadas para planificar y organizar, por ejemplo en <a href="/profesiones/freelancers">autónomos</a> y <a href="/profesiones/product-management">gestión de producto</a>.',
+    'ctaBody' => 'Un menú semanal es el ejemplo perfecto de instrucción que repites cada semana. En el <a href="/skills">catálogo de skills</a> hay instrucciones ya escritas para planificar y organizar, por ejemplo en <a href="/profesiones/freelancers">autónomos</a> y <a href="/profesiones/product-management">gestión de producto</a>.',
     'body' => <<<'HTML'
 <p>Decidir qué se come cada día de la semana cansa más que cocinar. La IA resuelve esa parte en cinco minutos: propone un menú variado, adapta las recetas a tus gustos y te da la lista de la compra ordenada por secciones del supermercado. Lo que no sabe, si no se lo cuentas, es qué hay en tu nevera, cuánto tiempo tienes entre semana o qué no come tu hijo pequeño. Esta guía explica cómo dárselo y cómo sacar el máximo partido.</p>
 

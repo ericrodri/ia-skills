@@ -29,7 +29,7 @@ return [
         '¿Cómo evito que la automatización se rompa en silencio?' => 'Ponle una comprobación visible: un resumen semanal de lo que hizo, un contador, un mensaje cuando no encuentre datos. Lo peligroso no es que falle, es que falle sin que nadie se entere durante dos meses.',
     ],
     'ctaTitle' => 'Empieza por una tarea de tu profesión',
-    'ctaBody' => 'El catálogo está organizado por profesión precisamente para esto: encuentra la tarea que repites, coge el prompt probado y automatiza esa. Una sola, bien.',
+    'ctaBody' => 'El catálogo está organizado por profesión precisamente para esto: encuentra la tarea que repites, coge el prompt ya escrito y automatiza esa. Una sola, bien.',
     'body' => <<<'HTML'
 <p>La conversación sobre automatización con IA casi siempre empieza por la herramienta y casi siempre debería empezar por la libreta. Antes de elegir con qué, hay que decidir qué; y ese orden explica por qué tanta gente monta cosas impresionantes que no ahorran una hora.</p>
 

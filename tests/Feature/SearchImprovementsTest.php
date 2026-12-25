@@ -328,4 +328,37 @@ class SearchImprovementsTest extends TestCase
 
         $this->assertSame(4, (int) DB::table('skill_actions')->where('skill_id', $skill->id)->whereIn('action', ['vuelta_visto', 'vuelta_clic', 'vuelta_cerrar', 'vuelta_arreglo'])->sum('hits'));
     }
+
+    public function test_una_errata_ensena_lo_que_sale_con_la_palabra_corregida(): void
+    {
+        Skill::factory()->create(['title' => 'Prompt para tu curriculum', 'description' => 'Adaptarlo a la oferta']);
+        // Sin tilde: SQLite no tiene unaccent.
+        Skill::factory()->create(['title' => 'Revisar un curriculum', 'description' => 'Opinión sincera']);
+
+        $this->searchFromPage('curriculun')
+            ->assertOk()
+            ->assertJsonPath('props.corrected', 'curriculum')
+            ->assertJsonPath('props.skills.total', 2)
+            ->assertJsonPath('props.suggestions', [])
+            // La caja de búsqueda conserva lo que se escribió.
+            ->assertJsonPath('props.filters.q', 'curriculun');
+
+        // Sigue contando como búsqueda sin resultado: la corrección puede fallar.
+        $this->assertSame(1, DB::table('search_misses')->where('term', 'curriculun')->count());
+    }
+
+    public function test_no_corrige_lo_que_no_es_una_errata(): void
+    {
+        Skill::factory()->count(2)->create(['title' => 'Las razones de un regulador', 'description' => 'Razón y currículum']);
+
+        // Corta, con otra inicial o demasiado distinta: se deja como está.
+        foreach (['raton', 'zurriculum', 'angular', 'keycloak', ''] as $term) {
+            $this->assertNull(SkillSearch::correct($term), $term);
+        }
+
+        $this->assertSame('curriculum', SkillSearch::correct('curriuclum'));
+        $this->assertSame('prompt curriculum', SkillSearch::correct('promnt curriculum'));
+
+        $this->searchFromPage('keycloak')->assertJsonPath('props.corrected', null)->assertJsonPath('props.skills.total', 0);
+    }
 }

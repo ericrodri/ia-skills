@@ -38,6 +38,47 @@ class SkillController extends Controller
 
     public function index(Request $request): Response
     {
+        $skills = $this->searchCatalogue($request, $request->q);
+
+        // Sin resultados: se apunta la búsqueda (qué fichas faltan). Si parece
+        // una errata, se enseña lo que sale con la palabra corregida, y si no,
+        // fichas cercanas, en vez de una página vacía.
+        $corrected = null;
+        $suggestions = [];
+        if ($request->filled('q') && $skills->total() === 0) {
+            // Con otros filtros, el vacío puede ser culpa del filtro y no del catálogo.
+            if (array_filter($request->only(['profession', 'tool', 'difficulty', 'type'])) === []) {
+                SearchMisses::record($request, (string) $request->q);
+            }
+
+            $corrected = SkillSearch::correct((string) $request->q);
+            $found = $corrected !== null ? $this->searchCatalogue($request, $corrected) : null;
+
+            if ($found?->total() > 0) {
+                $skills = $found;
+            } else {
+                $corrected = null;
+                $suggestions = $this->searchSuggestions((string) $request->q);
+            }
+        }
+
+        $this->shareIndexSeo($request, $skills);
+
+        return Inertia::render('Skills/Index', [
+            'skills' => $skills,
+            'professions' => $this->activeProfessions(),
+            'filters' => array_merge(['sort' => $request->get('sort', 'top')], $request->only(['profession', 'tool', 'difficulty', 'type', 'q'])),
+            // Solo las herramientas con skills publicadas: ofrecer "Midjourney"
+            // como filtro para llegar a un listado vacío es un callejón sin salida.
+            'tools' => SiteData::tools(),
+            'suggestions' => $suggestions,
+            'corrected' => $corrected,
+        ]);
+    }
+
+    /** Una página del catálogo con los filtros de la petición y la búsqueda $term. */
+    private function searchCatalogue(Request $request, ?string $term): LengthAwarePaginator
+    {
         $query = Skill::published()
             ->with(['profession:id,name,slug', 'author:id,name,username,avatar,is_verified_expert'])
             ->withCount('comments');
@@ -58,14 +99,12 @@ class SkillController extends Controller
             $query->where('resource_type', $request->type);
         }
 
-        $sort = $request->get('sort', 'top');
-
         // El listado global también busca por nombre de profesión, para que
         // escribir "marketing" encuentre sus skills aunque no lo digan.
-        $rankedByRelevance = SkillSearch::apply($query, $request->q, matchProfessionName: true);
+        $rankedByRelevance = SkillSearch::apply($query, $term, matchProfessionName: true);
 
         if (! $rankedByRelevance) {
-            match ($sort) {
+            match ($request->get('sort', 'top')) {
                 'new' => $query->orderByDesc('created_at'),
                 'saved' => $query->orderByDesc('saves_count')->popular(),
                 'trending' => $query->where('created_at', '>=', now()->subDays(30))->popular(),
@@ -73,30 +112,7 @@ class SkillController extends Controller
             };
         }
 
-        $skills = $query->paginate(20)->withQueryString();
-
-        // Sin resultados: se apunta la búsqueda (qué fichas faltan) y, en vez
-        // de una página vacía, se sugieren fichas cercanas.
-        $suggestions = [];
-        if ($request->filled('q') && $skills->total() === 0) {
-            // Con otros filtros, el vacío puede ser culpa del filtro y no del catálogo.
-            if (array_filter($request->only(['profession', 'tool', 'difficulty', 'type'])) === []) {
-                SearchMisses::record($request, (string) $request->q);
-            }
-            $suggestions = $this->searchSuggestions((string) $request->q);
-        }
-
-        $this->shareIndexSeo($request, $skills);
-
-        return Inertia::render('Skills/Index', [
-            'skills' => $skills,
-            'professions' => $this->activeProfessions(),
-            'filters' => array_merge(['sort' => $sort], $request->only(['profession', 'tool', 'difficulty', 'type', 'q'])),
-            // Solo las herramientas con skills publicadas: ofrecer "Midjourney"
-            // como filtro para llegar a un listado vacío es un callejón sin salida.
-            'tools' => SiteData::tools(),
-            'suggestions' => $suggestions,
-        ]);
+        return $query->paginate(20)->withQueryString();
     }
 
     /**

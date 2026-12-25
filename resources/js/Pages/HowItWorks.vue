@@ -205,7 +205,7 @@ const faqItems = [
                 </h1>
                 <p class="text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
                     Cada ficha es un prompt profesional o un skill listo para instalar: lo copias, rellenas tus datos y
-                    lo ejecutas en Claude, ChatGPT o Gemini. Sin prompts vagos, sin prueba y error.
+                    lo ejecutas en Claude, ChatGPT o Gemini.
                 </p>
                 <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
                     ¿Buscas la definición? Está en

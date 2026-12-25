@@ -70,21 +70,15 @@ return [
 <h2 id="fases">La IA en cada fase del TFG</h2>
 
 <p><strong>Elegir y acotar el tema.</strong> Útil para pasar de «algo sobre redes sociales» a una pregunta abarcable:</p>
-<pre><code>Estudio 4.º de Psicología. Me interesa el efecto de las redes sociales
-en la autoestima de adolescentes. Propón cinco preguntas de
-investigación abarcables en un TFG de 12 créditos, con datos que un
-estudiante pueda recoger. Para cada una, di qué la haría difícil.</code></pre>
+<pre><code>Estudio 4.º de Psicología. Me interesa el efecto de las redes sociales en la autoestima de adolescentes. Propón cinco preguntas de investigación abarcables en un TFG de 12 créditos, con datos que un estudiante pueda recoger. Para cada una, di qué la haría difícil.</code></pre>
 
 <p><strong>Revisión de literatura.</strong> Las herramientas de <a href="/guias/investigar-con-ia-deep-research">investigación profunda</a> ayudan a hacerse un mapa del tema, pero cada artículo que acabe en tu trabajo tienes que haberlo encontrado en una base de datos académica y haberlo leído. Para artículos largos, pide un resumen solo para decidir si lo lees entero.</p>
 
 <p><strong>Metodología y análisis.</strong> Pídele que te explique las alternativas y por qué elegir una, no que decida:</p>
-<pre><code>Tengo dos grupos de 40 personas y una variable ordinal. Explícame qué
-pruebas estadísticas podría usar, qué supuestos tiene cada una y cómo
-compruebo si mis datos los cumplen.</code></pre>
+<pre><code>Tengo dos grupos de 40 personas y una variable ordinal. Explícame qué pruebas estadísticas podría usar, qué supuestos tiene cada una y cómo compruebo si mis datos los cumplen.</code></pre>
 
 <p><strong>Redacción.</strong> Escribe tú el borrador, aunque sea torpe, y usa la IA para revisarlo:</p>
-<pre><code>Te paso un párrafo de mi marco teórico. No lo reescribas. Señala
-frases ambiguas, repeticiones y afirmaciones que necesitarían una cita.</code></pre>
+<pre><code>Te paso un párrafo de mi marco teórico. No lo reescribas. Señala frases ambiguas, repeticiones y afirmaciones que necesitarían una cita.</code></pre>
 
 <p>Para ordenar el marco teórico a partir de tus fuentes, sin que la IA invente autores ni citas, usa el <a href="/skills/prompt-para-el-marco-teorico-de-tu-tfg-tfm-o-tesis-con-apa-7">prompt para el marco teórico de tu TFG, TFM o tesis</a>.</p>
 
@@ -114,11 +108,7 @@ frases ambiguas, repeticiones y afirmaciones que necesitarían una cita.</code><
 </ol>
 
 <p>Un ejemplo breve:</p>
-<pre><code>Para este trabajo he utilizado Claude (Anthropic) para revisar la
-claridad de la redacción de los capítulos 2 y 4 y para depurar el
-código de análisis en R. Las propuestas se han revisado y modificado
-por el autor, que asume la responsabilidad de todo el contenido. No
-se ha utilizado la IA para generar referencias ni datos.</code></pre>
+<pre><code>Para este trabajo he utilizado Claude (Anthropic) para revisar la claridad de la redacción de los capítulos 2 y 4 y para depurar el código de análisis en R. Las propuestas se han revisado y modificado por el autor, que asume la responsabilidad de todo el contenido. No se ha utilizado la IA para generar referencias ni datos.</code></pre>
 
 <p>Guarda las conversaciones más relevantes. Si el tutor o el tribunal preguntan, poder enseñar cómo la usaste es la mejor defensa.</p>
 
@@ -127,9 +117,7 @@ se ha utilizado la IA para generar referencias ni datos.</code></pre>
 <p>Un TFG hecho en gran parte por la IA puede pasar la lectura. Casi nunca pasa la defensa. El tribunal pregunta por qué elegiste ese método, qué harías distinto o qué significa un resultado, y ahí no hay chat que ayude.</p>
 
 <p>Donde la IA sí ayuda es en ensayarla:</p>
-<pre><code>Eres miembro del tribunal de mi TFG. Te paso el resumen y las
-conclusiones. Hazme las cinco preguntas más difíciles que harías, de
-una en una, y valora mis respuestas con sinceridad.</code></pre>
+<pre><code>Eres miembro del tribunal de mi TFG. Te paso el resumen y las conclusiones. Hazme las cinco preguntas más difíciles que harías, de una en una, y valora mis respuestas con sinceridad.</code></pre>
 
 <p>Si puedes responder a esas preguntas con soltura, el trabajo es tuyo, lo hayas escrito con ayuda o sin ella. Para el resto del curso, la guía de <a href="/guias/estudiar-con-ia">cómo estudiar con IA</a> aplica el mismo principio: que la herramienta te haga pensar, no que piense por ti.</p>
 HTML,

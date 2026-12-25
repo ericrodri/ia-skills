@@ -106,20 +106,15 @@ return [
 
 <p>«Hazme un resumen» desperdicia el anclaje: un resumen es justo lo que cualquier chat hace bien. Lo que aquí sale mejor que en ningún otro sitio son las preguntas que <strong>cruzan documentos</strong> o que <strong>buscan ausencias</strong>.</p>
 
-<pre><code>¿En qué se contradicen entre sí las fuentes de este cuaderno?
-Dame cada contradicción con las dos citas enfrentadas.
+<pre><code>¿En qué se contradicen entre sí las fuentes de este cuaderno? Dame cada contradicción con las dos citas enfrentadas.
 
-¿Qué obligaciones asumimos nosotros según estos documentos, y
-en cuál está cada una? Sepáralas por plazo.
+¿Qué obligaciones asumimos nosotros según estos documentos, y en cuál está cada una? Sepáralas por plazo.
 
-De todo lo que el cliente pidió en las actas, ¿qué no aparece
-recogido en la especificación?
+De todo lo que el cliente pidió en las actas, ¿qué no aparece recogido en la especificación?
 
-Ordena cronológicamente lo que ocurrió según la correspondencia,
-señalando las fechas que solo aparecen en un documento.
+Ordena cronológicamente lo que ocurrió según la correspondencia, señalando las fechas que solo aparecen en un documento.
 
-Si tuviera que defender la posición contraria usando solo estas
-fuentes, ¿con qué párrafos lo haría?</code></pre>
+Si tuviera que defender la posición contraria usando solo estas fuentes, ¿con qué párrafos lo haría?</code></pre>
 
 <p>Merece la pena arrastrar a todas ellas una coletilla que reduce mucho el relleno: <em>«si algo no está en las fuentes, dilo en vez de completarlo»</em>. La herramienta está diseñada para respetarla, pero pedirlo explícitamente la hace mucho más literal.</p>
 

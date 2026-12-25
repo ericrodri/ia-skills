@@ -29,7 +29,7 @@ return [
         '¿Es seguro subir documentos a un traductor con IA?' => 'Depende de la herramienta y del plan. Las versiones gratuitas pueden usar el texto para mejorar sus modelos. Antes de traducir documentos con datos personales o confidenciales, revisa las condiciones o usa la versión de empresa que haya contratado tu organización.',
     ],
     'ctaTitle' => 'Instrucciones de traducción y redacción por profesión',
-    'ctaBody' => 'En el <a href="/skills">catálogo de skills</a> hay instrucciones probadas para traducir, adaptar y revisar textos de trabajo. Filtra por tu <a href="/profesiones">profesión</a>.',
+    'ctaBody' => 'En el <a href="/skills">catálogo de skills</a> hay instrucciones ya escritas para traducir, adaptar y revisar textos de trabajo. Filtra por tu <a href="/profesiones">profesión</a>.',
     'body' => <<<'HTML'
 <p>Traducir es una de las tareas en las que la IA más ha mejorado. Un asistente actual entiende el contexto, respeta el tono y adapta expresiones que los traductores automáticos de hace unos años convertían en disparates. Pero sus errores han cambiado de naturaleza: antes una mala traducción se notaba; ahora el texto suena perfecto y, de vez en cuando, dice otra cosa. Usarla bien consiste en aprovechar la velocidad y saber dónde mirar.</p>
 
@@ -47,11 +47,7 @@ return [
 <h2 id="pedir">Cómo pedir una buena traducción</h2>
 
 <p>«Traduce esto al inglés» da una traducción correcta y plana. Una buena petición dice <strong>para quién es, dónde se va a publicar y qué tono tiene</strong>:</p>
-<pre><code>Traduce al inglés británico este correo para un distribuidor de
-Manchester con el que llevamos dos años trabajando. Tono cordial
-pero profesional. Mantén los importes en euros. Si alguna expresión
-no tiene equivalente natural, adáptala y dime al final qué has
-cambiado y por qué.
+<pre><code>Traduce al inglés británico este correo para un distribuidor de Manchester con el que llevamos dos años trabajando. Tono cordial pero profesional. Mantén los importes en euros. Si alguna expresión no tiene equivalente natural, adáptala y dime al final qué has cambiado y por qué.
 
 [texto]</code></pre>
 
@@ -67,11 +63,7 @@ cambiado y por qué.
 <h2 id="glosario">Glosario y estilo para textos recurrentes</h2>
 
 <p>Si traduces a menudo el mismo tipo de texto (fichas de producto, informes, respuestas a clientes), prepara un glosario con los términos de tu sector y cómo quieres traducirlos, y guárdalo en un proyecto, un GPT o una habilidad de Gemini junto a estas instrucciones:</p>
-<pre><code>Traduce siempre del español al francés siguiendo este glosario.
-Si un término del glosario aparece, usa exactamente la traducción
-indicada. Tratamos de «vous» a los clientes. No traduzcas los
-nombres de producto. Al final, lista los términos técnicos que no
-estaban en el glosario para que los revise.
+<pre><code>Traduce siempre del español al francés siguiendo este glosario. Si un término del glosario aparece, usa exactamente la traducción indicada. Tratamos de «vous» a los clientes. No traduzcas los nombres de producto. Al final, lista los términos técnicos que no estaban en el glosario para que los revise.
 
 Glosario:
 presupuesto = devis

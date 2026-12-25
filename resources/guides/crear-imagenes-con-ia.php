@@ -67,38 +67,23 @@ return [
 
 <p>Compara el resultado de estas dos peticiones:</p>
 <pre><code>Una oficina moderna con gente trabajando.</code></pre>
-<pre><code>Fotografía de una oficina pequeña con mucha luz natural. Dos personas
-de unos 30 años revisan un portátil de pie junto a una ventana; una
-señala la pantalla. Plano medio, profundidad de campo baja, tonos
-cálidos. Sin logotipos. Formato horizontal 16:9.</code></pre>
+<pre><code>Fotografía de una oficina pequeña con mucha luz natural. Dos personas de unos 30 años revisan un portátil de pie junto a una ventana; una señala la pantalla. Plano medio, profundidad de campo baja, tonos cálidos. Sin logotipos. Formato horizontal 16:9.</code></pre>
 
 <p>La segunda no es más larga por gusto: cada frase elimina una decisión que, de otro modo, tomaría el modelo. Es el mismo principio que para cualquier <a href="/guias/como-escribir-prompts-efectivos">prompt efectivo</a>.</p>
 
 <h2 id="ejemplos">Cuatro prompts para el trabajo</h2>
 
 <p><strong>Imagen de cabecera para un artículo.</strong></p>
-<pre><code>Ilustración plana, estilo editorial, para un artículo sobre gestión
-del tiempo. Un reloj de arena grande sobre un escritorio ordenado,
-con una libreta y una taza. Paleta de azul oscuro y amarillo mostaza,
-fondo liso. Sin texto. Formato 16:9.</code></pre>
+<pre><code>Ilustración plana, estilo editorial, para un artículo sobre gestión del tiempo. Un reloj de arena grande sobre un escritorio ordenado, con una libreta y una taza. Paleta de azul oscuro y amarillo mostaza, fondo liso. Sin texto. Formato 16:9.</code></pre>
 
 <p><strong>Infografía sencilla.</strong></p>
-<pre><code>Infografía vertical con tres pasos numerados: «Planificar»,
-«Ejecutar», «Revisar». Cada paso con un icono lineal simple. Estilo
-limpio, fondo blanco, un solo color de acento verde. Tipografía sans
-serif legible. Escribe el texto exactamente como está entre comillas.</code></pre>
+<pre><code>Infografía vertical con tres pasos numerados: «Planificar», «Ejecutar», «Revisar». Cada paso con un icono lineal simple. Estilo limpio, fondo blanco, un solo color de acento verde. Tipografía sans serif legible. Escribe el texto exactamente como está entre comillas.</code></pre>
 
 <p><strong>Maqueta de producto.</strong></p>
-<pre><code>Fotografía de producto de una botella de vidrio ámbar sin etiqueta
-sobre una superficie de piedra clara, con una rama de romero al lado.
-Luz lateral suave, sombra marcada, fondo neutro desenfocado. Formato
-cuadrado.</code></pre>
+<pre><code>Fotografía de producto de una botella de vidrio ámbar sin etiqueta sobre una superficie de piedra clara, con una rama de romero al lado. Luz lateral suave, sombra marcada, fondo neutro desenfocado. Formato cuadrado.</code></pre>
 
 <p><strong>Imagen para una presentación.</strong></p>
-<pre><code>Imagen conceptual para una diapositiva sobre crecimiento: una escalera
-de bloques de madera que sube hacia la derecha, con una pequeña planta
-en el último bloque. Estilo fotográfico minimalista, mucho espacio
-vacío a la izquierda para poner texto. Formato 16:9.</code></pre>
+<pre><code>Imagen conceptual para una diapositiva sobre crecimiento: una escalera de bloques de madera que sube hacia la derecha, con una pequeña planta en el último bloque. Estilo fotográfico minimalista, mucho espacio vacío a la izquierda para poner texto. Formato 16:9.</code></pre>
 
 <p>Para piezas más elaboradas de diseño (logotipos, carteles, identidad visual) hay diez ejemplos más en la guía de <a href="/guias/prompts-para-diseno-grafico">prompts para diseño gráfico</a>, y si necesitas un cartel para un evento o tu negocio, la de <a href="/guias/hacer-un-cartel-con-ia">hacer un cartel con IA</a> explica cómo montarlo sin letras deformadas. Y si lo que buscas es una idea para la piel, en <a href="/guias/disenar-un-tatuaje-con-ia">diseñar un tatuaje con IA</a> explicamos cómo pedir un diseño que se pueda tatuar.</p>
 
@@ -106,8 +91,7 @@ vacío a la izquierda para poner texto. Formato 16:9.</code></pre>
 
 <p>El error más caro es pulsar «regenerar» una y otra vez esperando que salga bien. Cada vez que regeneras, cambian cosas que sí te gustaban. Es mucho más eficaz pedir cambios concretos sobre la imagen que ya tienes:</p>
 
-<pre><code>Mantén todo igual, pero cambia la chaqueta de la persona de la
-izquierda a color azul marino y quita la taza de la mesa.</code></pre>
+<pre><code>Mantén todo igual, pero cambia la chaqueta de la persona de la izquierda a color azul marino y quita la taza de la mesa.</code></pre>
 
 <ul>
     <li><strong>Un cambio por petición.</strong> Si pides cinco a la vez, alguno se perderá.</li>

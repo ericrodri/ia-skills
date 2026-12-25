@@ -29,7 +29,7 @@ return [
         '¿Puedo usar estas herramientas con información confidencial de clientes?' => 'Depende del plan y de lo que hayas firmado con tu cliente. Los planes de empresa suelen incluir compromisos de no entrenar con tus datos; los gratuitos, no siempre. Antes de pegar un contrato o datos personales, revisa las condiciones de tu plan y tu obligación de confidencialidad.',
         '¿Cada cuánto cambia esta comparación?' => 'Cada pocos meses cambian versiones y funciones, pero las diferencias de carácter que describe esta guía se han mantenido bastante estables. Aun así, si vas a tomar una decisión de compra para un equipo, prueba las dos con tres tareas tuyas antes de firmar.',
     ],
-    'ctaTitle' => 'Prompts probados para tu herramienta',
+    'ctaTitle' => 'Prompts listos para tu herramienta',
     'ctaBody' => 'Cada ficha del catálogo indica con qué herramienta se probó el prompt y cuánto tarda en dar resultado. Filtra por herramienta y quédate con lo que funciona en la que ya pagas.',
     'body' => <<<'HTML'
 <p>Es la pregunta que más se repite en cualquier equipo que empieza a usar IA en serio, y casi siempre se responde mal: con capturas de benchmarks, con la última nota de prensa o con la opinión de alguien que solo ha probado una de las dos.</p>

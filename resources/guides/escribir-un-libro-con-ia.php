@@ -29,7 +29,7 @@ return [
         '¿Cuánto se tarda en escribir un libro con IA?' => 'Depende del libro, pero la IA no acorta mucho la parte que más cuesta: saber qué quieres contar y reescribir. Lo que sí recorta son los atascos, la documentación y la revisión. Una cifra útil para organizarse: 1.000 palabras al día dan un borrador de novela corta en dos o tres meses.',
     ],
     'ctaTitle' => 'Instrucciones de escritura que se reutilizan',
-    'ctaBody' => 'Revisar el tono, buscar repeticiones o comprobar la coherencia de un capítulo son instrucciones que repites cada semana. En el <a href="/skills">catálogo de skills</a> hay instrucciones probadas de redacción y revisión, por ejemplo en <a href="/profesiones/marketing">marketing</a> y <a href="/profesiones/freelancers">autónomos</a>.',
+    'ctaBody' => 'Revisar el tono, buscar repeticiones o comprobar la coherencia de un capítulo son instrucciones que repites cada semana. En el <a href="/skills">catálogo de skills</a> hay instrucciones ya escritas de redacción y revisión, por ejemplo en <a href="/profesiones/marketing">marketing</a> y <a href="/profesiones/freelancers">autónomos</a>.',
     'body' => <<<'HTML'
 <p>La IA puede escribir trescientas páginas en una tarde, y nadie querrá leerlas. Un libro generado de principio a fin se nota a las pocas páginas: frases correctas que no dicen nada, personajes que hablan todos igual, capítulos que repiten la misma estructura. Donde la IA ayuda de verdad es en lo que hace que la mayoría abandone un libro a medias: ordenar las ideas, sostener la estructura durante meses, desatascarse y revisar sin cansarse. Esta guía sirve para novela y para no ficción, con las diferencias señaladas donde importan.</p>
 

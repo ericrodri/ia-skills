@@ -28,7 +28,7 @@ return [
         '¿Puedo crear un avatar de otra persona?' => 'Solo con su permiso. Crear un avatar o un vídeo que habla con la cara o la voz de alguien sin su consentimiento puede vulnerar su derecho a la propia imagen y, si se usa para engañar, ser delito.',
     ],
     'ctaTitle' => 'Instrucciones para contenido visual',
-    'ctaBody' => 'Mantener un personaje igual en cada imagen depende de una buena descripción fija. En el <a href="/skills">catálogo de skills</a> hay instrucciones probadas para <a href="/profesiones/diseno">diseño</a> y <a href="/profesiones/marketing">marketing</a> que te ayudan a crear y reutilizar personajes de marca.',
+    'ctaBody' => 'Mantener un personaje igual en cada imagen depende de una buena descripción fija. En el <a href="/skills">catálogo de skills</a> hay instrucciones ya escritas para <a href="/profesiones/diseno">diseño</a> y <a href="/profesiones/marketing">marketing</a> que te ayudan a crear y reutilizar personajes de marca.',
     'body' => <<<'HTML'
 <p>«Avatar con IA» puede significar tres cosas distintas: una ilustración tuya para usar como foto en redes o en un juego, un personaje que aparece siempre igual en los contenidos de una marca, o un presentador digital que habla en vídeo. Las tres se pueden hacer hoy sin saber dibujar ni editar vídeo. Esta guía explica cómo, y dónde están los límites.</p>
 

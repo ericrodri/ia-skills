@@ -13,7 +13,7 @@ export default defineConfig({
     },
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/prompt-generator.js', 'resources/js/guides.js'],
+            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/prompt-generator.js', 'resources/js/guides.js', 'resources/js/guide-copy.js'],
             refresh: true,
         }),
         vue({

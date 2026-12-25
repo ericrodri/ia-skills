@@ -2,8 +2,10 @@
 
 namespace App\Support;
 
+use App\Models\Skill;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -141,6 +143,15 @@ class SkillSearch
         // «fondo difuminado» (19-12-2026): las fichas dicen «desenfocado».
         'difuminado' => ['desenfocado', 'desenfoque'],
         'difuminar' => ['desenfocar', 'desenfocado', 'desenfoque'],
+        // Palabras corrientes que no daban nada (25-12-2026). «exel» es corta
+        // para correct(), que con menos de seis letras se equivoca demasiado.
+        'exel' => ['excel'],
+        'vintage' => ['retro', 'analogica'],
+        'humanizar' => ['humanizer', 'humaniza'],
+        'agenda' => ['rutina', 'calendario', 'planificacion'],
+        'renuncia' => ['dimision', 'baja'],
+        'dimision' => ['renuncia', 'baja'],
+        'estampado' => ['camiseta', 'camisetas'],
     ];
 
     /**
@@ -311,6 +322,96 @@ class SkillSearch
             ->orderByDesc('skills.popularity');
 
         return true;
+    }
+
+    /**
+     * La búsqueda con las erratas corregidas («curriculun» → «curriculum»), o
+     * null si no hay nada que corregir. Solo para cuando no ha salido nada:
+     * quien la llama enseña qué se ha cambiado, porque puede equivocarse.
+     *
+     * Compara cada palabra desconocida con las del propio catálogo: una letra
+     * de diferencia (dos a partir de diez letras) y la misma inicial. Las de
+     * menos de seis letras no se tocan: «ratón» acababa en «razón».
+     */
+    public static function correct(string $term): ?string
+    {
+        $vocabulary = null;
+        $changed = false;
+
+        $words = array_map(function (string $word) use (&$vocabulary, &$changed) {
+            if (strlen($word) < 6 || ! ctype_alpha($word) || self::synonyms($word) !== [] || in_array($word, self::STOPWORDS, true)) {
+                return $word;
+            }
+
+            $vocabulary ??= self::vocabulary();
+            $fixed = isset($vocabulary[$word]) ? null : self::closest($word, $vocabulary);
+            $changed = $changed || $fixed !== null;
+
+            return $fixed ?? $word;
+        }, preg_split('/[\s\-]+/', self::normalize($term), -1, PREG_SPLIT_NO_EMPTY));
+
+        return $changed ? implode(' ', $words) : null;
+    }
+
+    /** @param  array<string, int>  $vocabulary */
+    private static function closest(string $word, array $vocabulary): ?string
+    {
+        // Dos letras seguidas cambiadas de sitio: «logotpio».
+        for ($i = 0; $i < strlen($word) - 1; $i++) {
+            $swapped = substr($word, 0, $i).$word[$i + 1].$word[$i].substr($word, $i + 2);
+            if (isset($vocabulary[$swapped])) {
+                return $swapped;
+            }
+        }
+
+        $limit = strlen($word) >= 10 ? 2 : 1;
+        $best = null;
+        $bestDistance = $limit + 1;
+
+        // Va de más a menos frecuente: a igual distancia gana la más usada.
+        foreach ($vocabulary as $candidate => $count) {
+            $candidate = (string) $candidate;
+            if ($candidate[0] !== $word[0] || abs(strlen($candidate) - strlen($word)) > $limit) {
+                continue;
+            }
+
+            $distance = levenshtein($word, $candidate);
+            if ($distance < $bestDistance) {
+                $best = $candidate;
+                $bestDistance = $distance;
+            }
+        }
+
+        return $best;
+    }
+
+    /**
+     * Palabras del catálogo (títulos y descripciones) que salen en dos fichas
+     * o más, de más a menos frecuente. Solo escalares: ver CLAUDE.md.
+     *
+     * @return array<string, int>
+     */
+    private static function vocabulary(): array
+    {
+        return Cache::remember('skill_search.vocabulary', now()->addDay(), function () {
+            $counts = [];
+
+            foreach (Skill::published()->toBase()->select('title', 'description')->cursor() as $row) {
+                $words = preg_split('/[^a-z]+/', self::normalize($row->title.' '.$row->description), -1, PREG_SPLIT_NO_EMPTY);
+                foreach (array_unique($words) as $word) {
+                    if (strlen($word) >= 5) {
+                        $counts[$word] = ($counts[$word] ?? 0) + 1;
+                    }
+                }
+            }
+
+            $counts = array_filter($counts, fn (int $n) => $n >= 2);
+            arsort($counts);
+
+            // «promnt» tiene que acabar en «prompt», que luego se descarta, y
+            // las palabras con sinónimos también valen como destino.
+            return $counts + array_fill_keys([...self::STOPWORDS, ...array_keys(self::SYNONYMS)], 1);
+        });
     }
 
     /**

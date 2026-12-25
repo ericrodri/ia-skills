@@ -83,27 +83,17 @@ return [
 
 <h2 id="prompts-cv">Tres prompts para adaptar el CV a una oferta</h2>
 
-<pre><code>1. DIAGNÓSTICO (el que más rinde, y va primero)
-Te paso una oferta de empleo y mi CV actual.
+<pre><code>1. DIAGNÓSTICO (el que más rinde, y va primero) Te paso una oferta de empleo y mi CV actual.
 Devuélveme tres listas:
-A) Requisitos de la oferta que ya cubro, indicando en qué línea
-   exacta de mi CV se ve.
-B) Requisitos que no aparecen en mi CV. Para cada uno, dime qué
-   te haría falta saber de mí para incluirlo. No lo inventes.
-C) Contenido de mi CV que no aporta nada para esta oferta.
+A) Requisitos de la oferta que ya cubro, indicando en qué línea exacta de mi CV se ve.
+B) Requisitos que no aparecen en mi CV. Para cada uno, dime qué te haría falta saber de mí para incluirlo. No lo inventes. C) Contenido de mi CV que no aporta nada para esta oferta.
 Oferta: [pega]  CV: [pega]
 
 2. REORDENAR SIN AÑADIR
-Reescribe la sección de experiencia poniendo primero, dentro de
-cada puesto, lo relevante para esta oferta. No añadas ninguna
-información que no esté ya en mi CV. Máximo cuatro puntos por
-puesto. Si un punto pierde sentido al recortarlo, dímelo.
+Reescribe la sección de experiencia poniendo primero, dentro de cada puesto, lo relevante para esta oferta. No añadas ninguna información que no esté ya en mi CV. Máximo cuatro puntos por puesto. Si un punto pierde sentido al recortarlo, dímelo.
 
 3. REVISIÓN DE QUIEN SELECCIONA
-Eres quien va a leer 200 candidaturas para esta oferta y dedicas
-15 segundos a cada una. Lee mi CV y dime: qué has entendido que
-hago, si pasaría el primer filtro y qué tres cosas te han hecho
-dudar. Sé duro, no me animes.</code></pre>
+Eres quien va a leer 200 candidaturas para esta oferta y dedicas 15 segundos a cada una. Lee mi CV y dime: qué has entendido que hago, si pasaría el primer filtro y qué tres cosas te han hecho dudar. Sé duro, no me animes.</code></pre>
 
 <p>El tercero es el más incómodo y el más útil. El primero es el que hay que ejecutar en toda candidatura seria, porque la lista B suele revelar dos o tres cosas que sí has hecho y nunca habías puesto por escrito.</p>
 
@@ -154,12 +144,9 @@ dudar. Sé duro, no me animes.</code></pre>
 
 <p>Es la parte donde la IA aporta más y donde menos se usa. Un prompt basta:</p>
 
-<pre><code>Te paso la oferta y mi CV. Eres quien va a entrevistarme.
-Dame las 10 preguntas que harías, ordenadas de más a menos
-probable, y marca las 3 que buscan un punto débil de mi perfil.
+<pre><code>Te paso la oferta y mi CV. Eres quien va a entrevistarme. Dame las 10 preguntas que harías, ordenadas de más a menos probable, y marca las 3 que buscan un punto débil de mi perfil.
 No respondas por mí: quiero prepararlas yo.
-Después, dime qué 5 preguntas debería hacer yo al final para
-que se note que entiendo el puesto.</code></pre>
+Después, dime qué 5 preguntas debería hacer yo al final para que se note que entiendo el puesto.</code></pre>
 
 <p>La instrucción de no responder importa: leer respuestas ajenas no prepara nada. Y el bloque final resuelve el momento en el que casi todo el mundo improvisa mal.</p>
 

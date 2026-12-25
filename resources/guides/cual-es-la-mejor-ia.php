@@ -33,8 +33,8 @@ return [
         '¿Cuál es la IA más inteligente ahora mismo?' => 'Las clasificaciones públicas cambian cada pocas semanas y los primeros puestos suelen estar separados por márgenes pequeños. Para el trabajo diario importa más que la herramienta encaje con tus tareas y tus archivos que estar en el número uno de un ranking.',
         '¿Es seguro usar cualquier IA con datos del trabajo?' => 'No. Las versiones gratuitas y personales pueden usar tus conversaciones para entrenar los modelos salvo que lo desactives. Con datos de clientes o información confidencial usa la versión de empresa que haya contratado tu organización o anonimiza antes de pegar nada.',
     ],
-    'ctaTitle' => 'Prompts probados para tu profesión',
-    'ctaBody' => 'Elijas la IA que elijas, rinde mucho más con buenas instrucciones. En el <a href="/skills">catálogo de skills</a> tienes cientos ya probadas, organizadas por profesión.',
+    'ctaTitle' => 'Prompts listos para tu profesión',
+    'ctaBody' => 'Elijas la IA que elijas, rinde mucho más con buenas instrucciones. En el <a href="/skills">catálogo de skills</a> tienes cientos ya escritas, organizadas por profesión.',
     'body' => <<<'HTML'
 <p>«¿Cuál es la mejor IA?» es una de las preguntas que más se buscan sobre inteligencia artificial, y casi todas las respuestas que aparecen son rankings que caducan en un mes. La respuesta útil es otra: no hay una IA mejor para todo, pero sí una mejor para lo que tú haces cada día. Esta guía te ayuda a elegirla sin depender de la clasificación de turno.</p>
 

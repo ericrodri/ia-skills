@@ -54,11 +54,7 @@ return [
 <h2 id="pedir">Cómo pedirle código</h2>
 
 <p>La IA programa tan bien como bien le describes el problema. Compara «hazme un login» con esto:</p>
-<pre><code>Proyecto en Laravel 12 con PostgreSQL. Necesito que el formulario de
-acceso bloquee la cuenta 15 minutos tras 5 intentos fallidos desde la
-misma IP. Usa el limitador de peticiones que trae el framework, no
-añadas paquetes. Escribe también un test que compruebe el bloqueo.
-Antes de escribir código, dime qué ficheros vas a tocar.</code></pre>
+<pre><code>Proyecto en Laravel 12 con PostgreSQL. Necesito que el formulario de acceso bloquee la cuenta 15 minutos tras 5 intentos fallidos desde la misma IP. Usa el limitador de peticiones que trae el framework, no añadas paquetes. Escribe también un test que compruebe el bloqueo. Antes de escribir código, dime qué ficheros vas a tocar.</code></pre>
 
 <p>Cuatro hábitos que mejoran mucho el resultado:</p>
 

@@ -110,22 +110,15 @@ return [
 
 <pre><code>Investiga [pregunta concreta, no un tema].
 
-Decisión que tengo que tomar: [para qué me sirve esto]. Lo que ya sé y
-no hace falta repetir: [contexto]. Alcance: [geografía], [periodo],
-[sector].
+Decisión que tengo que tomar: [para qué me sirve esto]. Lo que ya sé y no hace falta repetir: [contexto]. Alcance: [geografía], [periodo], [sector].
 
-Criterio de fuentes: prioriza fuentes primarias (estudios, registros
-oficiales, documentación del propio fabricante) sobre artículos que las
-resumen. Marca cada afirmación como [PRIMARIA] o [SECUNDARIA].
+Criterio de fuentes: prioriza fuentes primarias (estudios, registros oficiales, documentación del propio fabricante) sobre artículos que las resumen. Marca cada afirmación como [PRIMARIA] o [SECUNDARIA].
 
-Si encuentras discrepancias entre fuentes, NO las resuelvas: exponlas
-con quién sostiene cada versión y de qué fecha es cada dato.
+Si encuentras discrepancias entre fuentes, NO las resuelvas: exponlas con quién sostiene cada versión y de qué fecha es cada dato.
 
-Si algo no puedes confirmar con al menos una fuente primaria, escríbelo
-en una sección final «Sin confirmar» en lugar de omitirlo.
+Si algo no puedes confirmar con al menos una fuente primaria, escríbelo en una sección final «Sin confirmar» en lugar de omitirlo.
 
-Formato: máximo [n] páginas. Cada cifra con su fecha y su fuente al
-lado. Termina con las tres preguntas que quedan abiertas.</code></pre>
+Formato: máximo [n] páginas. Cada cifra con su fecha y su fuente al lado. Termina con las tres preguntas que quedan abiertas.</code></pre>
 
 <p>Las dos instrucciones que más cambian el resultado son la de no resolver discrepancias y la de la sección «Sin confirmar». La primera preserva la información más valiosa, que es dónde el campo no está de acuerdo consigo mismo. La segunda convierte el silencio en algo visible: sin ella, lo que el sistema no encontró simplemente no aparece, y un hueco invisible es indistinguible de una ausencia real.</p>
 

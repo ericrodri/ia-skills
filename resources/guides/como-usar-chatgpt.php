@@ -45,11 +45,7 @@ return [
 </ol>
 
 <p>Un ejemplo de instrucciones personalizadas:</p>
-<pre><code>Soy responsable de marketing en una empresa de software B2B de
-40 personas. Respóndeme en español de España, sin rodeos, con listas
-cuando haya varios puntos. Si te falta información para hacer bien
-una tarea, pregúntame antes de responder. Si no estás seguro de un
-dato, dilo.</code></pre>
+<pre><code>Soy responsable de marketing en una empresa de software B2B de 40 personas. Respóndeme en español de España, sin rodeos, con listas cuando haya varios puntos. Si te falta información para hacer bien una tarea, pregúntame antes de responder. Si no estás seguro de un dato, dilo.</code></pre>
 
 <h2 id="pedir">Cómo pedirle las cosas</h2>
 
@@ -63,11 +59,7 @@ dato, dilo.</code></pre>
 </ul>
 
 <p>No es lo mismo «escríbeme un correo para un cliente» que esto:</p>
-<pre><code>Tengo que responder a un cliente que se queja de que su pedido llegó
-con tres días de retraso. Fue culpa de la empresa de transporte, pero
-no quiero echar balones fuera. Escribe una respuesta breve, cordial y
-que ofrezca un 10 % de descuento en el próximo pedido. Este es su
-correo: [pega el correo]</code></pre>
+<pre><code>Tengo que responder a un cliente que se queja de que su pedido llegó con tres días de retraso. Fue culpa de la empresa de transporte, pero no quiero echar balones fuera. Escribe una respuesta breve, cordial y que ofrezca un 10 % de descuento en el próximo pedido. Este es su correo: [pega el correo]</code></pre>
 
 <p>Y la segunda regla: <strong>no te quedes con la primera respuesta</strong>. Pide cambios concretos («más corto», «quita el segundo párrafo», «menos formal») igual que corregirías a una persona. Hay más técnicas en la guía de <a href="/guias/como-escribir-prompts-efectivos">prompts efectivos</a>.</p>
 

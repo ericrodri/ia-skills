@@ -29,7 +29,7 @@ return [
         '¿Y si tengo que dar el discurso en otro idioma?' => 'Escríbelo primero en tu idioma, con tus anécdotas, y pide después la traducción pidiendo frases cortas y fáciles de pronunciar. Pide también que marque las palabras difíciles y escucha la pronunciación con una herramienta de texto a voz antes de ensayar.',
     ],
     'ctaTitle' => 'Instrucciones de redacción que se reutilizan',
-    'ctaBody' => 'Presentar un proyecto, abrir una reunión o despedir a un compañero son discursos que se repiten. En el <a href="/skills">catálogo de skills</a> hay instrucciones probadas para presentaciones y comunicación, por ejemplo en <a href="/profesiones/rrhh">recursos humanos</a>, <a href="/profesiones/ventas">ventas</a> y <a href="/profesiones/marketing">marketing</a>.',
+    'ctaBody' => 'Presentar un proyecto, abrir una reunión o despedir a un compañero son discursos que se repiten. En el <a href="/skills">catálogo de skills</a> hay instrucciones ya escritas para presentaciones y comunicación, por ejemplo en <a href="/profesiones/rrhh">recursos humanos</a>, <a href="/profesiones/ventas">ventas</a> y <a href="/profesiones/marketing">marketing</a>.',
     'body' => <<<'HTML'
 <p>Un discurso escrito por la IA sin tu ayuda se reconoce en la segunda frase: «hoy estamos aquí reunidos para celebrar el amor» podría ser de cualquier boda, y «ha sido un pilar fundamental de este equipo» de cualquier jubilación. La IA es muy buena en dos cosas que cuestan mucho: ordenar lo que tú recuerdas y ajustar el texto para que se diga bien en voz alta. Los recuerdos, las anécdotas y el tono los pones tú. Esta guía sirve para bodas, brindis, despedidas, funerales y discursos de trabajo.</p>
 

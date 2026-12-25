@@ -30,7 +30,7 @@ return [
         '¿Gasta más energía generar imágenes con IA que escribir texto?' => 'Sí. Generar una imagen exige bastante más cálculo que responder con texto, y un vídeo, muchísimo más, porque son decenas de imágenes por segundo. Repetir la misma imagen diez veces hasta que sale bien multiplica el gasto por diez, así que pedirla bien a la primera es también la opción más eficiente.',
     ],
     'ctaTitle' => 'Pedirlo bien a la primera también ahorra',
-    'ctaBody' => 'Cada vez que repites una respuesta o regeneras una imagen, el gasto se multiplica. Los prompts del <a href="/skills">catálogo de skills</a> están probados para que salga bien al primer intento, y en <a href="/guias/como-escribir-prompts-efectivos">cómo escribir prompts efectivos</a> explicamos cómo escribir los tuyos.',
+    'ctaBody' => 'Cada vez que repites una respuesta o regeneras una imagen, el gasto se multiplica. Los prompts del <a href="/skills">catálogo de skills</a> están escritos para que salga bien al primer intento, y en <a href="/guias/como-escribir-prompts-efectivos">cómo escribir prompts efectivos</a> explicamos cómo escribir los tuyos.',
     'body' => <<<'HTML'
 <p>«Cada vez que le preguntas algo a ChatGPT se gasta una botella de agua.» La frase circula desde 2023 y se repite en clase, en el trabajo y en redes. En 2025, OpenAI y Google publicaron sus propias cifras, y dicen algo muy distinto: unas pocas gotas por pregunta.</p>
 

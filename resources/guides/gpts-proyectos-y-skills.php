@@ -32,7 +32,7 @@ return [
         '¿Se pueden versionar y revisar estos activos como código?' => 'Los skills sí, y esa es su ventaja principal: al ser ficheros de texto en un repositorio, pasan por pull request, tienen historial y se puede saber quién cambió qué y por qué. Los GPTs y los proyectos se editan en una interfaz web sin historial visible ni revisión previa, así que la disciplina hay que ponerla fuera: mantener el texto de las instrucciones en un fichero versionado y tratar la interfaz como el sitio donde se publica, no donde se escribe.',
     ],
     'ctaTitle' => 'Mil prompts ya empaquetados por profesión',
-    'ctaBody' => 'El catálogo es exactamente esto aplicado a escala: instrucciones probadas, listas para pegar en un proyecto o convertir en skill. Empieza por <a href="/profesiones/marketing">Marketing</a>, <a href="/profesiones/desarrollo">Desarrollo</a> o <a href="/profesiones/rrhh">RRHH</a>.',
+    'ctaBody' => 'El catálogo es exactamente esto aplicado a escala: instrucciones ya escritas, listas para pegar en un proyecto o convertir en skill. Empieza por <a href="/profesiones/marketing">Marketing</a>, <a href="/profesiones/desarrollo">Desarrollo</a> o <a href="/profesiones/rrhh">RRHH</a>.',
     'body' => <<<'HTML'
 <p>Hace tres semanas escribiste el prompt que por fin devolvía el informe con el formato correcto. Lo recuerdas: llevaba el contexto de la empresa, dos ejemplos y la instrucción rara que arreglaba el tono. Hoy lo necesitas otra vez y no aparece. Está en alguna conversación de un jueves, entre otras cuarenta.</p>
 

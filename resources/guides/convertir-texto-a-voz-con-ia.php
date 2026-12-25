@@ -29,7 +29,7 @@ return [
         '¿Cómo hago que la voz de la IA no suene robótica?' => 'Escribe frases cortas, como hablarías, y pon la puntuación pensando en las pausas. Escribe los números, siglas y nombres extranjeros como se pronuncian, genera por párrafos para poder repetir solo lo que falle y prueba dos o tres voces antes de decidir: cada una encaja con un tipo de texto.',
     ],
     'ctaTitle' => 'Guiones que suenan bien',
-    'ctaBody' => 'Una buena locución empieza por un buen guion. En el <a href="/skills">catálogo de skills</a> hay instrucciones probadas para escribir guiones y piezas de audio, por ejemplo en <a href="/profesiones/marketing">marketing</a> y <a href="/profesiones/freelancers">autónomos</a>.',
+    'ctaBody' => 'Una buena locución empieza por un buen guion. En el <a href="/skills">catálogo de skills</a> hay instrucciones ya escritas para escribir guiones y piezas de audio, por ejemplo en <a href="/profesiones/marketing">marketing</a> y <a href="/profesiones/freelancers">autónomos</a>.',
     'body' => <<<'HTML'
 <p>Convertir texto a voz ya no da como resultado esa voz metálica que leía las estaciones del metro. Las voces sintéticas actuales respiran, entonan y, con un texto bien preparado, cuesta distinguirlas de una locución grabada. Sirven para narrar un vídeo, escuchar un documento mientras conduces o publicar un artículo también en audio. Esta guía explica qué herramienta usar, cómo escribir para que suene natural y qué voces puedes usar sin meterte en problemas.</p>
 

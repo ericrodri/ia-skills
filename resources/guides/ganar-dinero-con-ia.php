@@ -29,7 +29,7 @@ return [
         '¿Necesito saber programar?' => 'No. La mayoría de las formas de ganar dinero con IA usan asistentes de chat y herramientas visuales. Saber automatizar sin programar, con herramientas como n8n, Make o Zapier, abre algunos servicios más.',
     ],
     'ctaTitle' => 'Instrucciones listas para vender tu trabajo',
-    'ctaBody' => 'Propuestas, presupuestos, entregables y seguimiento de clientes se repiten en cada encargo. En el <a href="/skills">catálogo de skills</a> hay instrucciones probadas para <a href="/profesiones/freelancers">freelancers</a> y <a href="/profesiones/marketing">marketing</a> que puedes adaptar a tu servicio.',
+    'ctaBody' => 'Propuestas, presupuestos, entregables y seguimiento de clientes se repiten en cada encargo. En el <a href="/skills">catálogo de skills</a> hay instrucciones ya escritas para <a href="/profesiones/freelancers">freelancers</a> y <a href="/profesiones/marketing">marketing</a> que puedes adaptar a tu servicio.',
     'body' => <<<'HTML'
 <p>«Ganar dinero con IA» es una de las búsquedas que más ha crecido desde que llegó ChatGPT, y también una de las que más basura atrae: vídeos con ingresos pasivos garantizados, cursos que enseñan a vender cursos y tiendas llenas de libros generados que nadie lee. Detrás hay una realidad más aburrida y más útil: la IA cambia cuánto rinde una hora de trabajo. Esta guía separa lo que funciona de lo que no.</p>
 

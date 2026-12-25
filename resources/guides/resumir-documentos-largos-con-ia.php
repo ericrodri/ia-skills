@@ -102,21 +102,13 @@ return [
 <p>El orden importa. El error habitual es empezar por el resumen; el mapa primero da mucho mejor resultado, porque te dice qué preguntar. Si ese mapa lo quieres como diagrama para estudiar o presentar, está explicado en <a href="/guias/mapas-mentales-y-esquemas-con-ia">mapas mentales y esquemas con IA</a>.</p>
 
 <pre><code>1. MAPA (siempre el primero)
-Antes de resumir nada, dame el índice real de este documento:
-apartados, qué páginas ocupa cada uno y en una línea de qué trata.
-No interpretes ni valores todavía.
+Antes de resumir nada, dame el índice real de este documento: apartados, qué páginas ocupa cada uno y en una línea de qué trata. No interpretes ni valores todavía.
 
 2. RESUMEN CITADO
-Resume el documento en 15 puntos como máximo. Cada punto acaba
-con la página o el apartado de donde sale, entre corchetes.
-Si un punto no puedes localizarlo, márcalo como [sin localizar].
-No incluyas nada que no esté en el texto.
+Resume el documento en 15 puntos como máximo. Cada punto acaba con la página o el apartado de donde sale, entre corchetes. Si un punto no puedes localizarlo, márcalo como [sin localizar]. No incluyas nada que no esté en el texto.
 
 3. PREGUNTA DIRECTA (una por asunto)
-En este documento, ¿qué dice exactamente sobre [asunto]?
-Cita el párrafo literal y su página. Si no dice nada, responde
-"no aparece" y no completes con lo habitual en documentos
-de este tipo.</code></pre>
+En este documento, ¿qué dice exactamente sobre [asunto]? Cita el párrafo literal y su página. Si no dice nada, responde "no aparece" y no completes con lo habitual en documentos de este tipo.</code></pre>
 
 <p>La última línea del tercer prompt es la que evita el fallo más traicionero: sin ella, cuando el documento no dice nada sobre el asunto, el modelo tiende a rellenar con lo que suele decir un documento de ese tipo. Es una respuesta plausible, útil y falsa.</p>
 
@@ -124,9 +116,7 @@ de este tipo.</code></pre>
 
 <p>Una vez tienes el resumen, la pregunta más rentable de todo el proceso:</p>
 
-<pre><code>Del documento completo, ¿qué has dejado fuera del resumen
-que alguien podría considerar relevante? Lista los apartados
-que has resumido en una línea o menos y di qué contienen.</code></pre>
+<pre><code>Del documento completo, ¿qué has dejado fuera del resumen que alguien podría considerar relevante? Lista los apartados que has resumido en una línea o menos y di qué contienen.</code></pre>
 
 <p>No es infalible —el modelo no tiene un registro fiel de sus propios descartes— pero funciona sorprendentemente bien para lo que importa: <strong>señalar las zonas del documento que el resumen tocó por encima</strong>. Ahí es donde suele estar la excepción que te interesaba. Es el mismo movimiento que en la <a href="/guias/ia-para-reuniones-y-actas">guía de actas de reunión</a> resulta más útil de todo el acta: preguntar por lo que quedó sin cerrar en vez de por lo que se dijo.</p>
 

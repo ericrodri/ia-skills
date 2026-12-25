@@ -30,7 +30,7 @@ return [
         '¿Puedo pedir un tatuaje al estilo de un tatuador famoso?' => 'Puedes inspirarte en un estilo general, como el tradicional o el blackwork, pero pedir a la IA que imite a un artista concreto y tatuarlo es copiar su trabajo. Si te gusta su estilo, lo justo es pedirle el diseño a esa persona.',
     ],
     'ctaTitle' => 'Instrucciones para crear imágenes',
-    'ctaBody' => 'Describir bien una imagen es una habilidad que sirve para mucho más que tatuajes. En el <a href="/skills">catálogo de skills</a> hay prompts probados de <a href="/profesiones/diseno">diseño</a> para ilustración, logotipos y estilos gráficos.',
+    'ctaBody' => 'Describir bien una imagen es una habilidad que sirve para mucho más que tatuajes. En el <a href="/skills">catálogo de skills</a> hay prompts ya escritos de <a href="/profesiones/diseno">diseño</a> para ilustración, logotipos y estilos gráficos.',
     'body' => <<<'HTML'
 <p>Buscar ideas para un tatuaje solía significar horas en Pinterest y en los perfiles de tatuadores. Con un generador de imágenes puedes describir lo que tienes en la cabeza y ver en segundos diez versiones distintas, en diferentes estilos y tamaños. Es una forma excelente de aclarar qué quieres. Esta guía explica cómo sacarle partido y qué cosas la IA todavía no sabe hacer cuando el lienzo es tu piel.</p>
 

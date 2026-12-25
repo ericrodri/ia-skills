@@ -31,7 +31,7 @@ return [
         '¿Hay aplicación de ChatGPT para Linux?' => 'No hay aplicación oficial de ChatGPT, Claude ni Gemini para Linux de escritorio. Lo recomendable es usar la web en el navegador e instalarla como aplicación desde el propio navegador, que crea un acceso directo con ventana propia. Los programas para Linux que circulan con esos nombres son proyectos de terceros, que conviene evitar si no sabes quién los mantiene.',
     ],
     'ctaTitle' => 'Ten tus prompts a mano en cualquier aplicación',
-    'ctaBody' => 'La aplicación cambia, el prompt no. En el <a href="/skills">catálogo de skills</a> tienes instrucciones probadas para copiar en ChatGPT, Claude o Gemini, ordenadas por <a href="/guias/prompts-de-ia-por-profesion">profesión</a>.',
+    'ctaBody' => 'La aplicación cambia, el prompt no. En el <a href="/skills">catálogo de skills</a> tienes instrucciones ya escritas para copiar en ChatGPT, Claude o Gemini, ordenadas por <a href="/guias/prompts-de-ia-por-profesion">profesión</a>.',
     'body' => <<<'HTML'
 <p>Durante años, usar ChatGPT en el ordenador significaba tener una pestaña del navegador siempre abierta. Hoy los tres grandes asistentes tienen aplicación oficial para Windows y Mac, gratuita, y las tres hacen algo que la web no puede: aparecer encima de cualquier programa con un atajo de teclado.</p>
 

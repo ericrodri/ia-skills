@@ -30,7 +30,7 @@ return [
         '¿Cuánto tiempo ahorra la IA en redes sociales?' => 'Donde más ahorra es en la planificación, en adaptar un mismo contenido a varias redes y en los primeros borradores. Quien gestiona varias cuentas suele recuperar varias horas a la semana, siempre que siga dedicando tiempo a revisar y a hablar con su comunidad.',
     ],
     'ctaTitle' => 'Skills de marketing y redes sociales',
-    'ctaBody' => 'En la <a href="/profesiones/marketing">sección de marketing</a> hay instrucciones probadas para calendarios de contenido, publicaciones y análisis de campañas. También puedes buscar en el <a href="/skills">catálogo completo</a>.',
+    'ctaBody' => 'En la <a href="/profesiones/marketing">sección de marketing</a> hay instrucciones ya escritas para calendarios de contenido, publicaciones y análisis de campañas. También puedes buscar en el <a href="/skills">catálogo completo</a>.',
     'body' => <<<'HTML'
 <p>Gestionar redes sociales es una mezcla de trabajo creativo y trabajo mecánico: tener la idea es lo difícil; adaptarla a cinco formatos, programarla y responder a cuarenta comentarios es lo que se come el tiempo. La IA es muy buena en la segunda parte y bastante mediocre en la primera. Quien la usa al revés acaba publicando lo mismo que todos los demás.</p>
 
@@ -49,24 +49,15 @@ return [
 
 <p>Si le pides «escribe un post de LinkedIn sobre productividad», obtendrás el mismo post que otras mil personas. Antes de pedirle nada, dale material tuyo. Guarda estas instrucciones en un proyecto, un GPT o una habilidad de Gemini para no repetirlas:</p>
 <pre><code>Estas son cinco publicaciones mías que funcionaron bien: [pégalas].
-Analiza mi estilo: longitud de frases, tono, cómo empiezo, cómo
-cierro, qué palabras uso y cuáles nunca uso. Resúmelo en una lista
-de reglas. A partir de ahora, escribe siguiendo esas reglas.
-Nunca empieces con una pregunta retórica, no uses emojis salvo que
-te lo pida y no termines con «¿Y tú qué opinas?».</code></pre>
+Analiza mi estilo: longitud de frases, tono, cómo empiezo, cómo cierro, qué palabras uso y cuáles nunca uso. Resúmelo en una lista de reglas. A partir de ahora, escribe siguiendo esas reglas. Nunca empieces con una pregunta retórica, no uses emojis salvo que te lo pida y no termines con «¿Y tú qué opinas?».</code></pre>
 
 <p>Revisa la lista de reglas que te devuelve y corrígela. Ese documento de estilo es lo más valioso de todo el proceso. Cómo detectar y quitar las fórmulas típicas de la IA lo explicamos en <a href="/guias/se-nota-si-un-texto-lo-escribe-una-ia">¿se nota si un texto lo escribe una IA?</a></p>
 
 <h2 id="calendario">Planificar un mes en una tarde</h2>
 
 <p>El calendario es donde más tiempo se ahorra. Llega con tu materia prima (novedades del mes, preguntas que te hacen los clientes, fechas señaladas de tu sector) y pídele que la ordene:</p>
-<pre><code>Tengo una clínica de fisioterapia en Valencia. Publicamos en
-Instagram tres veces por semana y en Google Business Profile una.
-Este mes: abrimos horario de tarde, llega el calor y aumentan las
-consultas por esguinces de pádel. Propón un calendario de octubre
-en tabla: fecha, red, formato, idea en una frase y objetivo. Mezcla
-consejos útiles, casos reales (los pondré yo) y promoción, con no
-más de una publicación promocional de cada cuatro.</code></pre>
+<pre><code>Tengo una clínica de fisioterapia en Valencia. Publicamos en Instagram tres veces por semana y en Google Business Profile una.
+Este mes: abrimos horario de tarde, llega el calor y aumentan las consultas por esguinces de pádel. Propón un calendario de octubre en tabla: fecha, red, formato, idea en una frase y objetivo. Mezcla consejos útiles, casos reales (los pondré yo) y promoción, con no más de una publicación promocional de cada cuatro.</code></pre>
 
 <p>Pídele la tabla, no los textos: primero decides qué publicar y después redactas. Si tu negocio es local, combínalo con lo que explicamos en <a href="/guias/seo-local-con-ia">SEO local con IA</a>.</p>
 

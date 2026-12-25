@@ -30,7 +30,7 @@ return [
         '¿Sirve la IA para preparar exámenes de oposiciones?' => 'Sirve para generar preguntas de repaso, explicarte un tema de otra forma y practicar el desarrollo de temas. Con la legislación hay que ir con cuidado: los modelos confunden versiones de una norma y citan artículos que no existen. Comprueba siempre el texto en el boletín oficial.',
     ],
     'ctaTitle' => 'Skills de aprendizaje y formación',
-    'ctaBody' => 'Planes de estudio, aprendizaje de idiomas, tutorías o educación STEM: busca «aprendizaje» o «educación» en el <a href="/skills">catálogo de skills</a> para encontrar instrucciones ya probadas.',
+    'ctaBody' => 'Planes de estudio, aprendizaje de idiomas, tutorías o educación STEM: busca «aprendizaje» o «educación» en el <a href="/skills">catálogo de skills</a> para encontrar instrucciones ya escritas.',
     'body' => <<<'HTML'
 <p>Aprender cuesta. Esa frase, que suena a abuela, es lo que dice casi toda la investigación sobre el estudio: recordamos lo que nos obliga a esforzarnos, no lo que leemos cómodamente. La IA puede quitarte ese esfuerzo o ponerlo en el sitio justo. Esta guía va de lo segundo.</p>
 
@@ -61,29 +61,19 @@ return [
 <h2 id="prompts">Prompts para cada momento</h2>
 
 <p><strong>Cuando no entiendes algo</strong></p>
-<pre><code>Estoy en 1.º de Bachillerato y no entiendo qué es una derivada.
-Explícamelo con un ejemplo cotidiano, sin fórmulas al principio.
-Después hazme una pregunta para comprobar si lo he entendido. No
-sigas hasta que responda.</code></pre>
+<pre><code>Estoy en 1.º de Bachillerato y no entiendo qué es una derivada. Explícamelo con un ejemplo cotidiano, sin fórmulas al principio. Después hazme una pregunta para comprobar si lo he entendido. No sigas hasta que responda.</code></pre>
 
 <p><strong>Cuando te atascas en un ejercicio</strong></p>
-<pre><code>Este es el ejercicio y esto es lo que he hecho yo: [tu intento].
-No me des la solución. Dime solo en qué paso me he equivocado y
-dame una pista para seguir.</code></pre>
+<pre><code>Este es el ejercicio y esto es lo que he hecho yo: [tu intento]. No me des la solución. Dime solo en qué paso me he equivocado y dame una pista para seguir.</code></pre>
 
 <p><strong>Para repasar antes de un examen</strong></p>
-<pre><code>Hazme 10 preguntas sobre este tema, de una en una, de más fácil a más
-difícil. Espera mi respuesta antes de pasar a la siguiente. Al final,
-dime qué partes tengo que repasar.</code></pre>
+<pre><code>Hazme 10 preguntas sobre este tema, de una en una, de más fácil a más difícil. Espera mi respuesta antes de pasar a la siguiente. Al final, dime qué partes tengo que repasar.</code></pre>
 
 <p><strong>Para comprobar si sabes explicarlo</strong></p>
-<pre><code>Voy a explicarte la fotosíntesis como si tú tuvieras 12 años. Cuando
-termine, dime qué he explicado mal, qué me he dejado y qué pregunta
-me haría un profesor para pillarme.</code></pre>
+<pre><code>Voy a explicarte la fotosíntesis como si tú tuvieras 12 años. Cuando termine, dime qué he explicado mal, qué me he dejado y qué pregunta me haría un profesor para pillarme.</code></pre>
 
 <p><strong>Para escribir mejor, no para que escriba por ti</strong></p>
-<pre><code>Te paso mi redacción. No la reescribas. Señala las tres frases menos
-claras y explícame por qué lo son, para que las corrija yo.</code></pre>
+<pre><code>Te paso mi redacción. No la reescribas. Señala las tres frases menos claras y explícame por qué lo son, para que las corrija yo.</code></pre>
 
 <p>La frase clave en casi todos es «no me des la solución» o «espera mi respuesta». Sin ella, el modelo tiende a resolverlo todo de golpe. Hay más ideas sobre cómo pedir las cosas en la guía de <a href="/guias/como-escribir-prompts-efectivos">prompts efectivos</a>.</p>
 

@@ -115,8 +115,7 @@ return [
 2. FILTRO       Descartar notificaciones automáticas y copias
 3. MODELO       Clasificar en: facturación | incidencia | comercial | otro
                 Extraer: cliente, urgencia (alta/media/baja), resumen en 1 frase
-4. VALIDACIÓN   ¿La categoría es una de las cuatro? ¿La urgencia, una de las tres?
-                Si no → etiquetar "revisar a mano" y parar
+4. VALIDACIÓN   ¿La categoría es una de las cuatro? ¿La urgencia, una de las tres? Si no → etiquetar "revisar a mano" y parar
 5. ACCIÓN       Etiquetar, asignar responsable y anotar en la hoja de registro
 6. AVISO        Solo si urgencia = alta, mensaje al canal del equipo</code></pre>
 
@@ -124,15 +123,11 @@ return [
 
 <p>El prompt del paso 3, escrito para ser validable:</p>
 
-<pre><code>Clasifica este mensaje. Responde SOLO con un objeto JSON con
-exactamente estas cuatro claves y ningún texto adicional:
+<pre><code>Clasifica este mensaje. Responde SOLO con un objeto JSON con exactamente estas cuatro claves y ningún texto adicional:
 
 {
-  "categoria": una de ["facturacion","incidencia","comercial","otro"],
-  "urgencia": una de ["alta","media","baja"],
-  "cliente": nombre si aparece, o null,
-  "resumen": una frase de menos de 20 palabras
-}
+  "categoria": una de ["facturacion","incidencia","comercial","otro"], "urgencia": una de ["alta","media","baja"], "cliente": nombre si aparece, o null,
+  "resumen": una frase de menos de 20 palabras }
 
 Si dudas entre dos categorías, usa "otro".
 No inventes el nombre del cliente: si no aparece, pon null.

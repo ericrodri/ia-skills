@@ -81,6 +81,11 @@ guardados (26 reales) puestos por los seeders, y ordenaba el catálogo con ellos
 - Las listas usan `SkillCard` (se pulsa entera; los enlaces de dentro llevan
   `relative z-10`). Los datos van en una línea de texto, no en etiquetas de color.
 - Solo un botón violeta por zona: «Copiar prompt». «Abrir en…» es el segundo.
+- Los prompts de las guías van en `<pre><code>` sin atributos y sin cortar las
+  líneas a mano: `App\Support\GuideCopies` les pone el botón «Copiar» y el
+  ancho lo ajusta el navegador. Cuenta copias por guía (`guide_copies`).
+- Si una búsqueda no da nada, `SkillSearch::correct()` prueba a corregir la
+  errata y la página dice qué ha cambiado. Sigue apuntándose como fallida.
 - `/guias` lleva todas las guías en el HTML; `resources/js/guides.js` solo oculta.
 - No vuelvas a poner «Experto verificado»: no hay ninguna verificación detrás.
 

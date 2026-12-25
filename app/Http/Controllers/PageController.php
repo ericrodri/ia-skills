@@ -44,6 +44,19 @@ class PageController extends Controller
 
         Seo::share([
             'title' => 'Cómo usar los prompts y skills de IA de ia-skills',
+            'fallback' => [
+                'heading' => 'Cómo usar las skills de ia-skills en tres pasos',
+                'paragraphs' => [
+                    'Cada ficha es un prompt profesional o un skill listo para instalar: lo copias, rellenas tus datos y lo ejecutas en Claude, ChatGPT o Gemini.',
+                    '1. Encuentra la skill: busca por profesión o usa el buscador. Filtra por dificultad para encontrar la que encaja con tu situación.',
+                    '2. Rellena las variables: sustituye los campos en [CORCHETES] con tu información real. Cuanto más específico seas, mejor será el resultado.',
+                    '3. Obtén el resultado: pulsa «Abrir en Claude» o copia el prompt. Revisa el resultado y pide cambios en el mismo chat.',
+                ],
+                'links' => [
+                    'Qué es un skill de IA y en qué se diferencia de un prompt' => route('guides.show', ['slug' => 'que-es-un-skill-de-ia']),
+                    'Generador de prompts' => route('prompt-generator'),
+                ],
+            ],
             'description' => 'Cómo usar las skills de ia-skills en tres pasos: copia el prompt, rellena tus datos y ejecútalo en Claude, ChatGPT o Gemini. Y cómo instalar skills y plugins.',
             'canonical' => route('how-it-works'),
             'schema' => [

@@ -29,7 +29,7 @@ return [
         '¿Cómo quito Copilot de Windows?' => 'En Windows 11 Copilot es una aplicación: puedes desanclarla de la barra de tareas o desinstalarla desde Configuración, Aplicaciones, Aplicaciones instaladas. En Edge, el botón de Copilot se oculta desde la configuración de la barra lateral. En equipos de empresa, lo decide el departamento de sistemas.',
     ],
     'ctaTitle' => 'Instrucciones listas para cualquier asistente',
-    'ctaBody' => 'Lo que cuenta es cómo le pides las cosas. En el <a href="/skills">catálogo de skills</a> hay instrucciones probadas por profesión, por ejemplo para <a href="/profesiones/finanzas">finanzas</a> o <a href="/profesiones/freelancers">autónomos</a>, que funcionan igual en Copilot que en cualquier otro chat.',
+    'ctaBody' => 'Lo que cuenta es cómo le pides las cosas. En el <a href="/skills">catálogo de skills</a> hay instrucciones ya escritas por profesión, por ejemplo para <a href="/profesiones/finanzas">finanzas</a> o <a href="/profesiones/freelancers">autónomos</a>, que funcionan igual en Copilot que en cualquier otro chat.',
     'body' => <<<'HTML'
 <p>Copilot es probablemente la inteligencia artificial que más gente tiene a mano sin haberla buscado: viene en Windows 11, en el navegador Edge y en la barra de tareas de millones de ordenadores de oficina. Y aun así, mucha gente solo lo ha abierto por error. Esta guía explica qué es, qué sabe hacer bien y qué conviene ajustar antes de contarle nada.</p>
 

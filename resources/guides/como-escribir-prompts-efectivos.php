@@ -29,7 +29,7 @@ return [
         '¿Por qué el mismo prompt da resultados distintos cada vez?' => 'Porque hay aleatoriedad en la generación. Si necesitas consistencia, fija el formato de salida con un ejemplo y añade criterios explícitos de decisión: cuanto menos margen dejes, menos varía el resultado.',
         '¿Cuándo conviene partir un prompt en varios pasos?' => 'Cuando la tarea incluye una decisión intermedia que quieres revisar. Pedir "investiga y luego escribe" en un solo mensaje te da un texto construido sobre una investigación que no has visto. Sepáralo y revisa el paso intermedio.',
     ],
-    'ctaTitle' => 'Prompts ya escritos y probados',
+    'ctaTitle' => 'Prompts ya escritos',
     'ctaBody' => 'La teoría está bien, pero para las tareas habituales de cada profesión ya hay prompts escritos con esta estructura, con los campos variables marcados entre corchetes para que solo los rellenes.',
     'body' => <<<'HTML'
 <p>Casi todo el mundo culpa a la herramienta. «Le he preguntado y me ha dado una respuesta genérica.» Sí: porque la pregunta también lo era.</p>
@@ -58,25 +58,18 @@ return [
 
 <p>El mismo encargo de antes, con las cinco piezas:</p>
 
-<pre><code>Vendo software de gestión de turnos a clínicas dentales
-pequeñas (2-5 sillones). Hace 12 días envié una propuesta
-de 4.800 €/año a la responsable de administración de una
-clínica de Valencia. Le gustó la demo. No ha respondido a
-mi email de seguimiento de hace 6 días.
+<pre><code>Vendo software de gestión de turnos a clínicas dentales pequeñas (2-5 sillones). Hace 12 días envié una propuesta de 4.800 €/año a la responsable de administración de una clínica de Valencia. Le gustó la demo. No ha respondido a mi email de seguimiento de hace 6 días.
 
 Escribe un email de tercer contacto.
 
 Criterios:
-- Que dé una salida digna: es posible que la decisión no
-  dependa de ella y esté esperando a su socio.
+- Que dé una salida digna: es posible que la decisión no dependa de ella y esté esperando a su socio.
 - Aportar algo nuevo, no repetir la propuesta.
 - Sin presión artificial: no hay descuento que caduque.
 
-Formato: máximo 90 palabras, tono de tú, sin asunto
-tipo "¿sigues ahí?".
+Formato: máximo 90 palabras, tono de tú, sin asunto tipo "¿sigues ahí?".
 
-No: no uses "solo quería hacer seguimiento" ni preguntes
-si recibió el email anterior.</code></pre>
+No: no uses "solo quería hacer seguimiento" ni preguntes si recibió el email anterior.</code></pre>
 
 <p>Es más largo de escribir. Y produce un email que se puede enviar sin retocar, lo que en total cuesta menos tiempo.</p>
 

@@ -29,7 +29,7 @@ return [
         '¿Puedo exportar el mapa a PowerPoint o PDF?' => 'Sí. Los visores de Mermaid y Markmap exportan a imagen o SVG, que se inserta en cualquier presentación o documento. Muchas aplicaciones de mapas mentales importan también listas en formato Markdown.',
     ],
     'ctaTitle' => 'Instrucciones para ordenar información',
-    'ctaBody' => 'Resumir, estructurar y presentar información son tareas que se repiten. En el <a href="/skills">catálogo de skills</a> hay instrucciones probadas para <a href="/profesiones/product-management">product management</a> y <a href="/profesiones/rrhh">recursos humanos</a> que convierten documentos en esquemas claros.',
+    'ctaBody' => 'Resumir, estructurar y presentar información son tareas que se repiten. En el <a href="/skills">catálogo de skills</a> hay instrucciones ya escritas para <a href="/profesiones/product-management">product management</a> y <a href="/profesiones/rrhh">recursos humanos</a> que convierten documentos en esquemas claros.',
     'body' => <<<'HTML'
 <p>Hacer un mapa mental a mano lleva tiempo: leer el tema, sacar las ideas principales, decidir qué cuelga de qué y dibujarlo. La IA hace los tres primeros pasos en segundos y, con un truco sencillo, también el dibujo. Esta guía explica cómo pedirlo, cómo convertirlo en un mapa visual sin instalar nada y cómo usarlo para estudiar sin que la IA piense por ti.</p>
 

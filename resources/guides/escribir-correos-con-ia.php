@@ -98,67 +98,43 @@ return [
 
 <h3>Seguimiento de una propuesta sin respuesta</h3>
 
-<pre><code>Escribe un seguimiento a [nombre], [cargo] de [empresa], a quien envié
-una propuesta el [fecha] y no ha contestado. Hemos hablado [dos] veces
-antes, nos tuteamos.
+<pre><code>Escribe un seguimiento a [nombre], [cargo] de [empresa], a quien envié una propuesta el [fecha] y no ha contestado. Hemos hablado [dos] veces antes, nos tuteamos.
 
-Reglas: máximo 80 palabras. No pidas disculpas por insistir. No repitas
-el contenido de la propuesta. Dale una salida fácil: que pueda
-responderme con una sola palabra si el proyecto está parado.
-Termina con una pregunta cerrada, no con una oferta de ayuda.</code></pre>
+Reglas: máximo 80 palabras. No pidas disculpas por insistir. No repitas el contenido de la propuesta. Dale una salida fácil: que pueda responderme con una sola palabra si el proyecto está parado. Termina con una pregunta cerrada, no con una oferta de ayuda.</code></pre>
 
 <h3>Decir que no a una petición</h3>
 
-<pre><code>Redacta una negativa a [petición] de [quién]. Contexto: [por qué no
-puede ser]. Quiero mantener la relación.
+<pre><code>Redacta una negativa a [petición] de [quién]. Contexto: [por qué no puede ser]. Quiero mantener la relación.
 
-Reglas: la negativa va en la primera frase, no al final. Una sola
-justificación, la más honesta, sin adornarla. Ofrece una alternativa
-real si la hay; si no la hay, no inventes una. Máximo 100 palabras.
-Sin «lamentablemente» ni «desafortunadamente».</code></pre>
+Reglas: la negativa va en la primera frase, no al final. Una sola justificación, la más honesta, sin adornarla. Ofrece una alternativa real si la hay; si no la hay, no inventes una. Máximo 100 palabras. Sin «lamentablemente» ni «desafortunadamente».</code></pre>
 
 <h3>Reclamar algo que va con retraso</h3>
 
-<pre><code>Escribo a [quién] porque [entregable] tenía fecha [fecha] y no ha
-llegado. Es la [primera/segunda] vez. La relación es [buena/tensa].
+<pre><code>Escribo a [quién] porque [entregable] tenía fecha [fecha] y no ha llegado. Es la [primera/segunda] vez. La relación es [buena/tensa].
 
-Reglas: tono neutro, sin reproche ni ironía. Menciona el impacto
-concreto en [qué se bloquea], no el incumplimiento en abstracto.
-Pide una fecha nueva, no una explicación. Máximo 90 palabras.</code></pre>
+Reglas: tono neutro, sin reproche ni ironía. Menciona el impacto concreto en [qué se bloquea], no el incumplimiento en abstracto. Pide una fecha nueva, no una explicación. Máximo 90 palabras.</code></pre>
 
 <p>Si el retraso es de una empresa a la que le compraste algo, y no de un compañero o proveedor, el escrito cambia: en <a href="/guias/escribir-una-reclamacion-con-ia">escribir una reclamación con IA</a> está el paso a paso.</p>
 
 <h3>Responder a una queja de un cliente</h3>
 
-<pre><code>Responde a esta queja: [pegar mensaje literal]. Lo que sé que pasó
-realmente: [hechos]. Lo que puedo ofrecer: [compensación o solución].
+<pre><code>Responde a esta queja: [pegar mensaje literal]. Lo que sé que pasó realmente: [hechos]. Lo que puedo ofrecer: [compensación o solución].
 Lo que NO puedo ofrecer: [límites].
 
-Reglas: reconoce el hecho concreto que salió mal, no «las molestias».
-No prometas nada fuera de lo que puedo ofrecer. Di qué va a pasar y
-cuándo. Máximo 120 palabras. Sin plantillas de disculpa genérica.</code></pre>
+Reglas: reconoce el hecho concreto que salió mal, no «las molestias». No prometas nada fuera de lo que puedo ofrecer. Di qué va a pasar y cuándo. Máximo 120 palabras. Sin plantillas de disculpa genérica.</code></pre>
 
 <h3>Presentarte en frío</h3>
 
-<pre><code>Correo en frío a [nombre], [cargo] en [empresa]. Motivo real por el que
-le escribo a esta persona y no a otra: [señal concreta: una oferta de
-empleo publicada, una nota de prensa, un cambio de herramienta].
+<pre><code>Correo en frío a [nombre], [cargo] en [empresa]. Motivo real por el que le escribo a esta persona y no a otra: [señal concreta: una oferta de empleo publicada, una nota de prensa, un cambio de herramienta].
 Lo que ofrezco: [una sola cosa].
 
-Reglas: la señal concreta va en la primera línea y demuestra que he
-mirado su empresa. Máximo 70 palabras. Una sola petición: [quince
-minutos / una respuesta de sí o no]. Prohibido: «espero que estés bien»,
-«me pongo en contacto contigo», adjetivos sobre mi empresa.</code></pre>
+Reglas: la señal concreta va en la primera línea y demuestra que he mirado su empresa. Máximo 70 palabras. Una sola petición: [quince minutos / una respuesta de sí o no]. Prohibido: «espero que estés bien», «me pongo en contacto contigo», adjetivos sobre mi empresa.</code></pre>
 
 <h3>Resumir un hilo largo para reenviarlo</h3>
 
-<pre><code>Este hilo tiene [n] mensajes: [pegar]. Voy a reenviarlo a [quién], que
-no ha participado y necesita [decidir X].
+<pre><code>Este hilo tiene [n] mensajes: [pegar]. Voy a reenviarlo a [quién], que no ha participado y necesita [decidir X].
 
-Devuélveme: (1) el estado actual en dos frases; (2) los puntos donde
-hay desacuerdo, con quién sostiene cada posición; (3) lo que se le pide
-a [quién] exactamente. Si algo del hilo queda ambiguo, dilo en vez de
-resolverlo tú.</code></pre>
+Devuélveme: (1) el estado actual en dos frases; (2) los puntos donde hay desacuerdo, con quién sostiene cada posición; (3) lo que se le pide a [quién] exactamente. Si algo del hilo queda ambiguo, dilo en vez de resolverlo tú.</code></pre>
 
 <p>Ese último cierre —«dilo en vez de resolverlo tú»— conviene arrastrarlo a todos los prompts de correo que trabajen sobre material real. Es la instrucción que evita que el modelo tape con una frase razonable lo que en el hilo estaba sin decidir. La mecánica está desarrollada en la guía sobre <a href="/guias/alucinaciones-de-la-ia">alucinaciones de la IA</a>.</p>
 

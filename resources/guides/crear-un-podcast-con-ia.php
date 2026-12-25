@@ -30,7 +30,7 @@ return [
         '¿Dónde publico el podcast?' => 'Necesitas un servicio de alojamiento que genere el canal RSS, como Spotify for Creators u otras plataformas de alojamiento, y desde ahí lo distribuyes a Spotify, Apple Podcasts, YouTube y el resto. Muchos tienen plan gratuito para empezar.',
     ],
     'ctaTitle' => 'Instrucciones para producir contenido',
-    'ctaBody' => 'Notas del episodio, títulos y piezas para redes se repiten en cada entrega. En el <a href="/skills">catálogo de skills</a> hay instrucciones probadas para <a href="/profesiones/marketing">marketing</a> y <a href="/profesiones/freelancers">freelancers</a> que puedes adaptar a tu podcast.',
+    'ctaBody' => 'Notas del episodio, títulos y piezas para redes se repiten en cada entrega. En el <a href="/skills">catálogo de skills</a> hay instrucciones ya escritas para <a href="/profesiones/marketing">marketing</a> y <a href="/profesiones/freelancers">freelancers</a> que puedes adaptar a tu podcast.',
     'body' => <<<'HTML'
 <p>Hacer un podcast tiene una parte creativa, que es pensar qué contar y contarlo bien, y una parte pesada: preparar el guion, conseguir que una grabación casera suene limpia, cortar silencios y «eeeh», transcribir y escribir las notas de cada episodio. La IA se ocupa ya de casi toda la parte pesada. La voz y las ideas siguen siendo lo que hace que alguien vuelva al siguiente episodio. Esta guía recorre el proceso completo.</p>
 

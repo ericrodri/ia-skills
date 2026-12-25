@@ -30,7 +30,7 @@ return [
         '¿Es seguro subir fotos familiares a una IA?' => 'Las fotos se procesan en servidores de la empresa y, según el plan y la configuración, pueden usarse para entrenar modelos. Revisa los ajustes de privacidad, desactiva el uso para entrenamiento si la herramienta lo permite y evita subir fotos de otras personas sin su permiso.',
     ],
     'ctaTitle' => 'Instrucciones para trabajar con imágenes',
-    'ctaBody' => 'Restaurar, retocar y preparar fotos para publicar son tareas que se repiten. En el <a href="/skills">catálogo de skills</a> hay instrucciones probadas para <a href="/profesiones/diseno">diseño</a> y <a href="/profesiones/marketing">marketing</a>.',
+    'ctaBody' => 'Restaurar, retocar y preparar fotos para publicar son tareas que se repiten. En el <a href="/skills">catálogo de skills</a> hay instrucciones ya escritas para <a href="/profesiones/diseno">diseño</a> y <a href="/profesiones/marketing">marketing</a>.',
     'body' => <<<'HTML'
 <p>Casi todas las familias tienen una caja con fotos dobladas, manchadas o tan desvaídas que apenas se distingue quién sale. Restaurarlas antes exigía horas de retoque o pagar a un profesional. Hoy una IA quita arañazos, devuelve el contraste y hasta colorea una foto en blanco y negro en un par de minutos. Esta guía explica cómo hacerlo bien y, sobre todo, cómo evitar que la IA convierta a tu bisabuela en otra persona.</p>
 

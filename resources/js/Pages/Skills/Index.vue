@@ -12,6 +12,8 @@ const props = defineProps({
     tools: Array,
     // Si la búsqueda no encuentra nada: fichas cercanas o las más vistas.
     suggestions: { type: Array, default: () => [] },
+    // Lo que se ha buscado en realidad cuando lo escrito parecía una errata.
+    corrected: { type: String, default: null },
 })
 
 const search = ref(props.filters?.q || '')
@@ -249,6 +251,9 @@ function clearAll() {
                         <button v-if="activeFilters.length > 1" type="button" @click="clearAll" class="text-xs text-gray-500 dark:text-gray-400 hover:text-brand-600 underline">Quitar todos</button>
                     </div>
 
+                    <p v-if="corrected" class="mb-4 rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 px-4 py-3 text-sm text-gray-600 dark:text-gray-300">
+                        No hay nada para «{{ filters.q }}». Esto es lo que sale con <strong class="font-semibold text-gray-900 dark:text-white">«{{ corrected }}»</strong>.
+                    </p>
                     <div v-if="skills.data.length" class="flex flex-col gap-3">
                         <SkillCard v-for="skill in skills.data" :key="skill.id" :skill="skill" />
                     </div>

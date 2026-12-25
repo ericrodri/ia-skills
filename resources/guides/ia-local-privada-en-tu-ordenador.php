@@ -181,14 +181,11 @@ return [
 
 <p>Un prompt de arranque que funciona bien con modelos pequeños, porque acota mucho y no les pide criterio:</p>
 
-<pre><code>Trabaja solo con el texto que te doy debajo. No añadas
-información que no esté ahí. Si algo no aparece, escribe
-"no consta" en lugar de completarlo.
+<pre><code>Trabaja solo con el texto que te doy debajo. No añadas información que no esté ahí. Si algo no aparece, escribe "no consta" en lugar de completarlo.
 
 Devuélveme, en este orden y sin comentarios adicionales:
 1. Un resumen de tres frases
-2. Las fechas y los importes que aparezcan, con la frase
-   exacta de la que sale cada uno
+2. Las fechas y los importes que aparezcan, con la frase exacta de la que sale cada uno
 3. Lo que quede ambiguo o incompleto
 
 TEXTO:

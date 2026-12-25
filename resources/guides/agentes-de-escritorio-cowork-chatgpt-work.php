@@ -32,7 +32,7 @@ return [
         '¿Cowork sustituye a Claude Code?' => 'No, cubren cosas distintas y la frontera es el entregable. Si lo que sale del encargo es un documento, una hoja, una presentación o un conjunto de ficheros de oficina, eso es Cowork. Si lo que sale es código dentro de un repositorio, con sus pruebas, su historial de git y su revisión, eso sigue siendo Claude Code, que está construido alrededor de esa forma de trabajar. Quien no programa no necesita Claude Code para nada; quien programa acabará usando los dos para cosas diferentes.',
     ],
     'ctaTitle' => 'Encargos ya escritos, por profesión',
-    'ctaBody' => 'Un agente de escritorio rinde tanto como el encargo que recibe. En el catálogo hay instrucciones ya probadas para cerrar mes en <a href="/profesiones/finanzas">Finanzas</a>, revisar contratos en <a href="/profesiones/legal">Legal</a> y montar entregables de cliente en <a href="/profesiones/freelancers">Freelancers</a>.',
+    'ctaBody' => 'Un agente de escritorio rinde tanto como el encargo que recibe. En el catálogo hay instrucciones ya escritas para cerrar mes en <a href="/profesiones/finanzas">Finanzas</a>, revisar contratos en <a href="/profesiones/legal">Legal</a> y montar entregables de cliente en <a href="/profesiones/freelancers">Freelancers</a>.',
     'body' => <<<'HTML'
 <p>Le das acceso a una carpeta con cuarenta facturas y le pides el cierre del trimestre. Cierras el portátil y te vas a una reunión.</p>
 

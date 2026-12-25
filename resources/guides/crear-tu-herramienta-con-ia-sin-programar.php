@@ -31,7 +31,7 @@ return [
         '¿Qué diferencia hay con automatizar en Make o n8n?' => 'La automatización conecta herramientas que ya existen: cuando llega un formulario, crea la fila y manda el correo. El vibe coding crea la herramienta que no existe. Si tu problema es «estas cinco aplicaciones no se hablan», la automatización es más rápida y se rompe menos. Si es «necesito algo que no vende nadie», entonces toca construirlo.',
     ],
     'ctaTitle' => 'Antes de construir, mira si ya está escrito',
-    'ctaBody' => 'Buena parte de lo que la gente construye desde cero ya existe como prompt o skill probado. Revisa el catálogo de <a href="/profesiones/desarrollo">Desarrollo</a>, <a href="/profesiones/product-management">Product Management</a> y <a href="/profesiones/freelancers">Freelancers</a> antes de abrir el editor.',
+    'ctaBody' => 'Buena parte de lo que la gente construye desde cero ya existe como prompt o skill. Revisa el catálogo de <a href="/profesiones/desarrollo">Desarrollo</a>, <a href="/profesiones/product-management">Product Management</a> y <a href="/profesiones/freelancers">Freelancers</a> antes de abrir el editor.',
     'body' => <<<'HTML'
 <p>Hay un momento reconocible: llevas cuarenta minutos peleándote con una hoja de cálculo que hace algo que no debería hacer una hoja de cálculo, y piensas «esto debería ser un botón». Antes, ese pensamiento moría ahí. Ahora describes el botón en un chat y, veinte minutos después, existe.</p>
 

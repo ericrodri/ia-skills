@@ -30,7 +30,7 @@ return [
         '¿Es tarde para empezar a trabajar en IA?' => 'No. La mayoría de empresas está todavía empezando a usar la IA y le faltan personas que sepan aplicarla a su negocio. Lo que sí es más difícil es entrar como investigador o ingeniero de modelos sin una formación técnica sólida.',
     ],
     'ctaTitle' => 'Practica con skills de tu profesión',
-    'ctaBody' => 'La forma más rápida de demostrar que sabes aplicar la IA es usarla en tareas reales. En el <a href="/skills">catálogo de skills</a> tienes instrucciones probadas para <a href="/profesiones/rrhh">recursos humanos</a>, <a href="/profesiones/desarrollo">desarrollo</a> y <a href="/profesiones/freelancers">freelancers</a>.',
+    'ctaBody' => 'La forma más rápida de demostrar que sabes aplicar la IA es usarla en tareas reales. En el <a href="/skills">catálogo de skills</a> tienes instrucciones ya escritas para <a href="/profesiones/rrhh">recursos humanos</a>, <a href="/profesiones/desarrollo">desarrollo</a> y <a href="/profesiones/freelancers">freelancers</a>.',
     'body' => <<<'HTML'
 <p>«Trabajar en IA» suena a laboratorio y a doctorado en matemáticas. Esa parte existe, pero es una fracción pequeña del empleo que está creando la inteligencia artificial. La mayoría de los puestos nuevos están en empresas normales que necesitan a alguien que entienda su negocio y sepa aplicarle la IA. Esta guía repasa qué trabajos hay, qué piden y cuál es el camino más corto desde lo que ya sabes hacer.</p>
 

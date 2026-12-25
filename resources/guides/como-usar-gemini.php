@@ -50,10 +50,7 @@ return [
 <h2 id="pedir">Cómo pedirle las cosas</h2>
 
 <p>Aquí no hay diferencias con otros asistentes: <strong>explícaselo como a un compañero nuevo</strong>. Contexto, tarea, formato y el material sobre el que trabajar. Compara «hazme un resumen» con esto:</p>
-<pre><code>Soy jefa de proyecto en una consultora. Resume el documento adjunto
-para el director general, que no ha seguido el proyecto. Máximo diez
-líneas: qué se ha hecho, qué está en riesgo y qué decisión necesitamos
-de él antes del viernes.</code></pre>
+<pre><code>Soy jefa de proyecto en una consultora. Resume el documento adjunto para el director general, que no ha seguido el proyecto. Máximo diez líneas: qué se ha hecho, qué está en riesgo y qué decisión necesitamos de él antes del viernes.</code></pre>
 
 <p>Y no te quedes con la primera respuesta: pide cambios concretos. Hay más técnicas en la guía de <a href="/guias/como-escribir-prompts-efectivos">prompts efectivos</a>.</p>
 
@@ -76,11 +73,7 @@ de él antes del viernes.</code></pre>
 <h2 id="gems">Habilidades (antes Gems): para tareas repetidas</h2>
 
 <p>Si repites una tarea cada semana (responder a presupuestos, revisar contratos de alquiler, preparar publicaciones), crea una <strong>habilidad</strong>: unas instrucciones fijas y, si quieres, archivos de referencia, que usas escribiendo «/» y su nombre. Se crea en la barra lateral, en Personalizar &gt; Habilidades &gt; Crear. Un ejemplo:</p>
-<pre><code>Eres el revisor de propuestas comerciales de una agencia de diseño.
-Cuando te pase una propuesta, señala: precios sin justificar, plazos
-poco realistas, frases vagas y lo que falta respecto a nuestra
-plantilla (adjunta). No reescribas la propuesta: solo la lista de
-problemas, ordenada por gravedad.</code></pre>
+<pre><code>Eres el revisor de propuestas comerciales de una agencia de diseño. Cuando te pase una propuesta, señala: precios sin justificar, plazos poco realistas, frases vagas y lo que falta respecto a nuestra plantilla (adjunta). No reescribas la propuesta: solo la lista de problemas, ordenada por gravedad.</code></pre>
 
 <p>En las cuentas personales, las habilidades sustituyen a los Gems, que Google retiró el 17 de diciembre de 2026. Si usas Gemini con una cuenta de empresa, el cambio está previsto para marzo de 2027; hasta entonces, las mismas instrucciones te sirven para un Gem. Para escribirlas sin empezar de cero, usa el <a href="/skills/prompt-para-crear-una-habilidad-en-gemini-antes-llamada-gem">prompt para crear una habilidad en Gemini</a>.</p>
 

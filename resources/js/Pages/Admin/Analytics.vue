@@ -242,6 +242,18 @@ const mcpCards = [
                 </div>
             </section>
 
+            <!-- Botón «Copiar» de las guías (App\Support\GuideCopies) -->
+            <section class="rounded-2xl border border-gray-100 dark:border-gray-800 p-5">
+                <h2 class="font-semibold text-gray-900 dark:text-white">Prompts copiados en las guías</h2>
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ n(report.guideCopies.total) }} copias con el botón. Registro desde el 25 de diciembre de 2026.</p>
+                <ul v-if="report.guideCopies.total" class="mt-4 space-y-1.5 text-sm">
+                    <li v-for="r in report.guideCopies.guides" :key="r.label" class="flex justify-between gap-3">
+                        <span class="text-gray-700 dark:text-gray-300">{{ r.label }}</span>
+                        <span class="tabular-nums text-gray-900 dark:text-white">{{ n(r.hits) }}</span>
+                    </li>
+                </ul>
+            </section>
+
             <!-- Uso de las fichas: botones pulsados (App\Support\SkillActions) -->
             <section class="rounded-2xl border border-gray-100 dark:border-gray-800 p-5">
                 <h2 class="font-semibold text-gray-900 dark:text-white">Uso de las fichas</h2>

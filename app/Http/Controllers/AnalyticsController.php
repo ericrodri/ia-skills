@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Support\Analytics;
+use App\Support\GuideCopies;
 use App\Support\PromptGenerator;
 use App\Support\SkillActions;
 use Illuminate\Http\Request;
@@ -35,8 +36,12 @@ class AnalyticsController extends Controller
      */
     public function action(Request $request): Response
     {
-        // `g`: el generador de prompts; si no, una ficha (`s`).
-        $request->filled('g') ? PromptGenerator::record($request) : SkillActions::record($request);
+        // `g`: el generador de prompts; `u`: una guía; si no, una ficha (`s`).
+        match (true) {
+            $request->filled('g') => PromptGenerator::record($request),
+            $request->filled('u') => GuideCopies::record($request),
+            default => SkillActions::record($request),
+        };
 
         return response()->noContent();
     }

@@ -29,7 +29,7 @@ return [
         '¿Me puedo fiar de las respuestas de Perplexity?' => 'Más que de un chat sin fuentes, pero no a ciegas. Perplexity puede citar una página que no dice exactamente lo que afirma la respuesta, o apoyarse en fuentes poco fiables. Para cualquier dato que vayas a usar en tu trabajo, abre la fuente citada y compruébalo.',
     ],
     'ctaTitle' => 'Prompts de investigación listos para usar',
-    'ctaBody' => 'En el <a href="/skills">catálogo de skills</a> hay instrucciones probadas para investigar mercados, competidores y normativa que puedes adaptar a Perplexity. Empieza por tu <a href="/profesiones">profesión</a>.',
+    'ctaBody' => 'En el <a href="/skills">catálogo de skills</a> hay instrucciones ya escritas para investigar mercados, competidores y normativa que puedes adaptar a Perplexity. Empieza por tu <a href="/profesiones">profesión</a>.',
     'body' => <<<'HTML'
 <p>Perplexity es, ante todo, un buscador. Le haces una pregunta, busca en la web, lee varias páginas y te devuelve una respuesta redactada en la que cada frase lleva un número que enlaza a su fuente. Esa diferencia con ChatGPT, Claude o Gemini, que nacieron como asistentes de conversación y luego aprendieron a buscar, marca para qué sirve bien y para qué no. Esta guía explica cómo sacarle partido en el trabajo sin caer en su trampa principal: creer que una respuesta con enlaces es una respuesta comprobada.</p>
 
@@ -54,10 +54,7 @@ return [
 <h2 id="preguntar">Cómo preguntarle para que acierte</h2>
 
 <p>El error más común es usar Perplexity como Google, con dos o tres palabras sueltas. Rinde mucho más con <strong>una pregunta completa y con contexto</strong>. Compara «ayudas autónomos 2026» con esto:</p>
-<pre><code>Soy autónomo en Andalucía, dado de alta desde hace dos años, con un
-pequeño estudio de diseño. ¿Qué ayudas públicas para digitalización o
-contratación siguen abiertas este año? Para cada una: organismo,
-cuantía, plazo y enlace a la convocatoria oficial.</code></pre>
+<pre><code>Soy autónomo en Andalucía, dado de alta desde hace dos años, con un pequeño estudio de diseño. ¿Qué ayudas públicas para digitalización o contratación siguen abiertas este año? Para cada una: organismo, cuantía, plazo y enlace a la convocatoria oficial.</code></pre>
 
 <p>Tres ajustes que mejoran mucho los resultados:</p>
 

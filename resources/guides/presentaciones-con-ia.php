@@ -118,29 +118,17 @@ return [
 <h2 id="prompts">Cuatro prompts, en el orden en que se usan</h2>
 
 <pre><code>1. GUION (el que más rinde)
-Te paso mis notas y la conclusión a la que quiero llegar.
-Devuélveme un guion de diapositivas: una línea por diapositiva,
-cada una escrita como afirmación completa, no como categoría.
-Máximo 12. Marca con [DATO] las que necesitan una cifra que
-tengo que aportar yo.
+Te paso mis notas y la conclusión a la que quiero llegar. Devuélveme un guion de diapositivas: una línea por diapositiva, cada una escrita como afirmación completa, no como categoría. Máximo 12. Marca con [DATO] las que necesitan una cifra que tengo que aportar yo.
 Notas: [pega]
 Conclusión: [la frase que quieres que se lleven]
 
 2. TITULARES
-Reescribe estos titulares de categoría como titulares de acción:
-frase completa, en presente, con el mensaje concreto. Si un
-titular no puede afirmar nada porque le falta información,
-dilo en vez de inventar. [pega los titulares]
+Reescribe estos titulares de categoría como titulares de acción: frase completa, en presente, con el mensaje concreto. Si un titular no puede afirmar nada porque le falta información, dilo en vez de inventar. [pega los titulares]
 
 3. RECORTE
-Este guion tiene 18 diapositivas para una reunión de 20 minutos.
-Dime qué 6 quitarías y por qué, y cuáles dos se pueden fusionar
-sin perder el argumento.
+Este guion tiene 18 diapositivas para una reunión de 20 minutos. Dime qué 6 quitarías y por qué, y cuáles dos se pueden fusionar sin perder el argumento.
 
-4. OBJECIONES (el más útil y el menos usado)
-Eres el director financiero que va a escuchar esta presentación.
-Dame las cinco preguntas incómodas que harías y en qué diapositiva
-esperarías la respuesta. No respondas por mí.</code></pre>
+4. OBJECIONES (el más útil y el menos usado) Eres el director financiero que va a escuchar esta presentación. Dame las cinco preguntas incómodas que harías y en qué diapositiva esperarías la respuesta. No respondas por mí.</code></pre>
 
 <p>El cuarto es el que cambia reuniones. Una presentación que anticipa la objeción se defiende sola, y anticipar objeciones es una tarea de generación de hipótesis: justo lo que conviene delegar. El patrón general de este tipo de peticiones está en la <a href="/guias/como-escribir-prompts-efectivos">guía de prompts efectivos</a>.</p>
 

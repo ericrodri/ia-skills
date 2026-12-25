@@ -33,7 +33,7 @@ return [
         '¿Merece la pena pedirle a la IA que genere macros o Apps Script?' => 'Merece la pena y es donde el ahorro es más grande, con una precaución: pruébalo siempre sobre una copia. Una fórmula equivocada da un resultado raro que ves; una macro equivocada reescribe cien celdas sin preguntar y el deshacer no siempre alcanza. Pide el código, léelo por encima buscando cualquier instrucción que borre o sobrescriba, ejecútalo en un duplicado del archivo y compara.',
     ],
     'ctaTitle' => 'Prompts de hoja de cálculo ya escritos',
-    'ctaBody' => 'En el catálogo hay prompts probados para conciliaciones, informes y limpieza de datos en <a href="/profesiones/finanzas">Finanzas</a>, <a href="/profesiones/marketing">Marketing</a> y <a href="/profesiones/product-management">Product Management</a>.',
+    'ctaBody' => 'En el catálogo hay prompts ya escritos para conciliaciones, informes y limpieza de datos en <a href="/profesiones/finanzas">Finanzas</a>, <a href="/profesiones/marketing">Marketing</a> y <a href="/profesiones/product-management">Product Management</a>.',
     'body' => <<<'HTML'
 <p>Hay una forma de usar la IA en una hoja de cálculo que funciona muy bien y otra que produce números falsos con una convicción alarmante. La diferencia no está en la herramienta ni en el prompt: está en quién hace la aritmética.</p>
 
@@ -108,8 +108,7 @@ C Comercial (texto)
 D Producto (texto)
 E Importe (número, 2 decimales)
 F Estado (texto: pagado | pendiente | anulado)
-Quiero en otra hoja: importe pagado por comercial y mes,
-con los meses en columnas.</code></pre>
+Quiero en otra hoja: importe pagado por comercial y mes, con los meses en columnas.</code></pre>
 
 <p>Diez líneas que no contienen ni un dato real y que evitan las tres preguntas de vuelta y los dos intentos fallidos. Es el mismo principio que en cualquier otra tarea —está desarrollado en la <a href="/guias/como-escribir-prompts-efectivos">guía de prompts efectivos</a>—, solo que aquí la estructura <em>es</em> el contexto.</p>
 
@@ -131,9 +130,7 @@ con los meses en columnas.</code></pre>
 
 <p>La versión que sí funciona invierte el orden: en vez de pedir conclusiones, pide <strong>qué comprobaciones harías tú</strong>.</p>
 
-<pre><code>Con la estructura de tabla que te he descrito, dime las cinco
-comprobaciones que harías para detectar problemas de calidad de
-datos, y la fórmula de cada una. No calcules nada: dame las fórmulas.</code></pre>
+<pre><code>Con la estructura de tabla que te he descrito, dime las cinco comprobaciones que harías para detectar problemas de calidad de datos, y la fórmula de cada una. No calcules nada: dame las fórmulas.</code></pre>
 
 <p>Salen duplicados por cliente y fecha, importes negativos, fechas fuera de rango, estados no contemplados, huecos en la serie mensual. Cada una con su fórmula, evaluada por Excel, con el resultado que hay en tu hoja y no en la imaginación de un modelo.</p>
 
@@ -167,22 +164,16 @@ datos, y la fórmula de cada una. No calcules nada: dame las fórmulas.</code></
 <p>Sustituye lo que va entre corchetes. Los cuatro asumen que antes has pegado la descripción de la estructura de la hoja.</p>
 
 <pre><code>1. FÓRMULA
-Excel en español, Microsoft 365. Necesito una fórmula que [objetivo].
-Devuélveme la fórmula, una explicación de dos líneas y los casos
-en los que fallaría.
+Excel en español, Microsoft 365. Necesito una fórmula que [objetivo]. Devuélveme la fórmula, una explicación de dos líneas y los casos en los que fallaría.
 
 2. DESCIFRAR
-Explica qué hace esta fórmula paso a paso y qué devuelve si
-[columna] está vacía: [pega la fórmula]
+Explica qué hace esta fórmula paso a paso y qué devuelve si [columna] está vacía: [pega la fórmula]
 
 3. LIMPIEZA
-Tengo la columna [X] con el formato [describe la variedad real].
-Dame la fórmula para extraer [lo que quieres] y después la lista
-de variantes que tu fórmula NO cubriría.
+Tengo la columna [X] con el formato [describe la variedad real]. Dame la fórmula para extraer [lo que quieres] y después la lista de variantes que tu fórmula NO cubriría.
 
 4. AUDITORÍA
-Dame las cinco comprobaciones de calidad de datos que harías sobre
-esta tabla, con la fórmula de cada una. No calcules resultados.</code></pre>
+Dame las cinco comprobaciones de calidad de datos que harías sobre esta tabla, con la fórmula de cada una. No calcules resultados.</code></pre>
 
 <p>Ninguno de los cuatro pide un número, y eso no es casualidad: es la regla del principio aplicada cuatro veces. La IA redacta, la hoja calcula.</p>
 

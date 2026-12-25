@@ -105,8 +105,7 @@ return [
 
 <h2 id="prompt">El prompt que convierte una transcripción en un acta</h2>
 
-<pre><code>A partir de esta transcripción, redacta el acta con esta estructura
-exacta y nada más:
+<pre><code>A partir de esta transcripción, redacta el acta con esta estructura exacta y nada más:
 
 DECISIONES: una línea por decisión tomada. Solo lo que se cerró.
 TAREAS: tabla con tarea | responsable (nombre) | fecha comprometida.
@@ -114,13 +113,10 @@ ABIERTO: temas discutidos sin cerrar y qué falta para cerrarlos.
 CONTEXTO: máximo 5 líneas para quien no asistió.
 
 Reglas:
-- Si una tarea no tiene responsable o fecha explícitos en la
-  transcripción, escribe "sin asignar" o "sin fecha". No lo deduzcas.
-- Para cada decisión, añade entre corchetes la cita literal de la
-  transcripción donde se toma.
+- Si una tarea no tiene responsable o fecha explícitos en la transcripción, escribe "sin asignar" o "sin fecha". No lo deduzcas.
+- Para cada decisión, añade entre corchetes la cita literal de la transcripción donde se toma.
 - Si algo parece una decisión pero no se confirmó, va en ABIERTO.
-- No inventes cifras. Si se menciona un número sin quedar claro,
-  escríbelo con "(por confirmar)".
+- No inventes cifras. Si se menciona un número sin quedar claro, escríbelo con "(por confirmar)".
 
 Transcripción:
 [pega aquí]</code></pre>
@@ -136,8 +132,7 @@ Transcripción:
 <pre><code>Sobre la misma transcripción, responde a tres preguntas:
 1. ¿Qué temas se plantearon y se abandonaron sin conclusión?
 2. ¿Qué desacuerdos entre asistentes quedaron sin resolver?
-3. ¿Qué compromisos se enunciaron en condicional o sin fecha?
-Cita la parte de la transcripción en cada caso.</code></pre>
+3. ¿Qué compromisos se enunciaron en condicional o sin fecha? Cita la parte de la transcripción en cada caso.</code></pre>
 
 <p>Esto es lo que un buen secretario de reunión hace y un resumen automático no: señalar los cabos. La respuesta a la tercera pregunta, en particular, predice bastante bien qué habrá que volver a hablar en la reunión siguiente.</p>
 

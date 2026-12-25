@@ -82,32 +82,19 @@ return [
 <h2 id="prompts">Cinco prompts para el día a día</h2>
 
 <p><strong>1. Adaptar un texto a tres niveles</strong></p>
-<pre><code>Te paso un texto de Ciencias para 2.º de ESO. Reescríbelo en tres
-versiones: nivel inicial (frases cortas, vocabulario básico), nivel
-medio y nivel avanzado. No cambies ningún dato. Añade al final de cada
-versión un glosario de cinco términos.</code></pre>
+<pre><code>Te paso un texto de Ciencias para 2.º de ESO. Reescríbelo en tres versiones: nivel inicial (frases cortas, vocabulario básico), nivel medio y nivel avanzado. No cambies ningún dato. Añade al final de cada versión un glosario de cinco términos.</code></pre>
 
 <p><strong>2. Ejercicios con variantes</strong></p>
-<pre><code>Crea 8 problemas de proporcionalidad para 1.º de ESO, en contextos
-cotidianos (compras, recetas, deporte). Dificultad creciente. Da la
-solución paso a paso de cada uno en una sección aparte.</code></pre>
+<pre><code>Crea 8 problemas de proporcionalidad para 1.º de ESO, en contextos cotidianos (compras, recetas, deporte). Dificultad creciente. Da la solución paso a paso de cada uno en una sección aparte.</code></pre>
 
 <p><strong>3. Rúbrica</strong></p>
-<pre><code>Diseña una rúbrica para una exposición oral de 5 minutos en 4.º de
-ESO. Criterios: contenido, estructura, expresión oral y uso del apoyo
-visual. Cuatro niveles por criterio, con descriptores observables, sin
-adjetivos vagos como "adecuado".</code></pre>
+<pre><code>Diseña una rúbrica para una exposición oral de 5 minutos en 4.º de ESO. Criterios: contenido, estructura, expresión oral y uso del apoyo visual. Cuatro niveles por criterio, con descriptores observables, sin adjetivos vagos como "adecuado".</code></pre>
 
 <p><strong>4. Feedback a partir de tus notas</strong></p>
-<pre><code>Estos son mis apuntes rápidos sobre la redacción de un alumno: [notas].
-Conviértelos en un comentario de 80 palabras dirigido al alumno: empieza
-por lo que ha hecho bien, señala dos cosas concretas que mejorar y
-termina con una tarea para la próxima vez. Tono cercano.</code></pre>
+<pre><code>Estos son mis apuntes rápidos sobre la redacción de un alumno: [notas]. Conviértelos en un comentario de 80 palabras dirigido al alumno: empieza por lo que ha hecho bien, señala dos cosas concretas que mejorar y termina con una tarea para la próxima vez. Tono cercano.</code></pre>
 
 <p><strong>5. Detectar errores frecuentes</strong></p>
-<pre><code>Te paso 20 respuestas anónimas a la misma pregunta. Agrúpalas por el
-tipo de error que cometen y dime qué concepto parece no haberse
-entendido. No pongas notas.</code></pre>
+<pre><code>Te paso 20 respuestas anónimas a la misma pregunta. Agrúpalas por el tipo de error que cometen y dime qué concepto parece no haberse entendido. No pongas notas.</code></pre>
 
 <p>Hay muchas más plantillas en la guía de <a href="/guias/como-escribir-prompts-efectivos">cómo escribir prompts efectivos</a>; el método es el mismo para cualquier materia.</p>
 

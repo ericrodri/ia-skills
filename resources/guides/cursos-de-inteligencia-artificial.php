@@ -29,7 +29,7 @@ return [
         '¿Necesito saber programar para hacer un curso de IA?' => 'No, salvo que quieras construir modelos o aplicaciones de IA. Los cursos de uso práctico de herramientas, prompts y automatización sin código están pensados para cualquier profesional. Los cursos técnicos de aprendizaje automático sí requieren programación, normalmente en Python, y algo de matemáticas.',
     ],
     'ctaTitle' => 'Practica con tareas de tu profesión',
-    'ctaBody' => 'El mejor complemento a cualquier curso es practicar con casos reales. En el <a href="/skills">catálogo de skills</a> hay instrucciones probadas por <a href="/profesiones">profesión</a> para empezar hoy mismo.',
+    'ctaBody' => 'El mejor complemento a cualquier curso es practicar con casos reales. En el <a href="/skills">catálogo de skills</a> hay instrucciones ya escritas por <a href="/profesiones">profesión</a> para empezar hoy mismo.',
     'body' => <<<'HTML'
 <p>Las búsquedas de cursos de inteligencia artificial se han disparado, y la oferta ha crecido todavía más rápido. Hay cursos gratuitos de universidades, másteres de varios miles de euros, formación bonificada para empresas y vídeos que prometen «dominar la IA en un fin de semana». Esta guía no recomienda un curso concreto: explica cómo saber cuál necesitas, qué puedes aprender sin pagar y cómo detectar un temario que no vale lo que cuesta.</p>
 

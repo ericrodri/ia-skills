@@ -29,7 +29,7 @@ return [
         '¿Puede hacerme también la dieta?' => 'Puede proponer menús equilibrados y ayudarte a organizar la compra, como contamos en la guía del menú semanal. Para objetivos concretos de peso, o si tienes alguna enfermedad, el plan de alimentación debe hacerlo un dietista-nutricionista.',
     ],
     'ctaTitle' => 'Instrucciones que se reutilizan',
-    'ctaBody' => 'Un plan de entrenamiento es una instrucción que repites cada semana con datos nuevos. En el <a href="/skills">catálogo de skills</a> hay instrucciones probadas para planificar y hacer seguimiento, por ejemplo en <a href="/profesiones/freelancers">autónomos</a> y <a href="/profesiones/rrhh">recursos humanos</a>.',
+    'ctaBody' => 'Un plan de entrenamiento es una instrucción que repites cada semana con datos nuevos. En el <a href="/skills">catálogo de skills</a> hay instrucciones ya escritas para planificar y hacer seguimiento, por ejemplo en <a href="/profesiones/freelancers">autónomos</a> y <a href="/profesiones/rrhh">recursos humanos</a>.',
     'body' => <<<'HTML'
 <p>Pedirle a ChatGPT «una rutina para ganar músculo» da la misma rutina que a todo el mundo: cuatro días, un par de ejercicios por grupo muscular, tres o cuatro series de ocho a doce repeticiones. No está mal, pero no es tuya. La IA hace planes razonables si le cuentas tu punto de partida, y planes buenos si cada semana le devuelves lo que has hecho de verdad. Esta guía explica las dos cosas.</p>
 

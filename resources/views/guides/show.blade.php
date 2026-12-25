@@ -42,7 +42,7 @@
             @endif
 
             <div class="guide-content">
-                {!! $guide['body'] !!}
+                {!! \App\Support\GuideCopies::withButtons($guide['body']) !!}
             </div>
 
             @if(! empty($guide['faq']))
@@ -116,4 +116,9 @@
             @endif
         </div>
     </article>
+
+    @if(str_contains($guide['body'], '<pre>'))
+        <p id="guide-copy-status" class="sr-only" role="status"></p>
+        @vite('resources/js/guide-copy.js')
+    @endif
 @endsection

@@ -30,7 +30,7 @@ return [
         '¿Claude entrena con mis conversaciones?' => 'Depende del plan y de tus ajustes de privacidad. En las cuentas personales puedes decidir en los ajustes si tus conversaciones se usan para mejorar los modelos; los planes de empresa no entrenan con tus datos por defecto. Revisa esa opción antes de pegar información de clientes.',
     ],
     'ctaTitle' => 'Instrucciones listas para tus proyectos de Claude',
-    'ctaBody' => 'En el <a href="/skills">catálogo de skills</a> hay cientos de instrucciones probadas por profesión que puedes pegar en un proyecto de Claude o instalar como skill. Empieza por tu <a href="/profesiones">profesión</a>.',
+    'ctaBody' => 'En el <a href="/skills">catálogo de skills</a> hay cientos de instrucciones ya escritas por profesión que puedes pegar en un proyecto de Claude o instalar como skill. Empieza por tu <a href="/profesiones">profesión</a>.',
     'body' => <<<'HTML'
 <p>Claude es el asistente de inteligencia artificial de Anthropic. Como chat funciona igual que ChatGPT o Gemini: escribes y responde. Donde se distingue es en tres cosas: maneja documentos muy largos sin perder el hilo, escribe con un tono bastante natural en español y está pensado para trabajar por proyectos, con contexto que se mantiene entre conversaciones. Esta guía se centra en el uso profesional desde la web y las aplicaciones; si lo que quieres es programar, la guía de <a href="/guias/empezar-con-claude-code">empezar con Claude Code</a> es tu punto de partida.</p>
 
@@ -49,10 +49,7 @@ return [
 <h2 id="pedir">Cómo pedirle las cosas</h2>
 
 <p>La regla es la misma que con cualquier asistente: <strong>explícaselo como a un compañero nuevo y competente</strong>. Contexto, tarea, formato y el material sobre el que trabajar. Claude responde especialmente bien a las peticiones detalladas y a los ejemplos del resultado que buscas. Compara «mejora este texto» con esto:</p>
-<pre><code>Soy responsable de comunicación de una cooperativa agrícola. Reescribe
-el texto adjunto para la newsletter de socios: tono cercano, sin
-tecnicismos, máximo 250 palabras. Mantén todas las fechas y cifras.
-Al final, dime qué frases has eliminado y por qué.</code></pre>
+<pre><code>Soy responsable de comunicación de una cooperativa agrícola. Reescribe el texto adjunto para la newsletter de socios: tono cercano, sin tecnicismos, máximo 250 palabras. Mantén todas las fechas y cifras. Al final, dime qué frases has eliminado y por qué.</code></pre>
 
 <p>Dos costumbres que marcan la diferencia con Claude. La primera: <strong>pídele que pregunte antes de empezar</strong> si le falta información («antes de redactar, hazme las preguntas que necesites»). La segunda: cuando la respuesta no te convenza, di qué falla en concreto en lugar de pedir «otra versión». Hay más técnicas en la guía de <a href="/guias/como-escribir-prompts-efectivos">prompts efectivos</a>.</p>
 
@@ -72,11 +69,7 @@ Al final, dime qué frases has eliminado y por qué.</code></pre>
 <h2 id="proyectos">Proyectos: el contexto que no se pierde</h2>
 
 <p>Si trabajas de forma continuada en algo (un cliente, una oposición, un libro, una línea de producto), crea un <strong>proyecto</strong>. Le das unas instrucciones fijas y subes los documentos de referencia una sola vez; cada conversación nueva dentro del proyecto ya los conoce. Un ejemplo de instrucciones:</p>
-<pre><code>Este proyecto es para el cliente Hotel Mirador. En la carpeta están su
-manual de marca, las tarifas de 2026 y las últimas diez reseñas.
-Escribe siempre con su tono (cercano, sin exclamaciones), no inventes
-servicios que no aparezcan en el manual y avisa si una petición
-contradice las tarifas.</code></pre>
+<pre><code>Este proyecto es para el cliente Hotel Mirador. En la carpeta están su manual de marca, las tarifas de 2026 y las últimas diez reseñas. Escribe siempre con su tono (cercano, sin exclamaciones), no inventes servicios que no aparezcan en el manual y avisa si una petición contradice las tarifas.</code></pre>
 
 <p>Es la misma idea que los GPT de ChatGPT o las habilidades de Gemini; cuándo conviene cada opción está en <a href="/guias/gpts-proyectos-y-skills">GPTs, proyectos y skills</a>.</p>
 

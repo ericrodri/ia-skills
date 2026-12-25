@@ -5,7 +5,7 @@ return [
     'navTitle' => 'Prompts para diseño gráfico',
     'seoTitle' => 'Prompts para diseño gráfico con ChatGPT: 10 ejemplos',
     'description' => '10 prompts para diseño gráfico listos para copiar en ChatGPT, Claude o Gemini: brief, logo, paleta, tipografía, carteles, packaging y crítica de una pieza.',
-    'excerpt' => 'ChatGPT no va a diseñar tu logo, pero sí puede ahorrarte la mitad del trabajo que hay alrededor: entender el encargo, abrir territorios, justificar una paleta o revisar una pieza con ojos frescos. Diez prompts probados, con la estructura que los hace funcionar.',
+    'excerpt' => 'ChatGPT no va a diseñar tu logo, pero sí puede ahorrarte la mitad del trabajo que hay alrededor: entender el encargo, abrir territorios, justificar una paleta o revisar una pieza con ojos frescos. Diez prompts con la estructura que los hace funcionar.',
     'category' => 'Catálogo',
     'published' => '2026-09-25',
     'updated' => '2026-10-28',
@@ -32,7 +32,7 @@ return [
         '¿Cuándo conviene convertir estos prompts en un skill?' => 'Cuando repites el mismo tipo de encargo. Si cada semana preparas creatividades para redes de la misma marca, guardar el contexto de marca, las restricciones y el formato de salida como un skill te evita pegarlo cada vez y hace que todas las propuestas salgan con el mismo criterio.',
     ],
     'ctaTitle' => 'Más prompts de diseño gráfico, listos para usar',
-    'ctaBody' => 'En <a href="/profesiones/diseno/diseno-grafico">prompts de IA para diseño gráfico</a> están los que la comunidad ha probado para logos, carteles, paletas y packaging. Y en <a href="/profesiones/diseno">Diseño</a>, los de UX/UI, branding y design systems.',
+    'ctaBody' => 'En <a href="/profesiones/diseno/diseno-grafico">prompts de IA para diseño gráfico</a> están los del catálogo para logos, carteles, paletas y packaging. Y en <a href="/profesiones/diseno">Diseño</a>, los de UX/UI, branding y design systems.',
     'body' => <<<'HTML'
 <p>La mayoría de las listas de «prompts para diseño gráfico» son en realidad prompts para generar imágenes bonitas. Sirven para una captura en redes, pero no para el trabajo de un diseñador, que casi nunca empieza por la imagen: empieza por entender qué necesita el cliente, qué no ha dicho y qué va a rechazar.</p>
 
@@ -77,14 +77,9 @@ return [
 
 <h3>1. Convertir la conversación con el cliente en un brief</h3>
 
-<pre><code>Actúa como director de arte. Te pego mis notas de la reunión
-con un cliente. Conviértelas en un brief de diseño con estos
-apartados: objetivo de la pieza, público, mensaje principal,
-tono (3 adjetivos y su contrario), entregables con formato y
-medidas, restricciones y fecha.
+<pre><code>Actúa como director de arte. Te pego mis notas de la reunión con un cliente. Conviértelas en un brief de diseño con estos apartados: objetivo de la pieza, público, mensaje principal, tono (3 adjetivos y su contrario), entregables con formato y medidas, restricciones y fecha.
 
-Después, lista las preguntas que tendría que hacerle al
-cliente porque las notas no las responden.
+Después, lista las preguntas que tendría que hacerle al cliente porque las notas no las responden.
 
 Notas: [pega aquí tus notas]</code></pre>
 
@@ -92,12 +87,7 @@ Notas: [pega aquí tus notas]</code></pre>
 
 <h3>2. Traducir adjetivos vagos a decisiones visuales</h3>
 
-<pre><code>El cliente quiere que su marca sea «moderna, cercana y
-premium». Es [tipo de negocio] y su público es [público].
-Para cada adjetivo, dime qué decisiones visuales concretas
-lo transmiten y cuáles lo contradicen, en tipografía, color,
-composición y fotografía. Señala dónde entran en conflicto
-entre sí y cómo lo resolverías.</code></pre>
+<pre><code>El cliente quiere que su marca sea «moderna, cercana y premium». Es [tipo de negocio] y su público es [público]. Para cada adjetivo, dime qué decisiones visuales concretas lo transmiten y cuáles lo contradicen, en tipografía, color, composición y fotografía. Señala dónde entran en conflicto entre sí y cómo lo resolverías.</code></pre>
 
 <p>Si quieres llevar la fase de ideación más lejos, con territorios de concepto, paletas con códigos HEX y moodboard en un solo proceso, tienes la versión completa en la skill <a href="/skills/prompts-para-diseno-grafico-con-ia-conceptos-paletas-y-briefs-creativos">ideación de diseño con IA: conceptos, paletas y briefs</a>.</p>
 
@@ -105,24 +95,14 @@ entre sí y cómo lo resolverías.</code></pre>
 
 <h3>3. Territorios conceptuales antes de bocetar</h3>
 
-<pre><code>Voy a diseñar el logo de [nombre], [qué hace] para
-[público]. Valores: [valores]. Competidores directos:
+<pre><code>Voy a diseñar el logo de [nombre], [qué hace] para [público]. Valores: [valores]. Competidores directos:
 [competidores].
 
-Propón 6 territorios conceptuales distintos. Para cada uno:
-idea central en una frase, tipo de símbolo (tipográfico,
-icónico, abstracto, emblema), referencias visuales que
-buscaría en un moodboard y el riesgo principal. Evita los
-clichés del sector: [clichés, p. ej. hojas en una marca eco].</code></pre>
+Propón 6 territorios conceptuales distintos. Para cada uno: idea central en una frase, tipo de símbolo (tipográfico, icónico, abstracto, emblema), referencias visuales que buscaría en un moodboard y el riesgo principal. Evita los clichés del sector: [clichés, p. ej. hojas en una marca eco].</code></pre>
 
 <h3>4. Evaluar propuestas de logo con criterio</h3>
 
-<pre><code>Te adjunto tres propuestas de logo para [marca]. Evalúa cada
-una según: legibilidad a 16 px y a 5 metros, funcionamiento
-en una sola tinta, distinción frente a [competidores],
-coherencia con el brief ([resumen del brief]) y facilidad
-para construir un sistema a partir de ella. Da una
-puntuación de 1 a 5 por criterio y justifícala en una frase.
+<pre><code>Te adjunto tres propuestas de logo para [marca]. Evalúa cada una según: legibilidad a 16 px y a 5 metros, funcionamiento en una sola tinta, distinción frente a [competidores], coherencia con el brief ([resumen del brief]) y facilidad para construir un sistema a partir de ella. Da una puntuación de 1 a 5 por criterio y justifícala en una frase.
 No me digas cuál te gusta más: dime cuál cumple mejor.</code></pre>
 
 <p>Funciona con ChatGPT, Claude o Gemini subiendo las imágenes. La última línea importa: sin ella el modelo tiende a elogiar las tres.</p>
@@ -131,53 +111,28 @@ No me digas cuál te gusta más: dime cuál cumple mejor.</code></pre>
 
 <h3>5. Paleta con justificación y contraste</h3>
 
-<pre><code>Propón una paleta para [marca] con un color principal, dos
-secundarios, un acento y dos neutros. Dame los valores HEX,
-el papel de cada color y por qué encaja con el tono
-[tono]. Indica qué combinaciones de texto y fondo cumplen
-un contraste de 4,5:1 (WCAG AA) y cuáles solo sirven para
-titulares grandes. Formato: tabla.</code></pre>
+<pre><code>Propón una paleta para [marca] con un color principal, dos secundarios, un acento y dos neutros. Dame los valores HEX, el papel de cada color y por qué encaja con el tono [tono]. Indica qué combinaciones de texto y fondo cumplen un contraste de 4,5:1 (WCAG AA) y cuáles solo sirven para titulares grandes. Formato: tabla.</code></pre>
 
 <p>Comprueba siempre el contraste con una herramienta aparte: los modelos lo calculan razonablemente bien, pero no siempre.</p>
 
 <h3>6. Pareja tipográfica</h3>
 
-<pre><code>Necesito una pareja tipográfica para [uso: web, editorial,
-packaging] de una marca [tono]. Solo fuentes con licencia
-libre para uso comercial (Google Fonts o similares).
-Propón 4 parejas: titular y texto, por qué funcionan juntas,
-en qué tamaños se leen mal y una alternativa si la licencia
-del cliente lo permite.</code></pre>
+<pre><code>Necesito una pareja tipográfica para [uso: web, editorial, packaging] de una marca [tono]. Solo fuentes con licencia libre para uso comercial (Google Fonts o similares).
+Propón 4 parejas: titular y texto, por qué funcionan juntas, en qué tamaños se leen mal y una alternativa si la licencia del cliente lo permite.</code></pre>
 
 <h2 id="piezas">Prompts para carteles, redes y packaging</h2>
 
 <h3>7. Jerarquía de un cartel</h3>
 
-<pre><code>Diseño un cartel [medidas] para [evento o producto]. Este es
-todo el texto que el cliente quiere incluir: [texto].
-Ordénalo en 3 niveles de jerarquía, propón qué recortar sin
-perder información esencial y describe dos composiciones
-distintas (dónde va cada bloque y qué ocupa más superficie).
-Se tiene que entender en 3 segundos a [distancia].</code></pre>
+<pre><code>Diseño un cartel [medidas] para [evento o producto]. Este es todo el texto que el cliente quiere incluir: [texto]. Ordénalo en 3 niveles de jerarquía, propón qué recortar sin perder información esencial y describe dos composiciones distintas (dónde va cada bloque y qué ocupa más superficie). Se tiene que entender en 3 segundos a [distancia].</code></pre>
 
 <h3>8. Serie de creatividades para redes</h3>
 
-<pre><code>Prepara una serie de 6 creatividades para Instagram
-(1080×1350) de [marca] para [objetivo de la campaña]. Para
-cada una: titular de menos de 8 palabras, idea visual,
-elemento que se repite en toda la serie para darle
-coherencia y variación respecto a la anterior. Devuélvelo
-en tabla. Restricciones de marca: [colores, tipografías].</code></pre>
+<pre><code>Prepara una serie de 6 creatividades para Instagram (1080×1350) de [marca] para [objetivo de la campaña]. Para cada una: titular de menos de 8 palabras, idea visual, elemento que se repite en toda la serie para darle coherencia y variación respecto a la anterior. Devuélvelo en tabla. Restricciones de marca: [colores, tipografías].</code></pre>
 
 <h3>9. Packaging</h3>
 
-<pre><code>Voy a diseñar el packaging de [producto] que se vende en
-[lineal de supermercado, tienda online, tienda de
-especialidad]. Dime qué información es obligatoria en
-[país], qué tiene que verse de frente a 1,5 metros y qué
-puede ir en el lateral. Propón tres enfoques de diseño y,
-para cada uno, cómo se diferenciaría en el lineal frente a
-[competidores].</code></pre>
+<pre><code>Voy a diseñar el packaging de [producto] que se vende en [lineal de supermercado, tienda online, tienda de especialidad]. Dime qué información es obligatoria en [país], qué tiene que verse de frente a 1,5 metros y qué puede ir en el lateral. Propón tres enfoques de diseño y, para cada uno, cómo se diferenciaría en el lineal frente a [competidores].</code></pre>
 
 <p>Contrasta siempre la parte legal con la normativa vigente o con el cliente: es justo el tipo de dato en el que un modelo puede <a href="/guias/alucinaciones-de-la-ia">inventarse</a> un requisito con total seguridad.</p>
 
@@ -185,13 +140,7 @@ para cada uno, cómo se diferenciaría en el lineal frente a
 
 <h3>10. Crítica estructurada a partir de una captura</h3>
 
-<pre><code>Te adjunto una pieza terminada: [tipo de pieza] para
-[público y objetivo]. Revísala como lo haría un director de
-arte exigente, en este orden: jerarquía y punto de entrada,
-legibilidad, uso del color, espaciado y alineaciones,
-coherencia con la marca. Para cada punto, qué funciona, qué
-no y un cambio concreto. Termina con los 3 cambios que más
-mejorarían la pieza, ordenados por impacto.</code></pre>
+<pre><code>Te adjunto una pieza terminada: [tipo de pieza] para [público y objetivo]. Revísala como lo haría un director de arte exigente, en este orden: jerarquía y punto de entrada, legibilidad, uso del color, espaciado y alineaciones, coherencia con la marca. Para cada punto, qué funciona, qué no y un cambio concreto. Termina con los 3 cambios que más mejorarían la pieza, ordenados por impacto.</code></pre>
 
 <p>No sustituye a la mirada de un compañero, pero es una segunda opinión inmediata a cualquier hora, y suele detectar problemas de alineación y jerarquía que tú ya no ves de tanto mirar el archivo.</p>
 

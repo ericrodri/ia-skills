@@ -81,15 +81,10 @@ return [
 <p>El cajón 3 es donde está el trabajo real, porque es el que la gente cree que necesita para que la respuesta sea buena. Casi nunca lo necesita. Prueba a comparar estos dos prompts:</p>
 
 <pre><code>Mal:
-Responde a esta queja de María Jiménez Ortega (maria.jimenez@ejemplo.es,
-612 345 678), pedido 45-9912 del 14 de agosto: dice que el sofá llegó
-con la tela rasgada y que ya llamó dos veces.
+Responde a esta queja de María Jiménez Ortega (maria.jimenez@ejemplo.es, 612 345 678), pedido 45-9912 del 14 de agosto: dice que el sofá llegó con la tela rasgada y que ya llamó dos veces.
 
 Bien:
-Responde a esta queja de un cliente: recibió un sofá con la tela
-rasgada y ya ha contactado dos veces sin respuesta. Tono: disculpa
-directa, solución concreta, sin excusas. Deja [NOMBRE] y [PEDIDO]
-como marcadores para rellenar.</code></pre>
+Responde a esta queja de un cliente: recibió un sofá con la tela rasgada y ya ha contactado dos veces sin respuesta. Tono: disculpa directa, solución concreta, sin excusas. Deja [NOMBRE] y [PEDIDO] como marcadores para rellenar.</code></pre>
 
 <p>La segunda versión da una respuesta igual de buena o mejor, porque el modelo se centra en lo que importa en vez de repetir un número de pedido. Y el dato personal no ha salido de tu equipo. Esto es el principio de minimización del RGPD aplicado a la práctica: no es una traba burocrática, es que la mayoría de las veces el dato sobraba.</p>
 
