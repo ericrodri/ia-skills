@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 
-// Resultado real de un prompt de imagen (App\Support\SkillExamples).
+// Imagen hecha con el prompt de la ficha (App\Support\SkillExamples).
 defineProps({
     example: { type: Object, required: true },
     eager: { type: Boolean, default: false },
@@ -32,5 +32,13 @@ const at = ref(50)
         <img :src="example.after.src" :alt="example.after.alt" :width="example.width" :height="example.height" :loading="eager ? 'eager' : 'lazy'" class="h-full w-full rounded-lg object-cover">
     </div>
 
-    <img v-else :src="example.after.src" :alt="example.after.alt" :width="example.width" :height="example.height" :loading="eager ? 'eager' : 'lazy'" class="h-auto w-full max-w-[15rem] sm:max-w-xs rounded-xl border border-gray-200 dark:border-gray-700">
+    <!-- Una foto y el resultado, con la misma proporción -->
+    <div v-else-if="example.kind === 'pair'" class="grid max-w-xl grid-cols-2 gap-2">
+        <div v-for="(i, n) in [example.inputs[0], example.after]" :key="i.src" class="relative">
+            <img :src="i.src" :alt="i.alt" :width="example.width" :height="example.height" :loading="eager ? 'eager' : 'lazy'" class="h-auto w-full rounded-lg border border-gray-200 dark:border-gray-700">
+            <span class="absolute left-2 top-2 rounded-md bg-gray-950/75 px-2 py-1 text-xs font-medium text-white" aria-hidden="true">{{ n ? 'Después' : 'Antes' }}</span>
+        </div>
+    </div>
+
+    <img v-else :src="example.after.src" :alt="example.after.alt" :width="example.width" :height="example.height" :loading="eager ? 'eager' : 'lazy'" class="h-auto w-full rounded-xl border border-gray-200 dark:border-gray-700" :class="example.width > example.height ? 'max-w-xl' : 'max-w-[15rem] sm:max-w-xs'">
 </template>

@@ -216,7 +216,7 @@ class HomeController extends Controller
      */
     private function examples(): array
     {
-        $slugs = array_keys(array_filter(SkillExamples::all(), fn (array $e) => $e['kind'] === 'compare'));
+        $slugs = array_keys(array_filter(SkillExamples::all(), fn (array $e) => ($e['kind'] ?? null) === 'compare'));
         $published = Skill::published()->whereIn('slug', $slugs)->pluck('slug')->all();
 
         return collect($slugs)

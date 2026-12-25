@@ -84,17 +84,23 @@ guardados (26 reales) puestos por los seeders, y ordenaba el catálogo con ellos
 - `/guias` lleva todas las guías en el HTML; `resources/js/guides.js` solo oculta.
 - No vuelvas a poner «Experto verificado»: no hay ninguna verificación detrás.
 
-### Ejemplos de imagen (`resources/data/skill-examples.php`)
+### Ejemplos reales (`resources/data/skill-examples.php`)
 
-Seis fichas enseñan un resultado real (antes y después), hecho en Gemini con su
-propio prompt. De ahí salen la ficha, la miniatura de la tarjeta, la portada, el
-`<noscript>`, el JSON-LD y las imágenes del sitemap (`App\Support\SkillExamples`).
+Las fichas más visitadas enseñan un resultado real hecho con su propio prompt
+en Gemini o Claude: una imagen (encima del prompt), una respuesta escrita
+(debajo, plegada, en `resources/data/examples/{key}.md`) o las dos. De ahí salen
+la ficha, la miniatura de la tarjeta, la portada (los tres primeros `compare`),
+el `<noscript>`, el JSON-LD y las imágenes del sitemap (`App\Support\SkillExamples`).
 
 - El resultado va sin retocar y el pie cuenta lo que no salió bien. Si la foto
   de partida está estropeada a propósito, se dice.
+- Las respuestas escritas se copian tal cual; lo que se quita se marca con […].
+  Datos, negocios y contratos inventados, y se dice. Nada de «probado» si no se
+  ha comprobado de verdad (la de SQL sí: 708 → 93 ms).
 - Personas siempre inventadas con IA, nunca reales; nada de menores realistas.
-- Imágenes en `public/ejemplos/`, WebP de menos de 150 KB. Al añadir una, sube
-  `SkillExamples::UPDATED`: es la fecha que ve Google en el sitemap.
+- Imágenes en `public/ejemplos/`, WebP de menos de 150 KB. Al añadir un ejemplo,
+  sube `SkillExamples::UPDATED`: es la fecha que ve Google en el sitemap.
+- Si cambias el prompt de una ficha con ejemplo, repite el ejemplo.
 
 ## Generador de prompts (`/generador-de-prompts`)
 

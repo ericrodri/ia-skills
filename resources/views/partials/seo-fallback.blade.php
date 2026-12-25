@@ -23,6 +23,11 @@
         @if(! empty($fallback['pre']))
             <pre>{{ $fallback['pre'] }}</pre>
         @endif
+        @if(! empty($fallback['answer']))
+            <h2>Ejemplo de respuesta</h2>
+            <p>Lo que contestó {{ $fallback['answer']['tool'] }} a este prompt. Le dimos datos inventados: {{ $fallback['answer']['input'] }} {{ $fallback['answer']['note'] }}</p>
+            {!! $fallback['answer']['html'] !!}
+        @endif
         @if(! empty($fallback['links']))
             <ul>
                 @foreach($fallback['links'] as $label => $href)

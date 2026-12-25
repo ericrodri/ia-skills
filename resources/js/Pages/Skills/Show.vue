@@ -3,6 +3,7 @@ import { Head, Link, router, usePage } from '@inertiajs/vue3'
 import { ref, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import AppLayout from '@/Layouts/AppLayout.vue'
 import ResultExample from '@/Components/ResultExample.vue'
+import AnswerExample from '@/Components/AnswerExample.vue'
 import AffiliateBox from '@/Components/AffiliateBox.vue'
 import SkillPackOffer, { markPackOffered, packOfferAllowed } from '@/Components/SkillPackOffer.vue'
 import axios from 'axios'
@@ -598,12 +599,15 @@ function submitComment() {
                     <p class="mt-3 text-gray-600 dark:text-gray-400 leading-relaxed">{{ skill.description }}</p>
 
                     <!-- Lo que sale de verdad con este prompt, con sus fallos -->
-                    <figure v-if="example" class="mt-6">
+                    <figure v-if="example?.kind" class="mt-6">
                         <ResultExample :example="example" eager />
                         <figcaption class="mt-2.5 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-                            Hecho en Gemini con este prompt, sin retoques<template v-if="example.kind !== 'single'">; las personas son inventadas</template>. {{ example.note }}
+                            {{ example.made }} {{ example.note }}
                         </figcaption>
                     </figure>
+                    <p v-if="example?.text" class="mt-3 text-sm">
+                        <a href="#ejemplo" class="font-medium text-brand-700 dark:text-brand-300 hover:underline">Ver un ejemplo de respuesta <span aria-hidden="true">↓</span></a>
+                    </p>
 
                     <!-- Respuesta rápida: quien llega desde Google pregunta «cómo le
                          pido a ChatGPT que…»; aquí está la respuesta antes del prompt. -->
@@ -811,6 +815,8 @@ function submitComment() {
                             </div>
                         </div>
                     </div>
+
+                    <AnswerExample v-if="example?.text" :text="example.text" @open="track('ejemplo')" />
 
                     <SkillPackOffer v-if="showPackOffer && packOffer" :offer="packOffer" @close="closePackOffer" />
 

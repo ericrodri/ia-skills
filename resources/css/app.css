@@ -149,6 +149,28 @@
     .guide-content figure {
         @apply overflow-x-auto;
     }
+    /* Respuesta de ejemplo de una ficha (AnswerExample.vue) */
+    .example-answer {
+        @apply text-[0.9375rem];
+    }
+    .example-answer > * + * {
+        @apply mt-4;
+    }
+    .example-answer h3 {
+        @apply mt-7 mb-2 text-base;
+    }
+    .example-answer h4 {
+        @apply mt-5 mb-1.5 font-semibold text-gray-900 dark:text-white;
+    }
+    .example-answer > :first-child {
+        @apply mt-0;
+    }
+    .example-table {
+        @apply overflow-x-auto;
+    }
+    .example-table table {
+        @apply min-w-[36rem];
+    }
     .guide-callout {
         @apply rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-900/20 p-5 text-[0.9375rem];
     }

@@ -337,7 +337,7 @@ class SkillController extends Controller
             // Respuesta rápida, pasos y preguntas frecuentes de las fichas con
             // más tráfico (resources/data/skill-content.json).
             'extra' => $extra,
-            // Resultado real del prompt, si es de imagen y lo tenemos
+            // Resultado real del prompt (imagen, respuesta escrita o las dos)
             'example' => SkillExamples::for($skill->slug),
             // Recuadro de herramientas con enlace de afiliado: las que menciona la
             // ficha o, para las de `match` => 'title', las que encajan con su título.
@@ -616,6 +616,7 @@ class SkillController extends Controller
                 ]), $extraParagraphs),
                 'images' => SkillExamples::images($skill->slug),
                 'pre' => $skill->prompt_content,
+                'answer' => SkillExamples::for($skill->slug)['text'] ?? null,
                 'links' => collect($skill->profession ? [
                     'Más prompts de IA para '.$skill->profession->name => route('professions.show', ['profession' => $skill->profession->slug]),
                 ] : [])
