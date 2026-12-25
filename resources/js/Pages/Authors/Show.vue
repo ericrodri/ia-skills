@@ -28,7 +28,6 @@ const memberSince = new Date(props.author.created_at).toLocaleDateString('es-ES'
                 <div class="flex-1 min-w-0">
                     <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">
                         {{ author.name }}
-                        <span v-if="author.is_verified_expert" class="ml-1 align-middle text-sm font-medium text-brand-600 dark:text-brand-400" title="Experto verificado">✓ Experto</span>
                     </h1>
                     <p class="text-sm text-gray-500 dark:text-gray-400">@{{ author.username }} · en ia-skills desde {{ memberSince }}</p>
                     <p v-if="author.bio" class="mt-2 text-gray-600 dark:text-gray-400">{{ author.bio }}</p>

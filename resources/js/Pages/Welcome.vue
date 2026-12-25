@@ -122,7 +122,7 @@ const shareRoute = computed(() => auth?.user ? route('skills.create') : route('r
                 <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Lo más usado esta semana</h2>
                 <Link :href="route('skills.index')" class="text-sm text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-400 font-medium">Ver catálogo →</Link>
             </div>
-            <div class="flex flex-col gap-3">
+            <div class="grid gap-3 lg:grid-cols-2 lg:gap-4">
                 <SkillCard v-for="skill in popularSkills" :key="skill.id" :skill="skill" />
             </div>
         </section>
@@ -169,7 +169,8 @@ const shareRoute = computed(() => auth?.user ? route('skills.create') : route('r
                 <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Lo más usado en cada profesión</h2>
                 <Link :href="route('rankings.index')" class="text-sm text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-400 font-medium">Ver ranking →</Link>
             </div>
-            <div class="flex flex-col gap-3">
+            <!-- En el móvil, cinco: las demás están en el ranking -->
+            <div class="grid gap-3 lg:grid-cols-2 lg:gap-4 max-sm:[&>*:nth-child(n+6)]:hidden">
                 <SkillCard v-for="skill in topSkills" :key="skill.id" :skill="skill" />
             </div>
         </section>

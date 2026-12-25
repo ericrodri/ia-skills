@@ -73,6 +73,17 @@ guardados (26 reales) puestos por los seeders, y ordenaba el catálogo con ellos
 - Los valores antiguos están en la tabla `skill_seeded_counters`, por si hay
   que deshacer la migración.
 
+## Diseño: el prompt, lo primero
+
+- En el móvil, la primera ficha del catálogo y de cada profesión tiene que verse
+  sin bajar una pantalla entera: los filtros van plegados, y los textos y el
+  pack de email, debajo de la lista.
+- Las listas usan `SkillCard` (se pulsa entera; los enlaces de dentro llevan
+  `relative z-10`). Los datos van en una línea de texto, no en etiquetas de color.
+- Solo un botón violeta por zona: «Copiar prompt». «Abrir en…» es el segundo.
+- `/guias` lleva todas las guías en el HTML; `resources/js/guides.js` solo oculta.
+- No vuelvas a poner «Experto verificado»: no hay ninguna verificación detrás.
+
 ## Generador de prompts (`/generador-de-prompts`)
 
 Los casos viven en `resources/data/prompt-generator.json` (campos, plantilla,

@@ -1,13 +1,13 @@
 {
   "marketing": {
     "intro": [
-      "El marketing impulsado por IA ya no es el futuro: es lo que separa a los equipos que escalan de los que se quedan atrás. Con los prompts correctos puedes automatizar la investigación de competidores, generar estrategias de contenido completas, optimizar campañas en tiempo real y analizar el comportamiento de tus audiencias con una profundidad que antes requería un equipo entero de analistas.",
-      "Estos prompts están diseñados por y para profesionales del marketing que trabajan con presupuestos reales, objetivos de negocio concretos y las herramientas del día a día: Meta Ads, Google Analytics, HubSpot, Mailchimp. No son prompts genéricos — son workflows probados que producen outputs accionables."
+      "La IA te quita trabajo previo en marketing: investigar a la competencia, preparar un calendario de contenidos, escribir variantes de un anuncio o resumir un informe de campaña. La estrategia y el criterio los sigues poniendo tú.",
+      "Aquí tienes prompts de SEO, redes sociales, email, anuncios y análisis, pensados para quien trabaja con Meta Ads, Google Analytics, HubSpot o Mailchimp. Cópialos, cambia lo que va entre corchetes por tus datos y revisa el resultado antes de publicarlo."
     ],
     "faq": [
       {
         "q": "¿Para qué sirven los prompts de IA en marketing?",
-        "a": "Para automatizar tareas repetitivas como la redacción de copies, el análisis de métricas, la investigación de keywords o la planificación de campañas. Cada prompt es un workflow completo que guía a la IA para producir un output de calidad profesional."
+        "a": "Para automatizar tareas repetitivas como la redacción de copies, el análisis de métricas, la investigación de keywords o la planificación de campañas. Cada prompt le explica a la IA qué contexto necesita, qué pasos seguir y con qué forma responder."
       },
       {
         "q": "¿Qué herramientas de IA funcionan mejor para marketing?",
@@ -26,7 +26,7 @@
   "desarrollo": {
     "intro": [
       "La IA está redefiniendo cómo los equipos de desarrollo diseñan arquitecturas, escriben código, hacen code review y resuelven problemas complejos. Los mejores ingenieros no usan la IA para que escriba código por ellos — la usan como un compañero de trabajo que puede razonar sobre decisiones técnicas, revisar implementaciones y generar alternativas en segundos.",
-      "Estos prompts cubren el ciclo completo del desarrollo de software moderno: desde la arquitectura de sistemas distribuidos hasta el debugging de bugs en producción, pasando por la optimización de bases de datos, la seguridad de aplicaciones y la gestión de la deuda técnica. Diseñados para ingenieros que quieren outputs técnicos precisos, con código real y razonamiento sólido."
+      "Estos prompts cubren el ciclo completo del desarrollo de software moderno: desde la arquitectura de sistemas distribuidos hasta el debugging de bugs en producción, pasando por la optimización de bases de datos, la seguridad de aplicaciones y la gestión de la deuda técnica. Diseñados para ingenieros que quieren respuestas técnicas con código y con el porqué de cada decisión."
     ],
     "faq": [
       {
@@ -50,7 +50,7 @@
   "diseno": {
     "intro": [
       "El diseño asistido por IA no reemplaza el criterio del diseñador — lo amplifica. Puedes generar briefs de diseño completos, evaluar la usabilidad de una interfaz contra los heurísticos de Nielsen, estructurar un sistema de diseño escalable o preparar el handoff a desarrollo en una fracción del tiempo habitual.",
-      "Estos prompts están construidos para diseñadores gráficos, diseñadores UX/UI, product designers y brand designers que trabajan con Figma, Illustrator o Canva, quieren producir entregables de calidad profesional y necesitan una herramienta que entienda la diferencia entre diseño centrado en el usuario y diseño bonito. Cada prompt produce un output estructurado, accionable y listo para usar con tu equipo."
+      "Estos prompts están construidos para diseñadores gráficos, diseñadores UX/UI, product designers y brand designers que trabajan con Figma, Illustrator o Canva, quieren producir entregables de calidad profesional y necesitan una herramienta que entienda la diferencia entre diseño centrado en el usuario y diseño bonito. Cada prompt pide una respuesta ordenada que puedas revisar y compartir con tu equipo."
     ],
     "faq": [
       {
@@ -67,11 +67,11 @@
       },
       {
         "q": "¿Funcionan bien con Figma?",
-        "a": "Los prompts generan outputs en texto estructurado que puedes usar directamente en tu flujo de trabajo con Figma: especificaciones de componentes, guías de estilos, criterios de aceptación para el handoff, etc."
+        "a": "Los prompts dan respuestas en texto ordenado que puedes usar directamente en tu flujo de trabajo con Figma: especificaciones de componentes, guías de estilos, criterios de aceptación para el handoff, etc."
       },
       {
         "q": "¿Son útiles para diseñadores junior o solo para seniors?",
-        "a": "Para ambos, pero de forma diferente. Los juniors los usan para aprender frameworks de diseño probados. Los seniors los usan para acelerar la documentación y los entregables que consumen tiempo."
+        "a": "Para ambos, pero de forma diferente. Los juniors los usan para aprender métodos de diseño conocidos. Los seniors los usan para acelerar la documentación y los entregables que consumen tiempo."
       }
     ]
   },
@@ -95,7 +95,7 @@
       },
       {
         "q": "¿Funcionan con mi CRM?",
-        "a": "Los prompts generan texto estructurado que puedes pegar en tu CRM, en tus emails, o en tus propuestas. No se integran directamente con el CRM, pero el output está pensado para encajar en flujos de trabajo comerciales reales."
+        "a": "Los prompts generan texto estructurado que puedes pegar en tu CRM, en tus emails, o en tus propuestas. No se integran directamente con el CRM, pero la respuesta está pensada para encajar en flujos de trabajo comerciales reales."
       }
     ]
   },
@@ -227,7 +227,7 @@
     "faq": [
       {
         "q": "¿Estos prompts sirven para cualquier tipo de freelance o son específicos de algún sector?",
-        "a": "Son aplicables a cualquier profesional independiente: diseñadores, desarrolladores, consultores, copywriters, fotógrafos, coaches, etc. Los prompts te piden que especifiques tu sector y tipo de servicio, y el output se adapta."
+        "a": "Son aplicables a cualquier profesional independiente: diseñadores, desarrolladores, consultores, copywriters, fotógrafos, coaches, etc. Los prompts te piden que especifiques tu sector y tipo de servicio, y la respuesta se adapta."
       },
       {
         "q": "¿Hay prompts sobre fiscalidad del autónomo en España?",

@@ -13,23 +13,28 @@ defineProps({
     </Head>
 
     <AppLayout>
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
             <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-100">Prompts por herramienta</h1>
-            <p class="mt-3 text-lg text-gray-600 dark:text-gray-400">
+            <p class="mt-3 max-w-3xl text-lg text-gray-600 dark:text-gray-400">
                 Cada prompt está escrito pensando en un asistente. Elige el que usas y verás los que mejor funcionan en él.
             </p>
 
-            <ul class="mt-8 grid gap-4 sm:grid-cols-3">
+            <ul class="mt-10 grid gap-10 lg:grid-cols-3 lg:gap-8">
                 <li v-for="t in tools" :key="t.slug">
-                    <Link :href="t.url" class="block h-full rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:border-brand-300 dark:hover:border-brand-500 transition-colors">
-                        <p class="font-semibold text-gray-900 dark:text-gray-100">{{ t.heading }}</p>
-                        <p class="mt-1 text-xs font-medium text-brand-600 dark:text-brand-400">{{ t.countLabel }} fichas</p>
-                        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 line-clamp-4">{{ t.description }}</p>
-                    </Link>
+                    <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100">
+                        <Link :href="t.url" class="hover:text-brand-700 dark:hover:text-brand-300">{{ t.heading }}</Link>
+                    </h2>
+                    <p class="mt-2 text-gray-600 dark:text-gray-400">{{ t.description }}</p>
+                    <ul v-if="t.top.length" class="mt-4 divide-y divide-gray-200 dark:divide-gray-800 border-y border-gray-200 dark:border-gray-800">
+                        <li v-for="s in t.top" :key="s.url">
+                            <Link :href="s.url" class="block py-2.5 text-[0.9375rem] leading-snug text-gray-800 dark:text-gray-200 hover:text-brand-700 dark:hover:text-brand-300">{{ s.title }}</Link>
+                        </li>
+                    </ul>
+                    <Link :href="t.url" class="mt-4 inline-block font-medium text-brand-700 dark:text-brand-300 hover:underline underline-offset-4">Ver las {{ t.countLabel }} fichas</Link>
                 </li>
             </ul>
 
-            <p class="mt-8 text-sm text-gray-500 dark:text-gray-400">
+            <p class="mt-12 text-sm text-gray-500 dark:text-gray-400">
                 ¿Buscas por tarea? Mira las <Link :href="route('professions.index')" class="text-brand-600 dark:text-brand-400 hover:underline">profesiones</Link>
                 o las <Link :href="route('collections.index')" class="text-brand-600 dark:text-brand-400 hover:underline">colecciones</Link>.
             </p>

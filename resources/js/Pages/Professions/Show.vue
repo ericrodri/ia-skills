@@ -54,7 +54,7 @@ function clearSearch() {
     <AppLayout>
         <!-- Header -->
         <div class="bg-gradient-to-b from-brand-50 to-white dark:from-gray-800 dark:to-gray-900 border-b border-gray-100 dark:border-gray-700">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
                 <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-4">
                     <Link :href="route('professions.index')" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Profesiones</Link>
                     <span>/</span>
@@ -71,20 +71,8 @@ function clearSearch() {
             </div>
         </div>
 
-        <!-- Intro SEO content -->
-        <div v-if="content?.intro" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-2">
-            <div class="bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-6 border border-gray-100 dark:border-gray-700">
-                <p v-for="(paragraph, i) in content.intro" :key="i" class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed" :class="i > 0 ? 'mt-3' : ''">{{ paragraph }}</p>
-            </div>
-        </div>
-
-        <!-- Pack descargable a cambio del email (solo con skills suficientes) -->
-        <div v-if="profession.skills_count >= 20 && !filters?.q" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8">
-            <ProfessionPackForm :profession="profession" />
-        </div>
-
         <!-- Skills list -->
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
             <!-- Tareas y colecciones de la profesión -->
             <div v-if="tasks.length || collections.length" class="mb-8 space-y-4">
                 <div v-if="tasks.length" class="flex flex-wrap items-center gap-2">
@@ -139,7 +127,7 @@ function clearSearch() {
                 {{ skills.total }} {{ skills.total === 1 ? 'resultado' : 'resultados' }} para «{{ filters.q }}»
             </p>
 
-            <div v-if="skills.data.length" class="flex flex-col gap-3">
+            <div v-if="skills.data.length" class="grid gap-3 lg:grid-cols-2 lg:gap-4">
                 <SkillCard
                     v-for="skill in skills.data"
                     :key="skill.id"
@@ -166,7 +154,7 @@ function clearSearch() {
             </div>
 
             <!-- Pagination -->
-            <div v-if="skills.last_page > 1" class="mt-8 flex justify-center gap-2">
+            <div v-if="skills.last_page > 1" class="mt-8 flex flex-wrap justify-center gap-2">
                 <Link
                     v-for="link in skills.links"
                     :key="link.label"
@@ -180,6 +168,17 @@ function clearSearch() {
                 />
             </div>
         </div>
+        <!-- Pack descargable a cambio del email (solo con skills suficientes) -->
+        <div v-if="profession.skills_count >= 20 && !filters?.q" class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
+            <ProfessionPackForm :profession="profession" />
+        </div>
+
+        <!-- Qué hay aquí (el servidor lo publica también en el <noscript>) -->
+        <div v-if="content?.intro && !filters?.q" class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
+            <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100">Cómo usar la IA en {{ profession.name }}</h2>
+            <p v-for="(paragraph, i) in content.intro" :key="i" class="mt-3 max-w-3xl text-gray-600 dark:text-gray-400 leading-relaxed">{{ paragraph }}</p>
+        </div>
+
         <!-- FAQ -->
         <div v-if="content?.faq?.length" class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
             <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-5">Preguntas frecuentes sobre prompts de IA para {{ profession.name }}</h2>

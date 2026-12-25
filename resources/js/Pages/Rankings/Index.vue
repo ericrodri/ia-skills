@@ -85,7 +85,7 @@ const formatNumber = (n) => new Intl.NumberFormat('es-ES').format(n ?? 0)
                             <div class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 text-sm font-semibold flex items-center justify-center shrink-0">{{ a.name.charAt(0).toUpperCase() }}</div>
                             <div class="min-w-0">
                                 <Link :href="route('authors.show', a.username)" class="text-sm font-medium text-gray-900 dark:text-gray-100 hover:text-brand-600 dark:hover:text-brand-400 truncate block">
-                                    {{ a.name }} <span v-if="a.is_verified_expert" class="text-brand-500" title="Experto verificado">✓</span>
+                                    {{ a.name }}
                                 </Link>
                                 <p class="text-xs text-gray-500 dark:text-gray-400 tabular-nums">{{ formatNumber(a.skills) }} skills</p>
                             </div>

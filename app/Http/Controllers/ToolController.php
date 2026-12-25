@@ -23,6 +23,8 @@ class ToolController extends Controller
             'url' => route('tools.show', ['slug' => $p['slug']]),
             'count' => $count = ToolPages::count($p),
             'countLabel' => number_format($count, 0, ',', '.'),
+            'top' => Skill::published()->where('tool_name', $p['tool_name'])->popular()->limit(5)->get(['title', 'slug'])
+                ->map(fn (Skill $s) => ['title' => $s->title, 'url' => route('skills.show', ['skill' => $s->slug])])->all(),
         ])->values()->all();
 
         Seo::share([

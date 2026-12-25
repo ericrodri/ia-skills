@@ -21,6 +21,8 @@ const selectedDifficulty = ref(props.filters?.difficulty || '')
 const selectedType = ref(props.filters?.type || '')
 const selectedSort = ref(props.filters?.sort || 'top')
 const searching = ref(false)
+// En el móvil los filtros ocupaban toda la primera pantalla: van plegados.
+const showFilters = ref(false)
 const showOrdenar = ref(true)
 const showProfesion = ref(true)
 const showTipo = ref(true)
@@ -35,6 +37,7 @@ watch(search, () => {
 })
 
 function applyFilters() {
+    showFilters.value = false
     router.get(route('skills.index'), {
         q: search.value || undefined,
         profession: selectedProfession.value || undefined,
@@ -56,7 +59,7 @@ function clearSearch() {
 }
 
 const difficultyOptions = [
-    { value: '', label: 'Dificultad' },
+    { value: '', label: 'Cualquiera' },
     { value: 'beginner', label: 'Principiante' },
     { value: 'intermediate', label: 'Intermedio' },
     { value: 'advanced', label: 'Avanzado' },
@@ -88,6 +91,10 @@ const activeFilters = computed(() => [
     },
 ].filter(Boolean))
 
+// La búsqueda no cuenta: ya se ve en su campo.
+const filterCount = computed(() => activeFilters.value.filter(f => f.key !== 'q').length)
+const totalLabel = computed(() => new Intl.NumberFormat('es-ES', { useGrouping: 'always' }).format(props.skills.total))
+
 function clearAll() {
     selectedProfession.value = ''
     selectedTool.value = ''
@@ -105,12 +112,12 @@ function clearAll() {
     </Head>
 
     <AppLayout>
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
             <!-- Quien vuelve encuentra a mano lo que ya usó (utils/myData) -->
             <RecentPrompts class="mb-6" />
 
             <!-- Header + search -->
-            <div class="mb-8">
+            <div class="mb-5 lg:mb-8">
                 <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4">Explorar skills de IA</h1>
                 <div class="relative">
                     <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -118,16 +125,17 @@ function clearAll() {
                     </svg>
                     <input
                         v-model="search"
-                        type="text"
-                        placeholder="Buscar skills..."
-                        class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 dark:focus:ring-brand-900/30 outline-none text-sm transition-colors"
+                        type="search"
+                        aria-label="Buscar skills y prompts"
+                        placeholder="Busca por tarea: contrato, foto, Excel…"
+                        class="w-full pl-10 pr-10 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 dark:focus:ring-brand-900/30 outline-none text-base [&::-webkit-search-cancel-button]:hidden transition-colors"
                     />
                     <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center">
                         <svg v-if="searching" class="animate-spin w-4 h-4 text-brand-400" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
                         </svg>
-                        <button v-else-if="search" @click="clearSearch" type="button" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                        <button v-else-if="search" @click="clearSearch" type="button" aria-label="Limpiar búsqueda" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                             </svg>
@@ -136,10 +144,21 @@ function clearAll() {
                 </div>
             </div>
 
+            <button
+                type="button"
+                class="lg:hidden mb-5 w-full flex items-center justify-between rounded-xl border border-gray-300 dark:border-gray-600 px-4 py-2.5 text-sm font-medium text-gray-800 dark:text-gray-200"
+                :aria-expanded="showFilters"
+                aria-controls="catalog-filters"
+                @click="showFilters = !showFilters"
+            >
+                <span>Filtrar y ordenar<span v-if="filterCount" class="ml-2 rounded-full bg-brand-600 px-2 py-0.5 text-xs text-white">{{ filterCount }}</span></span>
+                <svg :class="['w-4 h-4 transition-transform', showFilters ? 'rotate-180' : '']" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+
             <div class="flex flex-col lg:flex-row gap-8">
-                <!-- Sidebar filters -->
-                <aside class="lg:w-52 shrink-0">
-                    <div class="space-y-6 sticky top-20">
+                <!-- Filtros: columna en el ordenador, plegados en el móvil -->
+                <aside id="catalog-filters" class="lg:w-52 shrink-0" :class="showFilters ? '' : 'hidden lg:block'">
+                    <div class="space-y-6 lg:sticky lg:top-20">
                         <!-- Sort -->
                         <div>
                             <button @click="showOrdenar = !showOrdenar" class="flex items-center justify-between w-full text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
@@ -211,8 +230,8 @@ function clearAll() {
                 <!-- Results -->
                 <div class="flex-1 min-w-0">
                     <div class="flex items-center justify-between mb-4">
-                        <p class="text-sm text-gray-500 dark:text-gray-400">{{ skills.total }} skills encontradas</p>
-                        <Link :href="route('skills.create')" class="btn-primary text-xs">+ Compartir skill</Link>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">{{ totalLabel }} {{ skills.total === 1 ? 'resultado' : 'resultados' }}</p>
+                        <Link :href="route('skills.create')" class="btn-secondary">Compartir una skill</Link>
                     </div>
 
                     <div v-if="activeFilters.length" class="mb-4 flex flex-wrap items-center gap-2">

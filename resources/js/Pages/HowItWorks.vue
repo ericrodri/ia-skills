@@ -628,7 +628,7 @@ const faqItems = [
                                 <div class="w-7 h-7 rounded-full bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-400 text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">5</div>
                                 <div>
                                     <p class="font-medium text-gray-900 dark:text-white text-sm">Prueba y ajusta</p>
-                                    <p class="text-sm text-gray-500 dark:text-gray-400">Ejecútala 3 veces con datos diferentes. Si el output siempre es útil sin retrabajo, tu skill está lista.</p>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Ejecútala 3 veces con datos diferentes. Si la respuesta siempre es útil sin rehacerla, tu skill está lista.</p>
                                 </div>
                             </div>
                         </div>

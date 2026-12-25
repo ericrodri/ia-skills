@@ -348,11 +348,11 @@ const promptToSend = computed(() => isPromptFicha.value
 // mayoría de visitas llegan a prompts de ChatGPT y Gemini, y «Abrir en
 // ChatGPT», escondido en el desplegable, se usaba más que «Abrir en Claude».
 const AI_TOOLS = [
-    { id: 'claude', name: 'Claude', emoji: '🟠', hint: 'app o web', color: 'bg-[#D97757] hover:bg-[#c46440]' },
-    { id: 'chatgpt', name: 'ChatGPT', emoji: '🟢', hint: 'precarga prompt', color: 'bg-[#10a37f] hover:bg-[#0d8a6b]' },
-    { id: 'gemini', name: 'Gemini', emoji: '🔵', hint: 'copia prompt', color: 'bg-[#1a73e8] hover:bg-[#1558b0]' },
-    { id: 'copilot', name: 'Copilot', emoji: '🟣', hint: 'precarga prompt', color: 'bg-[#6b4fbb] hover:bg-[#5a3fa6]' },
-    { id: 'perplexity', name: 'Perplexity', emoji: '⚫', hint: 'precarga prompt', color: 'bg-[#20808d] hover:bg-[#1a6b76]' },
+    { id: 'claude', name: 'Claude', emoji: '🟠', hint: 'app o web' },
+    { id: 'chatgpt', name: 'ChatGPT', emoji: '🟢', hint: 'precarga prompt' },
+    { id: 'gemini', name: 'Gemini', emoji: '🔵', hint: 'copia prompt' },
+    { id: 'copilot', name: 'Copilot', emoji: '🟣', hint: 'precarga prompt' },
+    { id: 'perplexity', name: 'Perplexity', emoji: '⚫', hint: 'precarga prompt' },
 ]
 const TOOL_BY_NAME = { ChatGPT: 'chatgpt', Gemini: 'gemini', Copilot: 'copilot', Perplexity: 'perplexity' }
 const primaryTool = computed(() => AI_TOOLS.find(t => t.id === (TOOL_BY_NAME[props.skill.tool_name] ?? 'claude')))
@@ -518,7 +518,7 @@ function submitComment() {
             </div>
         </div>
 
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
             <!-- Breadcrumb -->
             <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-6">
                 <Link :href="route('skills.index')" class="hover:text-brand-600 transition-colors">Skills</Link>
@@ -647,7 +647,7 @@ function submitComment() {
                     <!-- Prompt -->
                     <div class="mt-8">
                         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-                            <h2 class="font-semibold text-gray-900 dark:text-gray-100">Prompt / Workflow</h2>
+                            <h2 class="font-semibold text-gray-900 dark:text-gray-100">{{ isPromptFicha ? 'El prompt' : 'Instrucciones' }}</h2>
                             <div class="flex flex-wrap items-center gap-2">
                                 <!-- Copiar: la acción más usada, y casi siempre a mano porque
                                      el botón apenas se veía. Ahora es el principal. -->
@@ -664,16 +664,14 @@ function submitComment() {
                                 <div class="relative flex">
                                     <button
                                         @click="openIn(primaryTool.id)"
-                                        :class="primaryTool.color"
-                                        class="flex items-center gap-1.5 px-3 py-2 rounded-l-lg text-white text-sm font-semibold transition-colors"
+                                        class="flex items-center gap-1.5 px-3 py-2 rounded-l-lg text-sm font-semibold transition-colors bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700"
                                         :title="`Abrir en ${primaryTool.name} con el prompt`"
                                     >
                                         Abrir en {{ primaryTool.name }}
                                     </button>
                                     <button
                                         @click.stop="showAIMenu = !showAIMenu"
-                                        :class="primaryTool.color"
-                                        class="flex items-center px-2 py-2 rounded-r-lg text-white border-l border-white/25 transition-colors"
+                                        class="flex items-center px-2.5 py-2 rounded-r-lg -ml-px transition-colors bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700"
                                         title="Abrir en otra IA"
                                         aria-label="Abrir en otra IA"
                                     >
@@ -793,12 +791,7 @@ function submitComment() {
                             <span class="shrink-0 font-semibold text-brand-700 dark:text-brand-300">Crear mi prompt →</span>
                         </a>
                         <div class="relative">
-                            <button
-                                type="button"
-                                @click="copyPrompt"
-                                class="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-gray-100 text-xs font-medium transition-colors"
-                            >{{ copied ? '¡Copiado!' : 'Copiar' }}</button>
-                            <pre class="bg-gray-900 text-gray-100 rounded-xl p-5 pt-12 text-sm leading-relaxed overflow-x-auto whitespace-pre-wrap font-mono" @copy="onManualCopy"><template v-for="(seg, i) in segments" :key="i"><span v-if="seg.key" role="button" tabindex="0" @click="openFields(seg.key)" @keydown.enter="openFields(seg.key)" class="cursor-pointer rounded px-0.5" :class="seg.filled ? 'bg-emerald-400/20 text-emerald-200' : 'bg-amber-400/20 text-amber-200 hover:bg-amber-400/30'" :title="seg.filled ? 'Cambiar este dato' : 'Rellenar este dato'">{{ seg.text }}</span><template v-else>{{ seg.text }}</template></template></pre>
+                            <pre class="bg-gray-900 text-gray-100 rounded-xl p-5 text-sm leading-relaxed overflow-x-auto whitespace-pre-wrap font-mono" @copy="onManualCopy"><template v-for="(seg, i) in segments" :key="i"><span v-if="seg.key" role="button" tabindex="0" @click="openFields(seg.key)" @keydown.enter="openFields(seg.key)" class="cursor-pointer rounded px-0.5" :class="seg.filled ? 'bg-emerald-400/20 text-emerald-200' : 'bg-amber-400/20 text-amber-200 hover:bg-amber-400/30'" :title="seg.filled ? 'Cambiar este dato' : 'Rellenar este dato'">{{ seg.text }}</span><template v-else>{{ seg.text }}</template></template></pre>
                             <!-- «Copiar» manda solo el prompt; aquí, lo demás por si se quiere. -->
                             <div v-if="parts.split" class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
                                 <span>«Copiar» copia solo el prompt, sin las notas ni los consejos.</span>
@@ -950,7 +943,6 @@ function submitComment() {
                                     class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
                                 >{{ skill.author.name }}</Link>
                                 <template v-else>{{ skill.author.name }}</template>
-                                <span v-if="skill.author.is_verified_expert" class="ml-1 text-brand-500 text-xs" title="Experto verificado">✓ Experto</span>
                             </p>
                             <p class="text-xs text-gray-500 dark:text-gray-400">{{ skill.author.reputation }} puntos de reputación</p>
                         </div>
@@ -1026,7 +1018,7 @@ function submitComment() {
                 </article>
 
                 <!-- Sidebar actions -->
-                <aside class="lg:w-52 shrink-0 mt-8 lg:mt-0">
+                <aside class="lg:w-60 shrink-0 mt-8 lg:mt-0">
                     <div class="sticky top-20 flex flex-col gap-3">
                         <!-- Lo que casi todos vienen a hacer, a mano sin bajar hasta el
                              prompt. En el móvil ya lo hace la barra fija. -->
@@ -1071,7 +1063,7 @@ function submitComment() {
                             <div v-if="savesCount > 0" class="flex justify-between text-gray-500 dark:text-gray-400">
                                 <span>Guardadas</span><span class="font-medium text-gray-700 dark:text-gray-300">{{ savesCount }}</span>
                             </div>
-                            <div class="flex justify-between text-gray-500 dark:text-gray-400">
+                            <div v-if="skill.version > 1" class="flex justify-between text-gray-500 dark:text-gray-400">
                                 <span>Versión</span><span class="font-medium text-gray-700 dark:text-gray-300">v{{ skill.version }}</span>
                             </div>
                         </div>
@@ -1148,7 +1140,7 @@ function submitComment() {
             <button type="button" @click="copyPrompt" class="flex-1 rounded-xl bg-brand-600 active:bg-brand-700 text-white text-sm font-semibold py-2.5">
                 {{ copied ? '¡Copiado!' : 'Copiar prompt' }}
             </button>
-            <button type="button" @click="openIn(primaryTool.id)" :class="primaryTool.color" class="flex-1 rounded-xl text-white text-sm font-semibold py-2.5 whitespace-nowrap">
+            <button type="button" @click="openIn(primaryTool.id)" class="flex-1 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-100 text-sm font-semibold py-2.5 whitespace-nowrap">
                 <span class="hidden min-[360px]:inline">Abrir en </span>{{ primaryTool.name }}
             </button>
             <!-- En el móvil el «Guardar» de la columna lateral queda al final de
