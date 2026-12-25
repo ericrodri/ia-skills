@@ -5,12 +5,11 @@ import AppLayout from '@/Layouts/AppLayout.vue'
 import ResultExample from '@/Components/ResultExample.vue'
 import AnswerExample from '@/Components/AnswerExample.vue'
 import AffiliateBox from '@/Components/AffiliateBox.vue'
-import SkillPackOffer, { markPackOffered, packOfferAllowed } from '@/Components/SkillPackOffer.vue'
 import axios from 'axios'
 import { lineDiff } from '@/utils/lineDiff'
 import { promptFields, fillPrompt, promptSegments } from '@/utils/promptFields'
 import { manualCopyPart } from '@/utils/manualCopy'
-import { promptFixes, promptParts } from '@/utils/promptParts'
+import { promptParts } from '@/utils/promptParts'
 import { markPressed } from '@/utils/affiliate'
 import { prefill, rememberValues, pushRecent } from '@/utils/myData'
 
@@ -30,8 +29,9 @@ const props = defineProps({
     // se enlazan con <a>, nunca con <Link>.
     guides: { type: Array, default: () => [] },
     neighbours: { type: Array, default: () => [] },
-    // «Siguiente paso» bajo el prompt: { skills: [{slug, title}], guide: {url, title, excerpt} | null }
-    nextStep: { type: Object, default: () => ({ skills: [], guide: null }) },
+    // «Siguiente paso» bajo el prompt: { skills: [{slug, title}], guide: {url, title, excerpt} | null },
+    // y en `link`, el único enlace del aviso al volver de la IA: { url, title, guide } | null
+    nextStep: { type: Object, default: () => ({ skills: [], guide: null, link: null }) },
     // Su caso en /generador-de-prompts (Blade: <a>): { url, text }
     generator: { type: Object, default: null },
     // Nota con enlace de afiliado dentro de un paso: { slug, step, text, cta, href }
@@ -45,8 +45,6 @@ const props = defineProps({
     // Herramientas con enlace de afiliado que menciona la ficha (App\Support\Affiliates)
     affiliateTools: { type: Array, default: () => [] },
     affiliateDisclosure: { type: String, default: '' },
-    // Pack que se ofrece tras copiar: { source, headline } (SkillController::packOffer)
-    packOffer: { type: Object, default: null },
     // Skill privada: { viaLink, url }. url (el enlace para compartir) solo
     // llega al autor; viaLink indica que quien la ve llegó con ese enlace.
     share: { type: Object, default: null },
@@ -79,47 +77,19 @@ function onManualCopy(event) {
     if (manualCopyTracked) return
     manualCopyTracked = true
     track('copiar_mano')
-    offerPack()
 }
 
-// Tras copiar, el pack de la profesión a cambio del email (SkillPackOffer).
-// Una vez por visita, nunca a usuarios con cuenta (eligen en su perfil).
-const showPackOffer = ref(false)
-function offerPack() {
-    if (page.props.auth?.user || !props.packOffer || !packOfferAllowed()) return
-    markPackOffered()
-    showPackOffer.value = true
-    track('pack_visto')
-}
-
-function closePackOffer() {
-    showPackOffer.value = false
-    track('pack_cerrar')
-}
-
-// Panel al volver. Quien llega por una ficha copia el prompt, se va a la IA y,
+// Aviso al volver. Quien llega por una ficha copia el prompt, se va a la IA y,
 // si vuelve a esta pestaña, encuentra la página como la dejó: el bloque
-// «Siguiente paso» queda miles de píxeles más abajo en el móvil y solo el 9 %
-// veía otra página (28-11). Al volver tras usar el prompt (8 s o más fuera) se
-// muestra una vez por visita.
-// Del 29-11 al 02-12 solo ofrecía otras fichas («¿Ya lo tienes? Sigue con
-// esto»): 2 clics en 125 vistas. Quien vuelve suele hacerlo porque el
-// resultado no le convence, así que ahora ofrece primero las correcciones de
-// «SI NO SALE BIEN» listas para pegar en la conversación (vuelta_arreglo).
+// «Siguiente paso» queda miles de píxeles más abajo en el móvil. Al volver
+// tras usar el prompt (8 s o más fuera) sale una línea con un solo enlace
+// (RelatedContent::nextLink).
+// Hasta el 25-12-2026 era un panel con correcciones para copiar, dos fichas y
+// una guía: en 655 vistas, 10 clics, 3 correcciones copiadas y 83 cierres.
 const showComeback = ref(false)
 let usedPrompt = false
 let hiddenAt = 0
 let comebackShown = false
-const fixes = computed(() => promptFixes(filledPrompt.value).slice(0, 3))
-const comebackSkills = computed(() => props.nextStep.skills.slice(0, fixes.value.length ? 2 : 3))
-const hasNextStep = computed(() => fixes.value.length > 0 || props.nextStep.skills.length > 0 || !!props.nextStep.guide)
-const fixCopied = ref(-1)
-function copyFix(i) {
-    navigator.clipboard.writeText(fixes.value[i].fix)
-    fixCopied.value = i
-    setTimeout(() => { if (fixCopied.value === i) fixCopied.value = -1 }, 2000)
-    track('vuelta_arreglo')
-}
 function markUsed() {
     usedPrompt = true
     pushRecent(props.skill.slug, props.skill.title)
@@ -131,7 +101,7 @@ function onVisibility() {
     }
     const away = hiddenAt ? Date.now() - hiddenAt : 0
     hiddenAt = 0
-    if (away < 8000 || comebackShown || !hasNextStep.value) return
+    if (away < 8000 || comebackShown || !props.nextStep.link) return
     comebackShown = true
     showComeback.value = true
     track('vuelta_visto')
@@ -327,7 +297,6 @@ function copyPrompt() {
     navigator.clipboard.writeText(parts.value.main)
     copied.value = true
     setTimeout(() => copied.value = false, 2000)
-    offerPack()
 }
 
 // Copias secundarias bajo el prompt: la versión en inglés o el texto entero.
@@ -338,7 +307,6 @@ function copyExtra(kind) {
     navigator.clipboard.writeText(kind === 'english' ? parts.value.english : parts.value.full)
     extraCopied.value = kind
     setTimeout(() => extraCopied.value = '', 2000)
-    offerPack()
 }
 
 // Un prompt se manda tal cual, igual que al copiarlo. Las skills, plugins y
@@ -818,10 +786,8 @@ function submitComment() {
 
                     <AnswerExample v-if="example?.text" :text="example.text" @open="track('ejemplo')" />
 
-                    <SkillPackOffer v-if="showPackOffer && packOffer" :offer="packOffer" @close="closePackOffer" />
-
                     <!-- Siguiente paso: la mayoría llega desde Google a una ficha y se va
-                         tras usarla. Justo debajo del prompt (antes iba tras el pack y los
+                         tras usarla. Justo debajo del prompt (antes iba tras un pack y los
                          afiliados y no tuvo ni un clic el 16 y el 17-11), las fichas de la
                          misma tarea y la guía. -->
                     <section v-if="nextStep.skills.length || nextStep.guide" class="mt-6 rounded-xl border border-gray-100 dark:border-gray-800 p-4">
@@ -1088,65 +1054,31 @@ function submitComment() {
                 </aside>
             </div>
         </div>
-        <!-- Panel al volver de la IA (showComeback): correcciones y «Sigue con». En el móvil, encima de la barra fija. -->
+        <!-- Aviso al volver de la IA (showComeback): una línea. En el móvil, encima de la barra fija. -->
         <Transition
             enter-active-class="transition duration-200 ease-out"
             enter-from-class="opacity-0 translate-y-3"
             leave-active-class="transition duration-150 ease-in"
             leave-to-class="opacity-0 translate-y-3"
         >
-            <div
-                v-if="showComeback"
-                role="dialog"
-                aria-labelledby="comeback-title"
-                class="fixed z-40 inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-96 max-h-[70vh] overflow-y-auto rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-xl p-4"
+            <aside
+                v-if="showComeback && nextStep.link"
+                aria-label="Siguiente paso"
+                class="fixed z-40 inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-w-md flex items-center gap-1 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg pl-4 pr-1.5 py-1"
             >
-                <div class="flex items-start justify-between gap-3">
-                    <h2 id="comeback-title" class="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                        {{ fixes.length ? '¿No te ha salido como querías?' : '¿Ya lo tienes? Sigue con esto' }}
-                    </h2>
-                    <button type="button" @click="closeComeback" aria-label="Cerrar" class="-mt-1 -mr-1 w-8 h-8 shrink-0 flex items-center justify-center rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                    </button>
-                </div>
-                <template v-if="fixes.length">
-                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Copia la corrección y pégala en la misma conversación:</p>
-                    <ul class="mt-2 space-y-2">
-                        <li v-for="(f, i) in fixes" :key="i">
-                            <button
-                                type="button"
-                                @click="copyFix(i)"
-                                class="w-full text-left rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 hover:border-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/20"
-                            >
-                                <span class="flex items-center justify-between gap-2">
-                                    <span class="text-sm font-medium text-gray-800 dark:text-gray-200">{{ f.problem }}</span>
-                                    <span class="shrink-0 text-xs font-semibold text-brand-600 dark:text-brand-400">{{ fixCopied === i ? '¡Copiado!' : 'Copiar' }}</span>
-                                </span>
-                                <span class="mt-0.5 block text-xs text-gray-500 dark:text-gray-400 line-clamp-2">{{ f.fix }}</span>
-                            </button>
-                        </li>
-                    </ul>
-                    <p v-if="comebackSkills.length || nextStep.guide" class="mt-3 text-xs font-medium text-gray-500 dark:text-gray-400">¿Ya lo tienes? Sigue con:</p>
-                </template>
-                <ul v-if="comebackSkills.length" class="mt-1 divide-y divide-gray-100 dark:divide-gray-800">
-                    <li v-for="s in comebackSkills" :key="s.slug">
-                        <Link :href="route('skills.show', s.slug)" @click="track('vuelta_clic')" class="flex gap-2 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400">
-                            <span class="text-brand-500 shrink-0" aria-hidden="true">→</span>
-                            <span>{{ s.title }}</span>
-                        </Link>
-                    </li>
-                </ul>
                 <!-- Guías = Blade: <a>, no <Link> -->
-                <a
-                    v-if="nextStep.guide && !(fixes.length && comebackSkills.length >= 2)"
-                    :href="nextStep.guide.url"
+                <component
+                    :is="nextStep.link.guide ? 'a' : Link"
+                    :href="nextStep.link.url"
                     @click="track('vuelta_clic')"
-                    class="mt-2 block rounded-lg bg-gray-50 dark:bg-gray-800/60 px-3 py-2.5 hover:bg-brand-50 dark:hover:bg-brand-900/20"
+                    class="min-w-0 flex-1 py-2 text-sm text-gray-800 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400"
                 >
-                    <span class="block text-xs text-gray-500 dark:text-gray-400">Guía</span>
-                    <span class="block text-sm font-medium text-gray-800 dark:text-gray-200">{{ nextStep.guide.title }}</span>
-                </a>
-            </div>
+                    <span class="line-clamp-2"><span class="text-gray-500 dark:text-gray-400">Sigue con:</span> <span class="font-medium">{{ nextStep.link.title }}</span></span>
+                </component>
+                <button type="button" @click="closeComeback" aria-label="Cerrar" class="w-10 h-10 shrink-0 flex items-center justify-center rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </aside>
         </Transition>
 
         <!-- Móvil: copiar y abrir siempre a mano, el prompt suele ocupar más que la pantalla -->

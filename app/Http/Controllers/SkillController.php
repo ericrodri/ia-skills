@@ -299,9 +299,11 @@ class SkillController extends Controller
         $neighbours = RelatedContent::neighbours($skill);
         // «Siguiente paso» bajo el prompt: fichas de la misma tarea y la guía
         // que mejor encaja. Sin repetir las vecinas del final de la página.
+        $similar = RelatedContent::similar($skill, 3, array_column($neighbours, 'slug'));
         $nextStep = [
-            'skills' => RelatedContent::similar($skill, 3, array_column($neighbours, 'slug')),
+            'skills' => $similar,
             'guide' => $nextGuide,
+            'link' => RelatedContent::nextLink($topicGuides, $similar),
         ];
 
         // En el HTML del servidor van las guías del tema de la ficha (la de
@@ -326,9 +328,8 @@ class SkillController extends Controller
             fn (array $tool) => $tool['slug'] !== ($toolTip['slug'] ?? null),
         ));
 
-        $packOffer = $this->packOffer($skill);
         // Si se registra después, el pack de bienvenida es el de esta ficha.
-        WelcomePack::remember($request, $packOffer['source'] ?? null);
+        WelcomePack::remember($request, $this->packSource($skill));
 
         return Inertia::render('Skills/Show', [
             'skill' => $skill,
@@ -360,7 +361,6 @@ class SkillController extends Controller
             'affiliateTools' => $affiliateTools,
             'toolTip' => $toolTip,
             'affiliateDisclosure' => Affiliates::DISCLOSURE,
-            'packOffer' => $packOffer,
             'share' => $this->shareData($skill, $user?->id === $skill->user_id, $viaLink),
             // Con cuenta, sus datos para rellenar los huecos solos (App\Support\MyPromptData).
             'myData' => $user ? MyPromptData::forSkill($user, $skill) : null,
@@ -368,28 +368,20 @@ class SkillController extends Controller
     }
 
     /**
-     * Pack que se ofrece tras copiar el prompt (SkillPackOffer.vue): el del
-     * tema si la ficha es de uno (las de fotos, ThemePack) y si no, el de su
-     * profesión. A quien copia un prompt para editar una foto, «los 20 mejores
-     * prompts de Diseño» no le sirve.
+     * Pack que encaja con la ficha: el del tema si es de uno (las de fotos,
+     * ThemePack) y si no, el de su profesión. A quien copia un prompt para
+     * editar una foto, los prompts de Diseño no le sirven.
      *
-     * @return array{source: string, headline: string}|null
+     * Hasta el 25-12-2026 se ofrecía además tras copiar el prompt, a cambio
+     * del email: un alta en 978 vistas. Sigue en las profesiones y las guías.
      */
-    private function packOffer(Skill $skill): ?array
+    private function packSource(Skill $skill): ?string
     {
         if ($theme = ThemePack::forSkill($skill->slug)) {
-            return [
-                'source' => ThemePack::source($theme['key'], 'ficha'),
-                'headline' => 'Llévate gratis '.ThemePack::title($theme),
-            ];
+            return ThemePack::source($theme['key']);
         }
 
-        $profession = $skill->profession;
-
-        return $profession ? [
-            'source' => ProfessionPack::source($profession, 'ficha'),
-            'headline' => 'Llévate gratis los '.ProfessionPack::SIZE." mejores prompts de {$profession->name}",
-        ] : null;
+        return $skill->profession ? ProfessionPack::source($skill->profession) : null;
     }
 
     /**

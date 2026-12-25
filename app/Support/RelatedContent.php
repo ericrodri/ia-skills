@@ -248,6 +248,22 @@ class RelatedContent
     ];
 
     /**
+     * Guías de unas fechas: como relleno van las últimas. Por ser de las más
+     * nuevas, la de la Lotería salía la primera en Finanzas y en todas sus
+     * fichas sin guía propia (a quien valoraba un piso, por ejemplo). Las
+     * fichas que tratan de eso la siguen encontrando por el tema.
+     */
+    private const SEASONAL_GUIDES = [
+        'loteria-de-navidad-con-ia',
+        'menu-de-navidad-con-ia',
+        'fotos-de-navidad-con-ia',
+        'felicitar-la-navidad-con-ia',
+        'carta-a-los-reyes-magos-con-ia',
+        'comprar-con-ia-black-friday',
+        'disfraz-de-halloween-con-ia',
+    ];
+
+    /**
      * Guías que sirven a una profesión, en el orden editorial de Guides.
      *
      * @return array<int, array{slug: string, title: string, excerpt: string, url: string}>
@@ -268,7 +284,8 @@ class RelatedContent
             ->keys();
 
         $guides = collect(Guides::all())
-            ->filter(fn (array $guide) => $slugs->contains($guide['slug']));
+            ->filter(fn (array $guide) => $slugs->contains($guide['slug']))
+            ->sortBy(fn (array $guide) => in_array($guide['slug'], self::SEASONAL_GUIDES, true) ? 1 : 0);
 
         if ($guides->count() < $limit) {
             $fallback = collect(self::FALLBACK_GUIDES)
@@ -460,6 +477,7 @@ class RelatedContent
         'preparar', 'revisar', 'generar', 'generador', 'completo', 'cualquier', 'forma', 'darle', 'dar',
         'antes', 'cada', 'todo', 'tipo', 'manera', 'cual', 'cuando', 'donde', 'gratis', 'online',
         'entender', 'cambiar', 'cambie', 'conseguir', 'funcionan', 'sirve', 'saber', 'aprender',
+        'parezca', 'parezcan',
     ];
 
     /** Variantes que cuentan como la misma palabra al comparar títulos. */
@@ -467,6 +485,19 @@ class RelatedContent
         'quitar' => 'borrar', 'eliminar' => 'borrar',
         'imagen' => 'foto', 'fotografia' => 'foto',
         'decoracion' => 'decorar',
+        'mejore' => 'mejorar',
+    ];
+
+    /**
+     * Fichas parecidas puestas a mano, por delante de las que salen del título:
+     * a quien valora un piso, «propiedades» le traía la propiedad intelectual.
+     */
+    private const SIMILAR_BY_HAND = [
+        'valoracion-automatica-de-propiedades-con-ia' => [
+            'analisis-financiero-de-inversiones-inmobiliarias-con-ia',
+            'contratos-y-documentacion-legal-inmobiliaria-con-ia',
+            'crm-inmobiliario-inteligente-con-ia-para-ventas',
+        ],
     ];
 
     /**
@@ -497,7 +528,7 @@ class RelatedContent
         // y solo el 8-15 % de quien entra por una ficha veía otra página.
         $consumer = Str::startsWith($skill->title, 'Prompt ');
 
-        $candidates = Cache::remember("related.similar.v3.{$skill->id}", now()->addHours(self::CACHE_HOURS), function () use ($skill, $words, $consumer) {
+        $candidates = Cache::remember("related.similar.v4.{$skill->id}", now()->addHours(self::CACHE_HOURS), function () use ($skill, $words, $consumer) {
             $rows = Skill::published()
                 ->when(
                     $consumer,
@@ -517,6 +548,12 @@ class RelatedContent
                 ->limit(60)
                 ->get(['slug', 'title']);
 
+            $byHand = self::SIMILAR_BY_HAND[$skill->slug] ?? [];
+            $chosen = $byHand === [] ? [] : Skill::published()->whereIn('slug', $byHand)->get(['slug', 'title'])
+                ->map(fn (Skill $s) => ['slug' => $s->slug, 'title' => $s->title])
+                ->sortBy(fn (array $s) => array_search($s['slug'], $byHand, true))
+                ->all();
+
             return $rows
                 ->map(fn (Skill $s) => [
                     'slug' => $s->slug,
@@ -525,6 +562,8 @@ class RelatedContent
                 ])
                 ->filter(fn (array $s) => $s['score'] > 0)
                 ->sortByDesc('score')
+                ->pipe(fn ($similar) => collect($chosen)->concat($similar))
+                ->unique('slug')
                 ->take(8)
                 ->values()
                 ->all();
@@ -559,8 +598,9 @@ class RelatedContent
     /**
      * Las guías que mejor encajan con una ficha, de más a menos, con el mismo
      * criterio que guideForSkill(). Sin relleno: si no encaja ninguna, vacío.
+     * `onTopic`: trata de lo mismo, no solo comparte alguna palabra (isOnTopic).
      *
-     * @return array<int, array{slug: string, title: string, excerpt: string, url: string}>
+     * @return array<int, array{slug: string, title: string, excerpt: string, url: string, onTopic: bool}>
      */
     public static function guidesForSkill(Skill $skill, int $limit = 3): array
     {
@@ -608,9 +648,52 @@ class RelatedContent
                 'title' => $s['guide']['title'],
                 'excerpt' => $s['guide']['excerpt'],
                 'url' => route('guides.show', ['slug' => $s['guide']['slug']]),
+                'onTopic' => self::isOnTopic($words, $s['guide']['slugStems']),
             ])
             ->values()
             ->all();
+    }
+
+    /**
+     * ¿La guía trata de lo mismo que la ficha? La ficha tiene que compartir más
+     * de la mitad de las palabras del slug: con una de dos, «escribir una
+     * novela sin perder tu voz» llevaba a la guía de hablar por voz. Y una guía
+     * de borrar solo vale si la ficha borra algo: «unir a dos personas en una
+     * foto» comparte dos palabras de tres con «borrar personas de una foto».
+     *
+     * @param  array<int, string>  $words
+     * @param  array<int, string>  $slugStems
+     */
+    private static function isOnTopic(array $words, array $slugStems): bool
+    {
+        if (in_array('borrar', $slugStems, true) && ! in_array('borrar', $words, true)) {
+            return false;
+        }
+
+        return count(array_intersect($slugStems, $words)) * 2 > count($slugStems);
+    }
+
+    /**
+     * El único enlace del aviso «Sigue con:» al volver de la IA. Manda la guía
+     * del tema: quien vuelve suele querer mejorar el resultado, y para «mejorar
+     * la calidad de una imagen» la guía acierta más que la ficha más parecida
+     * («mejorar la foto de un plato»). Sin guía del tema, la ficha más parecida.
+     *
+     * @param  array<int, array{title: string, url: string, onTopic: bool}>  $topicGuides  de guidesForSkill()
+     * @param  array<int, array{slug: string, title: string}>  $similar  de similar()
+     * @return array{title: string, url: string, guide: bool}|null
+     */
+    public static function nextLink(array $topicGuides, array $similar): ?array
+    {
+        $guide = $topicGuides[0] ?? null;
+
+        if ($guide['onTopic'] ?? false) {
+            return ['title' => $guide['title'], 'url' => $guide['url'], 'guide' => true];
+        }
+
+        return isset($similar[0])
+            ? ['title' => $similar[0]['title'], 'url' => route('skills.show', $similar[0]['slug']), 'guide' => false]
+            : null;
     }
 
     /**

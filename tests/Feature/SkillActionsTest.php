@@ -56,6 +56,18 @@ class SkillActionsTest extends TestCase
         $this->assertSame(0, DB::table('skill_actions')->count());
     }
 
+    public function test_los_botones_retirados_ya_no_se_cuentan_pero_conservan_su_nombre(): void
+    {
+        $skill = Skill::factory()->create();
+
+        $this->press(['s' => $skill->slug, 'a' => 'pack_visto'])->assertNoContent();
+        $this->assertSame(0, DB::table('skill_actions')->count());
+
+        DB::table('skill_actions')->insert(['day' => now()->toDateString(), 'skill_id' => $skill->id, 'action' => 'pack_visto', 'hits' => 5]);
+        $report = SkillActions::report(now()->toDateString(), now()->toDateString());
+        $this->assertSame([['label' => 'Ver la oferta del pack tras copiar (retirada)', 'hits' => 5]], $report['actions']);
+    }
+
     public function test_el_informe_compara_usos_con_visitantes_de_la_ficha(): void
     {
         $skill = Skill::factory()->create();
@@ -117,6 +129,47 @@ class SkillActionsTest extends TestCase
                 // «Guías relacionadas» va por tema y no repite la de arriba.
                 ->has('guides', 2)
                 ->where('guides', fn ($guides) => ! collect($guides)->contains('slug', 'borrar-personas-de-una-foto-con-ia')));
+    }
+
+    public function test_al_volver_de_la_ia_sale_un_solo_enlace_y_que_trate_de_lo_mismo(): void
+    {
+        $diseno = Profession::factory()->create(['slug' => 'diseno']);
+        $quitar = Skill::factory()->for($diseno)->create(['title' => 'Prompt para quitar personas de una foto con ChatGPT']);
+        // Comparte «personas» y «foto» con la guía de borrar, pero no borra nada.
+        $unir = Skill::factory()->for($diseno)->create(['title' => 'Prompt para unir a dos personas en una foto con IA']);
+        // Con una palabra de dos («voz») no basta para la guía de hablar por voz.
+        $novela = Skill::factory()->for($diseno)->create(['title' => 'Prompt para escribir una novela con IA sin perder tu voz']);
+        $sola = Skill::factory()->for($diseno)->create(['title' => 'Xilofonía barroca']);
+
+        $link = fn (Skill $s) => RelatedContent::nextLink(RelatedContent::guidesForSkill($s), RelatedContent::similar($s));
+
+        $this->assertTrue($link($quitar)['guide']);
+        $this->assertStringEndsWith('/guias/borrar-personas-de-una-foto-con-ia', $link($quitar)['url']);
+        $this->assertSame(['title' => $quitar->title, 'url' => route('skills.show', $quitar->slug), 'guide' => false], $link($unir));
+        $this->assertFalse($link($novela)['guide'] ?? false);
+        $this->assertNull($link($sola));
+
+        $this->get(route('skills.show', $quitar->slug))
+            ->assertInertia(fn ($page) => $page->where('nextStep.link.guide', true));
+    }
+
+    public function test_las_parecidas_puestas_a_mano_van_delante(): void
+    {
+        $finanzas = Profession::factory()->create(['slug' => 'finanzas']);
+        $valorar = Skill::factory()->for($finanzas)->create(['slug' => 'valoracion-automatica-de-propiedades-con-ia', 'title' => 'Valoración automática de propiedades con IA']);
+        $intelectual = Skill::factory()->for($finanzas)->create(['title' => 'Valoración de propiedades intelectuales', 'popularity' => 90]);
+        $inversion = Skill::factory()->for($finanzas)->create(['slug' => 'analisis-financiero-de-inversiones-inmobiliarias-con-ia', 'title' => 'Análisis financiero de inversiones inmobiliarias con IA']);
+
+        $this->assertSame([$inversion->slug, $intelectual->slug], array_column(RelatedContent::similar($valorar), 'slug'));
+    }
+
+    public function test_las_guias_de_unas_fechas_no_salen_de_relleno(): void
+    {
+        foreach (['finanzas', 'diseno', 'marketing', 'freelancers'] as $slug) {
+            $guides = array_column(RelatedContent::guidesForProfession($slug), 'slug');
+            $this->assertCount(3, $guides);
+            $this->assertSame([], array_values(array_filter($guides, fn (string $g) => str_contains($g, 'navidad'))), $slug);
+        }
     }
 
     public function test_la_guia_enlaza_primero_las_fichas_de_su_tema_aunque_sean_de_otra_profesion(): void

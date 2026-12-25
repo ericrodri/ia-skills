@@ -106,18 +106,18 @@ class ThemePackTest extends TestCase
         $this->get(URL::temporarySignedRoute('packs.theme', now()->addDay(), ['tema' => 'no-existe']))->assertNotFound();
     }
 
-    public function test_la_ficha_de_fotos_ofrece_el_pack_de_fotos_y_las_demas_el_de_su_profesion(): void
+    public function test_quien_se_registra_desde_una_ficha_de_fotos_recibe_el_pack_de_fotos_y_las_demas_el_de_su_profesion(): void
     {
         $profession = Profession::factory()->create(['slug' => 'legal', 'name' => 'Legal', 'is_active' => true]);
         $foto = $this->photoSkill(['profession_id' => $profession->id]);
         $otra = Skill::factory()->create(['profession_id' => $profession->id]);
 
-        $this->get(route('skills.show', $foto))->assertInertia(fn ($page) => $page
-            ->where('packOffer.source', 'tema:fotos:ficha')
-            ->where('packOffer.headline', 'Llévate gratis los 25 prompts más usados para editar fotos con ChatGPT y Gemini'));
+        // El pack se recuerda para la bienvenida, pero la ficha ya no pide el email.
+        $this->get(route('skills.show', $foto))
+            ->assertSessionHas('welcome_pack', 'tema:fotos')
+            ->assertInertia(fn ($page) => $page->missing('packOffer'));
 
-        $this->get(route('skills.show', $otra))->assertInertia(fn ($page) => $page
-            ->where('packOffer.source', 'pack:legal:ficha'));
+        $this->get(route('skills.show', $otra))->assertSessionHas('welcome_pack', 'pack:legal');
     }
 
     public function test_las_guias_de_fotos_ofrecen_el_pack_en_el_formulario(): void

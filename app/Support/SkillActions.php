@@ -44,22 +44,16 @@ class SkillActions
         'skill_md' => 'Descargar SKILL.md',
         'mcp' => 'Copiar el comando MCP',
         'terminal' => 'Copiar el comando de terminal',
-        // Oferta del pack tras copiar (SkillPackOffer.vue). Las altas se
-        // cuentan aparte, por el `source` "pack:{profesión}:ficha".
-        'pack_visto' => 'Ver la oferta del pack tras copiar',
-        'pack_cerrar' => 'Cerrar la oferta del pack',
         // Enlaces del bloque «Siguiente paso» bajo el prompt: si sirve para
         // que quien llega desde Google vea una segunda ficha.
         'siguiente' => 'Ir a una ficha o guía de «Siguiente paso»',
         'generador' => 'Ir al generador de prompts desde la ficha',
         'ejemplo' => 'Desplegar el ejemplo de respuesta',
         // «Sigue con» al volver a la pestaña tras usar el prompt (2026-11-29).
+        // Desde el 2026-12-25 es una línea con un solo enlace.
         'vuelta_visto' => 'Ver «Sigue con» al volver de la IA',
         'vuelta_clic' => 'Ir a una ficha o guía desde «Sigue con»',
         'vuelta_cerrar' => 'Cerrar «Sigue con»',
-        // Desde el 2026-12-02 el panel ofrece antes las correcciones de «SI NO
-        // SALE BIEN» para pegar en la conversación.
-        'vuelta_arreglo' => 'Copiar una corrección del panel al volver de la IA',
         // Fase 2 de las cuentas (13-12-2026, App\Support\MyPromptData).
         'autorrelleno' => 'Ficha rellenada sola con datos de otra visita',
         'autorrelleno_quitar' => 'Quitar los datos rellenados solos',
@@ -70,6 +64,16 @@ class SkillActions
         'registro_guardar' => 'Crear cuenta para guardar la ficha',
         'entrar_guardar' => 'Entrar con su cuenta para guardar la ficha',
         'google_guardar' => 'Entrar con Google para guardar la ficha',
+    ];
+
+    /**
+     * Botones que ya no existen (retirados el 2026-12-25): solo dan nombre en
+     * el panel a lo que se contó mientras estaban.
+     */
+    private const RETIRED = [
+        'pack_visto' => 'Ver la oferta del pack tras copiar (retirada)',
+        'pack_cerrar' => 'Cerrar la oferta del pack (retirada)',
+        'vuelta_arreglo' => 'Copiar una corrección al volver de la IA (retirada)',
     ];
 
     /** Las que solo apunta el servidor: el navegador no puede inventarlas. */
@@ -135,7 +139,7 @@ class SkillActions
         $range = fn () => DB::table('skill_actions')->whereBetween('skill_actions.day', [$from, $to]);
 
         $byAction = $range()->selectRaw('action, sum(hits) as hits')->groupBy('action')->orderByDesc('hits')->get()
-            ->map(fn ($r) => ['label' => self::ACTIONS[$r->action] ?? $r->action, 'hits' => (int) $r->hits])->all();
+            ->map(fn ($r) => ['label' => self::ACTIONS[$r->action] ?? self::RETIRED[$r->action] ?? $r->action, 'hits' => (int) $r->hits])->all();
 
         // Visitantes de cada ficha en el periodo, para ver qué parte la usa.
         $visitors = DB::table('page_views')

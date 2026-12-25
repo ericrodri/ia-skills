@@ -126,7 +126,7 @@ class ThemePack
             ->get(['id', 'slug', 'title', 'description', 'use_case', 'prompt_content', 'tool_name', 'resource_type']);
     }
 
-    /** Tema cuyo pack se ofrece tras copiar en esta ficha, si lo hay. */
+    /** Tema de esta ficha, si lo hay: es el pack que recibe quien se registra desde ella. */
     public static function forSkill(string $slug): ?array
     {
         foreach (array_keys(self::THEMES) as $key) {
