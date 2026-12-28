@@ -88,6 +88,9 @@ guardados (26 reales) puestos por los seeders, y ordenaba el catálogo con ellos
 - Los prompts de las guías van en `<pre><code>` sin atributos y sin cortar las
   líneas a mano: `App\Support\GuideCopies` les pone el botón «Copiar» y el
   ancho lo ajusta el navegador. Cuenta copias por guía (`guide_copies`).
+- Las fichas de skills, plugins y MCP son instrucciones, no un prompt: se enseñan
+  con formato (`App\Support\SkillDoc`) y un botón «Copiar» por comando. No tienen
+  datos que rellenar: sus corchetes son de los ejemplos.
 - Si una búsqueda no da nada, `SkillSearch::correct()` prueba a corregir la
   errata y la página dice qué ha cambiado. Sigue apuntándose como fallida.
 - `/guias` lleva todas las guías en el HTML; `resources/js/guides.js` solo oculta.
