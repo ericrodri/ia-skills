@@ -152,6 +152,20 @@ class SkillSearch
         'renuncia' => ['dimision', 'baja'],
         'dimision' => ['renuncia', 'baja'],
         'estampado' => ['camiseta', 'camisetas'],
+        // «tarjeta navideña de agradeciemiento para mi jefe» (28-12-2026),
+        // cuatro intentos: las fichas dicen «Navidad».
+        'navidad' => ['navidena', 'navideno'],
+        'navidena' => ['navidad', 'navideno'],
+        'navideno' => ['navidad', 'navidena'],
+        'navidenas' => ['navidad'],
+        'navidenos' => ['navidad'],
+        'agradeciemiento' => ['agradecimiento'],
+        'agradecer' => ['agradecimiento'],
+        'gracias' => ['agradecimiento'],
+        // «crear video misterio» (27-12-2026).
+        'misterio' => ['terror', 'suspense'],
+        // Las fichas dicen «CI/CD», que el índice guarda como una palabra.
+        'cicd' => ['ci/cd'],
     ];
 
     /**
@@ -164,6 +178,8 @@ class SkillSearch
         'hoja de vida' => 'curriculum',
         'hojas de vida' => 'curriculum',
         'power point' => 'powerpoint',
+        'ci cd' => 'ci/cd',
+        'dar las gracias' => 'agradecimiento',
         'micro dramas' => 'microdramas',
         'micro drama' => 'microdrama',
         'deep search' => 'deep research',
@@ -457,11 +473,20 @@ class SkillSearch
         // Con una sola letra como prefijo («c++» se queda en «c») saldría
         // medio catálogo: se busca la palabra exacta.
         $clean = $prefix ? self::tsWord($word) : '';
-        $clean = mb_strlen($clean) >= 2 ? $clean : '';
+        // «a/b» se quedaba en «ab» y salían los abogados y los abandonos.
+        $clean = mb_strlen($clean) >= ($clean === $word ? 2 : 3) ? $clean : '';
         $parts = [$clean !== ''
             ? "to_tsquery('simple', unaccent(?) || ':*')"
             : "plainto_tsquery('simple', unaccent(?))"];
         $bindings = [$clean !== '' ? $clean : $word];
+
+        // tsWord() quita los signos, pero el índice guarda «CI/CD» y «Node.js»
+        // como una sola palabra, con el signo dentro: buscar «cicd:*» no daba
+        // nada (28-12-2026). Se busca también tal como se ha escrito.
+        if ($clean !== '' && $clean !== $word) {
+            $parts[] = "plainto_tsquery('simple', unaccent(?))";
+            $bindings[] = $word;
+        }
 
         foreach (self::synonyms($word) as $synonym) {
             $parts[] = "plainto_tsquery('simple', unaccent(?))";

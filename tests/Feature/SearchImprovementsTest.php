@@ -125,6 +125,28 @@ class SearchImprovementsTest extends TestCase
                 ->where('skills.data.0.title', 'Prompt para una foto de móvil'));
     }
 
+    public function test_navidena_y_cicd_encuentran_sus_fichas(): void
+    {
+        Skill::factory()->create(['title' => 'Prompt para escribir una felicitación de Navidad', 'description' => 'Para una tarjeta']);
+        Skill::factory()->create(['title' => 'CI/CD con GitHub Actions', 'description' => 'Pipeline completo']);
+
+        foreach (['tarjeta navideña' => 'Prompt para escribir una felicitación de Navidad', 'pipeline-cicd' => 'CI/CD con GitHub Actions', 'pipeline ci cd' => 'CI/CD con GitHub Actions'] as $q => $title) {
+            $this->get('/skills?q='.urlencode($q))
+                ->assertOk()
+                ->assertInertia(fn ($page) => $page->where('skills.total', 1)->where('skills.data.0.title', $title));
+        }
+    }
+
+    /** El índice de PostgreSQL guarda «CI/CD» con la barra: hay que buscarla. */
+    public function test_la_ultima_palabra_con_signos_se_busca_tambien_como_se_ha_escrito(): void
+    {
+        $wordQuery = new \ReflectionMethod(SkillSearch::class, 'wordQuery');
+
+        $this->assertSame(['CICD', 'CI/CD'], $wordQuery->invoke(null, 'CI/CD', true)[1]);
+        $this->assertSame(['excel'], $wordQuery->invoke(null, 'excel', true)[1]);
+        $this->assertSame(['a/b'], $wordQuery->invoke(null, 'a/b', true)[1]);
+    }
+
     public function test_el_title_lleva_la_marca_solo_si_cabe(): void
     {
         $this->assertSame('Prompt para un logo | ia-skills', Seo::normalize(['title' => 'Prompt para un logo'])['title']);
