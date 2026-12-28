@@ -54,6 +54,8 @@ return [
 
 <p>Pide dos o tres versiones con tonos distintos y quédate con las frases que más se parezcan a cómo hablas. Una carta montada con trozos de varias versiones suele quedar mejor que cualquiera de ellas por separado.</p>
 
+<p>Si prefieres rellenar los datos en un formulario, tienes el <a href="/skills/prompt-para-escribir-una-carta-o-un-mensaje-de-agradecimiento-con-ia">prompt para escribir una carta o un mensaje de agradecimiento</a>, que sirve también para una tarjeta o un WhatsApp.</p>
+
 <h2 id="profesor">A un profesor o a una tutora</h2>
 
 <p>Es la carta de agradecimiento más buscada, sobre todo al final de cada trimestre y del curso. Lo que más valora un profesor no es que le digan que es muy bueno, sino saber qué notó la familia en casa:</p>

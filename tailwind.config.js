@@ -10,6 +10,8 @@ export default {
         './resources/views/**/*.blade.php',
         './resources/js/**/*.vue',
         './resources/js/**/*.js',
+        // Clases que pone el servidor en el HTML de las fichas de skills y plugins.
+        './app/Support/SkillDoc.php',
     ],
 
     theme: {

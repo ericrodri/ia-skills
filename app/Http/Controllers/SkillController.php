@@ -17,6 +17,7 @@ use App\Support\SearchMisses;
 use App\Support\Seo;
 use App\Support\SiteData;
 use App\Support\SkillContent;
+use App\Support\SkillDoc;
 use App\Support\SkillExamples;
 use App\Support\SkillMarkdown;
 use App\Support\SkillSearch;
@@ -333,6 +334,8 @@ class SkillController extends Controller
 
         return Inertia::render('Skills/Show', [
             'skill' => $skill,
+            // Las skills y los plugins son instrucciones, no un prompt: con formato.
+            'contentHtml' => SkillDoc::html($skill),
             'versions' => $this->versionHistory($skill),
             'userVote' => $user ? $user->hasVoted($skill) : null,
             'userSaved' => $user ? $user->hasSaved($skill) : false,

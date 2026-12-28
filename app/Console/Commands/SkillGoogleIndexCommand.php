@@ -40,7 +40,7 @@ class SkillGoogleIndexCommand extends Command
         'copiar', 'copiar_mano', 'copiar_en', 'copiar_todo', 'mano_todo', 'mano_es', 'mano_en',
         'mano_variante', 'mano_trozo', 'abrir_claude', 'abrir_chatgpt', 'abrir_gemini',
         'abrir_copilot', 'abrir_perplexity', 'abrir_opencode', 'rellenar', 'claude_code',
-        'skill_md', 'mcp', 'terminal', 'guardar_sin_cuenta',
+        'skill_md', 'mcp', 'terminal', 'comando', 'guardar_sin_cuenta',
     ];
 
     protected $signature = 'skills:google-index

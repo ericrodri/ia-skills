@@ -17,6 +17,8 @@ import { computed } from 'vue'
 
 const props = defineProps({
     skill: Object,
+    // Skills, plugins y MCP: su texto con formato (App\Support\SkillDoc). null en los prompts.
+    contentHtml: { type: String, default: null },
     versions: { type: Array, default: () => [] },
     userVote: { type: Number, default: null },
     userSaved: { type: Boolean, default: false },
@@ -212,7 +214,8 @@ const showTypeInfo = ref(false)
 // los botones (copiar, abrir en una IA) usan ya el prompt rellenado. Sin
 // cuenta, lo que escribe no sale de su navegador; con cuenta se guarda en ella
 // (persistValues, más abajo).
-const fields = computed(() => promptFields(props.skill.prompt_content))
+// Las skills y los plugins no tienen datos que rellenar: sus corchetes son de los ejemplos.
+const fields = computed(() => props.contentHtml ? [] : promptFields(props.skill.prompt_content))
 const values = ref({})
 const showFields = ref(false)
 const filledCount = computed(() => fields.value.filter(f => values.value[f.key]?.trim()).length)
@@ -297,6 +300,17 @@ function copyPrompt() {
     navigator.clipboard.writeText(parts.value.main)
     copied.value = true
     setTimeout(() => copied.value = false, 2000)
+}
+
+// «Copiar» de cada comando en las fichas de skills y plugins (App\Support\SkillDoc).
+function onDocClick(event) {
+    const button = event.target.closest?.('[data-copy]')
+    if (!button) return
+    track('comando')
+    markUsed()
+    navigator.clipboard.writeText(button.nextElementSibling.textContent.trim())
+    button.textContent = '¡Copiado!'
+    setTimeout(() => button.textContent = 'Copiar', 2000)
 }
 
 // Copias secundarias bajo el prompt: la versión en inglés o el texto entero.
@@ -613,18 +627,18 @@ function submitComment() {
                         ficha, que es la que lleva los comandos verificados del repo.
                     -->
                     <div v-if="skill.resource_type === 'claude_plugin'" class="mt-6 p-4 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700">
-                        <p class="text-xs font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wider mb-1">Plugin de Claude Code</p>
-                        <p class="text-sm text-amber-900 dark:text-amber-200">Se instala desde Claude Code con los comandos de la sección <strong>Instalación</strong> de abajo, tal y como los publica su autor.</p>
+                        <p class="text-xs font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wider mb-1">Plugin de Claude</p>
+                        <p class="text-sm text-amber-900 dark:text-amber-200">Los pasos para instalarlo están más abajo, tal y como los publica su autor.</p>
                     </div>
 
                     <div v-else-if="skill.resource_type === 'mcp_server'" class="mt-6 p-4 rounded-xl bg-sky-50 dark:bg-sky-900/20 border border-sky-200 dark:border-sky-700">
                         <p class="text-xs font-semibold text-sky-700 dark:text-sky-400 uppercase tracking-wider mb-1">Servidor MCP</p>
-                        <p class="text-sm text-sky-900 dark:text-sky-200">Se conecta a Claude Code con los comandos de la sección <strong>Instalación</strong> de abajo, tal y como los publica su autor.</p>
+                        <p class="text-sm text-sky-900 dark:text-sky-200">Los pasos para conectarlo están más abajo, tal y como los publica su autor.</p>
                     </div>
 
                     <div v-else-if="skill.resource_type === 'claude_skill'" class="mt-6 p-4 rounded-xl bg-violet-50 dark:bg-violet-900/20 border border-violet-200 dark:border-violet-700">
                         <p class="text-xs font-semibold text-violet-700 dark:text-violet-400 uppercase tracking-wider mb-1">Skill de Claude Code</p>
-                        <p class="text-sm text-violet-900 dark:text-violet-200">Se instala con los comandos de la sección <strong>Instalación</strong> de abajo, tal y como los publica su autor.</p>
+                        <p class="text-sm text-violet-900 dark:text-violet-200">Los pasos para instalarla están más abajo, tal y como los publica su autor.</p>
                     </div>
 
                     <!-- Prompt -->
@@ -640,7 +654,7 @@ function submitComment() {
                                 >
                                     <svg v-if="!copied" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                     <svg v-else class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                                    {{ copied ? '¡Copiado!' : 'Copiar prompt' }}
+                                    {{ copied ? '¡Copiado!' : isPromptFicha ? 'Copiar prompt' : 'Copiar todo' }}
                                 </button>
 
                                 <!-- Abrir en la IA de la ficha + desplegable con las demás -->
@@ -774,7 +788,8 @@ function submitComment() {
                             <span class="shrink-0 font-semibold text-brand-700 dark:text-brand-300">Crear mi prompt →</span>
                         </a>
                         <div class="relative">
-                            <pre class="bg-gray-900 text-gray-100 rounded-xl p-5 text-sm leading-relaxed overflow-x-auto whitespace-pre-wrap font-mono" @copy="onManualCopy"><template v-for="(seg, i) in segments" :key="i"><span v-if="seg.key" role="button" tabindex="0" @click="openFields(seg.key)" @keydown.enter="openFields(seg.key)" class="cursor-pointer rounded px-0.5" :class="seg.filled ? 'bg-emerald-400/20 text-emerald-200' : 'bg-amber-400/20 text-amber-200 hover:bg-amber-400/30'" :title="seg.filled ? 'Cambiar este dato' : 'Rellenar este dato'">{{ seg.text }}</span><template v-else>{{ seg.text }}</template></template></pre>
+                            <div v-if="contentHtml" class="guide-content skill-doc" @copy="onManualCopy" @click="onDocClick" v-html="contentHtml"></div>
+                            <pre v-else class="bg-gray-900 text-gray-100 rounded-xl p-5 text-sm leading-relaxed overflow-x-auto whitespace-pre-wrap font-mono" @copy="onManualCopy"><template v-for="(seg, i) in segments" :key="i"><span v-if="seg.key" role="button" tabindex="0" @click="openFields(seg.key)" @keydown.enter="openFields(seg.key)" class="cursor-pointer rounded px-0.5" :class="seg.filled ? 'bg-emerald-400/20 text-emerald-200' : 'bg-amber-400/20 text-amber-200 hover:bg-amber-400/30'" :title="seg.filled ? 'Cambiar este dato' : 'Rellenar este dato'">{{ seg.text }}</span><template v-else>{{ seg.text }}</template></template></pre>
                             <!-- «Copiar» manda solo el prompt; aquí, lo demás por si se quiere. -->
                             <div v-if="parts.split" class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
                                 <span>«Copiar» copia solo el prompt, sin las notas ni los consejos.</span>

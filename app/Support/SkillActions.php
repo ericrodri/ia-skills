@@ -44,6 +44,8 @@ class SkillActions
         'skill_md' => 'Descargar SKILL.md',
         'mcp' => 'Copiar el comando MCP',
         'terminal' => 'Copiar el comando de terminal',
+        // Botón «Copiar» de cada bloque en las fichas de skills y plugins (28-12-2026).
+        'comando' => 'Copiar un comando de instalación',
         // Enlaces del bloque «Siguiente paso» bajo el prompt: si sirve para
         // que quien llega desde Google vea una segunda ficha.
         'siguiente' => 'Ir a una ficha o guía de «Siguiente paso»',
