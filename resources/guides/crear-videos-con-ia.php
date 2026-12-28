@@ -72,7 +72,7 @@ return [
     <li><strong>Parte de una imagen</strong> cuando necesites coherencia. Genera primero el fotograma con la guía de <a href="/guias/crear-imagenes-con-ia">crear imágenes con IA</a> y luego anímalo.</li>
 </ul>
 
-<p>Tienes estructuras listas para copiar en los <a href="/skills/prompts-de-video-para-kling-seedance-o-wan-plano-movimiento-de-camara-y-duracion">prompts de vídeo por planos</a>, en el de <a href="/skills/prompt-para-convertir-una-foto-en-video-con-gemini-veo-o-grok">convertir una foto en vídeo</a> y, si vendes algo, en el de <a href="/skills/prompt-para-hacer-un-anuncio-en-video-de-tu-producto-con-ia-a-partir-de-una-foto-para-instagram-o-tiktok">hacer un anuncio en vídeo de tu producto a partir de una foto</a>, que cuida que la etiqueta no cambie.</p>
+<p>Tienes estructuras listas para copiar en los <a href="/skills/prompts-de-video-para-kling-seedance-o-wan-plano-movimiento-de-camara-y-duracion">prompts de vídeo por planos</a>, en el de <a href="/skills/prompt-para-convertir-una-foto-en-video-con-gemini-veo-o-grok">convertir una foto en vídeo</a>, en el de hacer un <a href="/skills/prompt-para-hacer-un-video-animado-en-pixel-art-con-ia-personaje-escena-y-bucle">vídeo animado en pixel art</a> y, si vendes algo, en el de <a href="/skills/prompt-para-hacer-un-anuncio-en-video-de-tu-producto-con-ia-a-partir-de-una-foto-para-instagram-o-tiktok">hacer un anuncio en vídeo de tu producto a partir de una foto</a>, que cuida que la etiqueta no cambie.</p>
 
 <h2 id="pasos">De tomas sueltas a un vídeo terminado</h2>
 

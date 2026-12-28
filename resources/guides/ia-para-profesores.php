@@ -96,6 +96,8 @@ return [
 <p><strong>5. Detectar errores frecuentes</strong></p>
 <pre><code>Te paso 20 respuestas anónimas a la misma pregunta. Agrúpalas por el tipo de error que cometen y dime qué concepto parece no haberse entendido. No pongas notas.</code></pre>
 
+<p>Si lo que tienes delante es una pila de exámenes de respuesta abierta, usa el prompt para <a href="/skills/prompt-para-corregir-examenes-con-ia-los-mismos-criterios-para-todos-y-un-comentario-por-alumno">corregir exámenes con tu rúbrica</a>: propone los puntos con la frase del alumno que los justifica, te marca las dudas y deja la nota en tus manos.</p>
+
 <p>Hay muchas más plantillas en la guía de <a href="/guias/como-escribir-prompts-efectivos">cómo escribir prompts efectivos</a>; el método es el mismo para cualquier materia.</p>
 
 <h2 id="alumnos">Datos de alumnos: la línea roja</h2>
