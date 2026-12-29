@@ -52,6 +52,12 @@ existen tras ejecutar JavaScript. Todo el SEO indexable se emite desde Blade:
   criterio en `SkillGoogleIndexCommand`). Es solo para Google: el `robots`
   sigue en `index` para Bing y los asistentes de IA, y siguen en el sitemap.
   No lo cambies por un `robots` general ni las borres.
+- Esas fichas van en su propio sitemap, `/sitemap-relectura-N.xml`, fechadas el
+  día de la marca para que Google las relea. Las fechas de los sitemaps tienen
+  que ser las de cambios reales: nada de `now()`.
+- **No vuelvas a poner `Vite::prefetch()`** ni quites el archivo `vendor` de
+  `vite.config.js`: del 20 al 29-12-2026, el 60 % de las peticiones de Googlebot
+  fueron a `/build/`, y eso gasta el cupo de rastreo de la web.
 - El copy de las landings por profesión vive en
   `resources/data/profession-content.json` (fuente única para el FAQPage del
   servidor y para el render de `Professions/Show.vue`).

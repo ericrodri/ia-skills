@@ -45,6 +45,7 @@ Route::get('/sitemap-profesiones.xml', [SitemapController::class, 'professions']
 Route::get('/sitemap-guias.xml', [SitemapController::class, 'guides'])->name('sitemap.guides');
 Route::get('/sitemap-autores.xml', [SitemapController::class, 'authors'])->name('sitemap.authors');
 Route::get('/sitemap-skills-{page}.xml', [SitemapController::class, 'skills'])->whereNumber('page')->name('sitemap.skills');
+Route::get('/sitemap-relectura-{page}.xml', [SitemapController::class, 'reread'])->whereNumber('page')->name('sitemap.reread');
 
 // Índice en Markdown para motores generativos (ChatGPT, Claude, Perplexity)
 Route::get('/llms.txt', LlmsTxtController::class)->name('llms');

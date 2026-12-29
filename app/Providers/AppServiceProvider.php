@@ -7,7 +7,6 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
-use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -25,8 +24,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Vite::prefetch(concurrency: 3);
-
+        // Sin Vite::prefetch(): hacía que cada página pidiera los ~40 archivos
+        // de toda la web, también los de acceso y administración. Googlebot
+        // los descargaba uno a uno y se llevaban el 60 % de sus peticiones
+        // (medido del 20 al 29-12-2026), a costa de leer las fichas.
         $this->configureRateLimiting();
 
         // La navegación de la cabecera se inyecta en el layout, no la pasa cada

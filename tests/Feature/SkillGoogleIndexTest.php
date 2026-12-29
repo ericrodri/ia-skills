@@ -106,23 +106,63 @@ class SkillGoogleIndexTest extends TestCase
             ->assertDontSee('name="googlebot"', false);
     }
 
-    public function test_el_sitemap_fecha_las_fichas_marcadas_el_dia_de_la_marca(): void
+    public function test_las_fichas_marcadas_van_en_su_sitemap_con_la_fecha_de_la_marca(): void
     {
         foreach (['marcada-vieja' => [true, '2026-09-15 10:00:00'], 'marcada-y-editada-despues' => [true, '2026-12-28 10:00:00'], 'sin-marca' => [false, '2026-09-15 10:00:00']] as $slug => [$noindex, $updated]) {
             DB::table('skills')->where('id', $this->skill($slug)->id)->update(['google_noindex' => $noindex, 'updated_at' => $updated]);
         }
+        DB::table('professions')->update(['updated_at' => '2026-06-13 14:28:38']);
         Cache::flush();
-
-        $xml = simplexml_load_string($this->get(route('sitemap.skills', ['page' => 1]))->assertOk()->getContent());
-        $fechas = [];
-        foreach ($xml->url as $url) {
-            $fechas[basename((string) $url->loc)] = (string) $url->lastmod;
-        }
 
         $this->assertSame([
             'marcada-y-editada-despues' => '2026-12-28T10:00:00+00:00',
             'marcada-vieja' => '2026-12-20T13:03:00+00:00',
-            'sin-marca' => '2026-09-15T10:00:00+00:00',
-        ], $fechas);
+        ], $this->fechas(route('sitemap.reread', ['page' => 1])));
+
+        $this->assertSame(
+            ['sin-marca' => '2026-09-15T10:00:00+00:00'],
+            $this->fechas(route('sitemap.skills', ['page' => 1])),
+        );
+
+        $this->get(route('sitemap'))
+            ->assertOk()
+            ->assertSee(route('sitemap.skills', ['page' => 1]), false)
+            ->assertSee(route('sitemap.reread', ['page' => 1]), false)
+            // Las fechas son las de los cambios reales, no la de la visita.
+            ->assertDontSee('<lastmod>'.now()->format('Y-m-d'), false);
+    }
+
+    public function test_sin_fichas_marcadas_no_se_anuncia_su_sitemap(): void
+    {
+        $this->skill('sin-marca');
+        Cache::flush();
+
+        $this->get(route('sitemap'))->assertOk()->assertDontSee('sitemap-relectura', false);
+        $this->get(route('sitemap.reread', ['page' => 1]))->assertNotFound();
+    }
+
+    /**
+     * Al publicar, durante un momento quedan en la caché las filas de la
+     * versión anterior, que no decían si la ficha estaba marcada.
+     */
+    public function test_el_sitemap_aguanta_las_filas_antiguas_de_la_cache(): void
+    {
+        Cache::put('sitemap.skills.rows', [['slug' => 'antigua', 'lastmod' => '2026-12-20T13:03:00+00:00']], 60);
+
+        $this->get(route('sitemap'))->assertOk();
+        $this->get(route('sitemap.skills', ['page' => 1]))->assertOk()->assertSee('antigua', false);
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function fechas(string $sitemap): array
+    {
+        $fechas = [];
+        foreach (simplexml_load_string($this->get($sitemap)->assertOk()->getContent())->url as $url) {
+            $fechas[basename((string) $url->loc)] = (string) $url->lastmod;
+        }
+
+        return $fechas;
     }
 }

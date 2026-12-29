@@ -81,6 +81,7 @@ class PrivateSkillsTest extends TestCase
             route('feed'),
             route('llms'),
             route('sitemap.skills', ['page' => 1]),
+            route('sitemap.reread', ['page' => 1]),
             route('api.skills.index'),
             route('api.skills.index', ['q' => 'Zarzamora']),
         ];

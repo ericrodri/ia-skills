@@ -10,6 +10,19 @@ export default defineConfig({
         // sirviendo la versión anterior hasta que la nueva está escrita. Los
         // archivos viejos los limpia el deploy (.github/workflows/deploy.yml).
         emptyOutDir: false,
+        rolldownOptions: {
+            output: {
+                // Las librerías, en un archivo aparte. Antes iban dentro de
+                // app.js y casi todas las páginas lo importan: tocar una sola
+                // cambiaba el nombre de 45 de los 50 archivos y Google los
+                // volvía a descargar en cada publicación. Así cambian 2.
+                codeSplitting: {
+                    groups: [
+                        { name: 'vendor', test: /node_modules|vendor[\\/]tightenco|plugin-vue|vite[\\/]preload/ },
+                    ],
+                },
+            },
+        },
     },
     plugins: [
         laravel({

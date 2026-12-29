@@ -25,6 +25,7 @@ class SkillObserver
     {
         Cache::forget('sitemap.skills.rows');
         Cache::forget('sitemap.authors.rows');
+        Cache::forget('sitemap.professions.rows');
         Cache::forget('feed.items');
         Cache::forget('site.skills_count');
         Cache::forget('site.professions');

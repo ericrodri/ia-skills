@@ -6,11 +6,11 @@ use App\Models\Profession;
 use App\Models\Skill;
 use App\Models\User;
 use App\Support\Collections;
+use App\Support\Guides;
+use App\Support\ProfessionTasks;
+use App\Support\PromptGenerator;
 use App\Support\SkillExamples;
 use App\Support\SkillMarkdown;
-use App\Support\Guides;
-use App\Support\PromptGenerator;
-use App\Support\ProfessionTasks;
 use App\Support\ToolPages;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
@@ -23,6 +23,9 @@ use Illuminate\Support\Facades\Cache;
  * colecciones de Eloquent completas; en producción devolvía un 500 y Google
  * no descubría ninguna ficha. Ahora se cachean arrays planos (slug + fecha),
  * las fechas nulas no rompen el render y las skills se parten en bloques.
+ *
+ * Las fechas tienen que ser ciertas: Google solo hace caso de lastmod si
+ * comprueba que coincide con cambios reales. Nada de now().
  */
 class SitemapController extends Controller
 {
@@ -40,25 +43,25 @@ class SitemapController extends Controller
 
     public function index(): Response
     {
-        $skills = $this->skillRows();
+        $skills = $this->indexedRows();
+        $reread = $this->rereadRows();
         $professions = $this->professionRows();
 
         $sitemaps = [
-            ['loc' => route('sitemap.pages'), 'lastmod' => now()->toAtomString()],
+            // La portada y los listados cambian cuando cambia alguna ficha.
+            ['loc' => route('sitemap.pages'), 'lastmod' => $this->latest($skills)],
             ['loc' => route('sitemap.professions'), 'lastmod' => $this->latest($professions)],
             ['loc' => route('sitemap.guides'), 'lastmod' => Guides::lastModified()],
-            ['loc' => route('sitemap.authors'), 'lastmod' => now()->toAtomString()],
+            ['loc' => route('sitemap.authors'), 'lastmod' => $this->latest($this->authorRows())],
         ];
 
-        $pages = max(1, (int) ceil(count($skills) / self::CHUNK));
-
-        for ($page = 1; $page <= $pages; $page++) {
-            $chunk = array_slice($skills, ($page - 1) * self::CHUNK, self::CHUNK);
-
-            $sitemaps[] = [
-                'loc' => route('sitemap.skills', ['page' => $page]),
-                'lastmod' => $this->latest($chunk),
-            ];
+        foreach (['sitemap.skills' => $skills, 'sitemap.reread' => $reread] as $route => $rows) {
+            foreach (array_chunk($rows, self::CHUNK) as $i => $chunk) {
+                $sitemaps[] = [
+                    'loc' => route($route, ['page' => $i + 1]),
+                    'lastmod' => $this->latest($chunk),
+                ];
+            }
         }
 
         return $this->xml('sitemaps.index', compact('sitemaps'));
@@ -115,17 +118,7 @@ class SitemapController extends Controller
      */
     public function authors(): Response
     {
-        $rows = Cache::remember('sitemap.authors.rows', now()->addHours(self::CACHE_TTL_HOURS), function () {
-            return User::query()
-                ->whereNotNull('username')
-                ->whereHas('skills', fn ($q) => $q->where('status', 'published'))
-                ->withMax(['skills as last_skill_at' => fn ($q) => $q->where('status', 'published')], 'updated_at')
-                ->get(['id', 'username'])
-                ->map(fn (User $user) => ['username' => $user->username, 'lastmod' => $this->atom($user->last_skill_at)])
-                ->all();
-        });
-
-        $urls = collect($rows)
+        $urls = collect($this->authorRows())
             ->map(fn (array $row) => [
                 'loc' => route('authors.show', ['user' => $row['username']]),
                 'lastmod' => $row['lastmod'],
@@ -135,6 +128,22 @@ class SitemapController extends Controller
             ->all();
 
         return $this->xml('sitemaps.urlset', compact('urls'));
+    }
+
+    /**
+     * @return array<int, array{username: string, lastmod: string}>
+     */
+    private function authorRows(): array
+    {
+        return Cache::remember('sitemap.authors.rows', now()->addHours(self::CACHE_TTL_HOURS), function () {
+            return User::query()
+                ->whereNotNull('username')
+                ->whereHas('skills', fn ($q) => $q->where('status', 'published'))
+                ->withMax(['skills as last_skill_at' => fn ($q) => $q->where('status', 'published')], 'updated_at')
+                ->get(['id', 'username'])
+                ->map(fn (User $user) => ['username' => $user->username, 'lastmod' => $this->atom($user->last_skill_at)])
+                ->all();
+        });
     }
 
     public function professions(): Response
@@ -181,10 +190,42 @@ class SitemapController extends Controller
 
     public function skills(int $page = 1): Response
     {
-        $chunk = array_slice($this->skillRows(), (max(1, $page) - 1) * self::CHUNK, self::CHUNK);
+        $chunk = $this->page($this->indexedRows(), $page);
 
         abort_if(empty($chunk) && $page > 1, 404);
 
+        return $this->skillUrls($chunk);
+    }
+
+    /**
+     * Fichas con noindex para Googlebot, en un sitemap propio y fechadas el día
+     * de la marca, para que las relea cuanto antes. Aparte se puede ver en
+     * Search Console cuántas ha retirado ya, y cuando acabe basta con quitarlo
+     * de aquí. Bing y los demás buscadores las siguen encontrando igual.
+     */
+    public function reread(int $page = 1): Response
+    {
+        $chunk = $this->page($this->rereadRows(), $page);
+
+        abort_if(empty($chunk), 404);
+
+        return $this->skillUrls($chunk);
+    }
+
+    /**
+     * @param  array<int, array{slug: string, lastmod: string}>  $rows
+     * @return array<int, array{slug: string, lastmod: string}>
+     */
+    private function page(array $rows, int $page): array
+    {
+        return array_slice($rows, (max(1, $page) - 1) * self::CHUNK, self::CHUNK);
+    }
+
+    /**
+     * @param  array<int, array{slug: string, lastmod: string}>  $chunk
+     */
+    private function skillUrls(array $chunk): Response
+    {
         $urls = collect($chunk)
             ->map(fn (array $row) => [
                 'loc' => route('skills.show', ['skill' => $row['slug']]),
@@ -201,6 +242,22 @@ class SitemapController extends Controller
     /**
      * @return array<int, array{slug: string, lastmod: string}>
      */
+    private function indexedRows(): array
+    {
+        return array_values(array_filter($this->skillRows(), fn (array $row) => ! ($row['reread'] ?? false)));
+    }
+
+    /**
+     * @return array<int, array{slug: string, lastmod: string}>
+     */
+    private function rereadRows(): array
+    {
+        return array_values(array_filter($this->skillRows(), fn (array $row) => $row['reread'] ?? false));
+    }
+
+    /**
+     * @return array<int, array{slug: string, lastmod: string, reread: bool}>
+     */
     private function skillRows(): array
     {
         return Cache::remember('sitemap.skills.rows', now()->addHours(self::CACHE_TTL_HOURS), function () {
@@ -209,6 +266,7 @@ class SitemapController extends Controller
                 ->get(['slug', 'updated_at', 'google_noindex'])
                 ->map(fn ($row) => [
                     'slug' => $row->slug,
+                    'reread' => (bool) $row->google_noindex,
                     'lastmod' => max(array_filter([
                         $this->atom($row->updated_at),
                         $row->google_noindex ? self::GOOGLE_NOINDEX_SINCE : null,
@@ -227,12 +285,18 @@ class SitemapController extends Controller
     private function professionRows(): array
     {
         return Cache::remember('sitemap.professions.rows', now()->addHours(self::CACHE_TTL_HOURS), function () {
+            // La página de una profesión cambia cuando entra una ficha nueva.
+            $newest = Skill::published()->toBase()
+                ->groupBy('profession_id')
+                ->selectRaw('profession_id, max(created_at) as newest')
+                ->pluck('newest', 'profession_id');
+
             return Profession::where('is_active', true)
                 ->orderBy('sort_order')
                 ->get(['id', 'slug', 'updated_at'])
                 ->map(fn (Profession $p) => [
                     'slug' => $p->slug,
-                    'lastmod' => $this->atom($p->updated_at),
+                    'lastmod' => max($this->atom($p->updated_at), $this->atom($newest[$p->id] ?? $p->updated_at)),
                     'tasks' => ProfessionTasks::counts($p->id, $p->slug),
                 ])
                 ->all();
