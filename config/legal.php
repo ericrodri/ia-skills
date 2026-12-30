@@ -23,4 +23,7 @@ return [
 
     // Fecha de la última revisión del texto (cámbiala al editarlo)
     'updated' => '2026-12-25',
+
+    // Lo mismo para las condiciones de uso (/condiciones)
+    'terms_updated' => '2026-12-30',
 ];

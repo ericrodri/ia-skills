@@ -29,4 +29,20 @@ class LegalController extends Controller
             'footerProfessions' => SiteData::professions(),
         ]);
     }
+
+    public function terms(): View
+    {
+        Seo::share([
+            'title' => 'Condiciones de uso',
+            'description' => 'Qué puedes hacer con los prompts y skills de ia-skills, qué pasa con lo que publicas y qué no podemos garantizar.',
+            'canonical' => route('legal.terms'),
+            'robots' => 'noindex, follow',
+        ]);
+
+        return view('legal.terms', [
+            'legal' => config('legal'),
+            'skillsCount' => SiteData::skillsCountLabel(),
+            'footerProfessions' => SiteData::professions(),
+        ]);
+    }
 }

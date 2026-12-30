@@ -161,6 +161,7 @@
                         @endif
                         <li><a class="hover:text-brand-600 dark:hover:text-brand-400" href="{{ route('about') }}">Acerca de</a></li>
                         <li><a class="hover:text-brand-600 dark:hover:text-brand-400" href="{{ route('legal.privacy') }}">Privacidad</a></li>
+                        <li><a class="hover:text-brand-600 dark:hover:text-brand-400" href="{{ route('legal.terms') }}">Condiciones</a></li>
                     </ul>
                 </div>
                 <div>

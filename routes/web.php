@@ -121,6 +121,7 @@ Route::get('/como-funciona', [PageController::class, 'howItWorks'])->name('how-i
 Route::get('/acerca-de', [PageController::class, 'about'])->name('about');
 Route::get('/mcp', McpController::class)->name('mcp');
 Route::get('/privacidad', [LegalController::class, 'privacy'])->name('legal.privacy');
+Route::get('/condiciones', [LegalController::class, 'terms'])->name('legal.terms');
 
 // Guardar no exige confirmar el email: es privado y no publica nada. Antes lo
 // exigía y solo una de cada cuatro altas llegaba a confirmarlo (26-11-2026).

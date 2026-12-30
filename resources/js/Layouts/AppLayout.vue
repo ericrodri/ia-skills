@@ -271,6 +271,7 @@ function logout() {
                         <Link v-if="!auth?.user" :href="route('register')" class="hover:text-gray-900 dark:hover:text-white transition-colors">Registrarse</Link>
                         <a :href="route('about')" class="hover:text-gray-900 dark:hover:text-white transition-colors">Acerca de</a>
                         <a :href="route('legal.privacy')" class="hover:text-gray-900 dark:hover:text-white transition-colors">Privacidad</a>
+                        <a :href="route('legal.terms')" class="hover:text-gray-900 dark:hover:text-white transition-colors">Condiciones</a>
                     </nav>
                 </div>
                 <div v-if="!auth?.user" id="newsletter" class="mt-8 pt-8 border-t border-gray-100 dark:border-gray-800 sm:flex sm:items-center sm:justify-between gap-6">

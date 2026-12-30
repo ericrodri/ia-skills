@@ -16,9 +16,8 @@ Plugins no recoge pero OpenAI sí pide. No lo quites.
 
 ## Antes de enviarlo
 
-- [ ] Publicar las condiciones de uso en `/condiciones` (el borrador está en la
-      rama `condiciones-de-uso`). OpenAI exige esa página y `plugin.json` ya la
-      enlaza: sin publicarla, el enlace da un 404.
+- [x] Condiciones de uso publicadas en `/condiciones` (2026-12-30). OpenAI exige
+      esa página y `plugin.json` la enlaza.
 - [ ] Verificar tu identidad como particular en
       https://platform.openai.com/settings/organization/general. El nombre
       verificado es el que saldrá como autor.

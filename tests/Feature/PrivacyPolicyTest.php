@@ -52,6 +52,22 @@ class PrivacyPolicyTest extends TestCase
         $this->get(route('sitemap.pages'))->assertSee(route('legal.privacy'), false);
     }
 
+    public function test_the_terms_page_shows_the_owner_and_is_linked_from_the_footer(): void
+    {
+        config(['legal.owner' => 'Titular de prueba', 'legal.email' => 'hola@ia-skills.com', 'legal.tax_id' => null]);
+
+        $this->get(route('legal.terms'))
+            ->assertOk()
+            ->assertSee('Condiciones de uso')
+            ->assertSee('Titular de prueba')
+            ->assertSee('mailto:hola@ia-skills.com', false)
+            ->assertDontSee('NIF:')
+            ->assertSee('name="robots" content="noindex, follow"', false);
+
+        $this->get(route('guides.index'))->assertSee(route('legal.terms'), false);
+        $this->get(route('sitemap.pages'))->assertSee(route('legal.terms'), false);
+    }
+
     public function test_unconfirmed_and_unsubscribed_emails_are_pruned_after_30_days(): void
     {
         $old = now()->subDays(NewsletterSubscriber::RETENTION_DAYS + 1);

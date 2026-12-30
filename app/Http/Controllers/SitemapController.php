@@ -86,6 +86,7 @@ class SitemapController extends Controller
             ])->values()->all(),
             ['loc' => route('about'), 'changefreq' => 'yearly', 'priority' => '0.4'],
             ['loc' => route('legal.privacy'), 'changefreq' => 'yearly', 'priority' => '0.2'],
+            ['loc' => route('legal.terms'), 'changefreq' => 'yearly', 'priority' => '0.2'],
         ];
 
         foreach (ToolPages::all() as $tool) {
