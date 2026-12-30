@@ -124,6 +124,9 @@ class SkillGoogleIndexTest extends TestCase
             $this->fechas(route('sitemap.skills', ['page' => 1])),
         );
 
+        // Dentro de diez años: así no coincide con una guía publicada hoy.
+        $this->travel(10)->years();
+
         $this->get(route('sitemap'))
             ->assertOk()
             ->assertSee(route('sitemap.skills', ['page' => 1]), false)

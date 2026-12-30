@@ -12,7 +12,7 @@ return [
     'readingMinutes' => 7,
     'words' => 1079,
     'about' => 'Redacción de cartas de amor, aniversario y reconciliación con ayuda de asistentes de inteligencia artificial',
-    'related' => ['escribir-un-poema-con-ia', 'felicitar-un-cumpleanos-con-ia', 'se-nota-si-un-texto-lo-escribe-una-ia', 'ideas-de-regalo-y-amigo-invisible-con-ia', 'crear-musica-con-ia', 'convertir-una-foto-en-dibujo-con-ia'],
+    'related' => ['san-valentin-con-ia', 'escribir-un-poema-con-ia', 'felicitar-un-cumpleanos-con-ia', 'se-nota-si-un-texto-lo-escribe-una-ia', 'ideas-de-regalo-y-amigo-invisible-con-ia', 'crear-musica-con-ia', 'convertir-una-foto-en-dibujo-con-ia'],
     'toc' => [
         'material' => 'Lo que la IA no sabe: tu material',
         'peticion' => 'Cómo pedírsela',
@@ -68,7 +68,7 @@ return [
     <li><strong>Para una boda o unos votos</strong>: aquí la carta se va a leer en voz alta, así que conviene trabajarla como un discurso; ver <a href="/guias/escribir-un-discurso-con-ia">escribir un discurso con IA</a>.</li>
 </ul>
 
-<p>Si prefieres algo en verso, en <a href="/guias/escribir-un-poema-con-ia">escribir un poema con IA</a> se explica cómo pedir rima y métrica sin que quede forzado. Y si es para un cumpleaños, la guía de <a href="/guias/felicitar-un-cumpleanos-con-ia">felicitar un cumpleaños con IA</a> tiene ideas para mensajes más cortos.</p>
+<p>Si prefieres algo en verso, en <a href="/guias/escribir-un-poema-con-ia">escribir un poema con IA</a> se explica cómo pedir rima y métrica sin que quede forzado. Y si es para un cumpleaños, la guía de <a href="/guias/felicitar-un-cumpleanos-con-ia">felicitar un cumpleaños con IA</a> tiene ideas para mensajes más cortos. Para el 14 de febrero, en <a href="/guias/san-valentin-con-ia">San Valentín con IA</a> hay prompts para la foto, la tarjeta y el plan.</p>
 
 <h2 id="revisar">Quitar lo que suena a máquina</h2>
 

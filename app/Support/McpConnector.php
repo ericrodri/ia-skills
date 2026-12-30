@@ -22,6 +22,12 @@ class McpConnector
 {
     private const MAX_LIMIT = 20;
 
+    /**
+     * Las cuatro herramientas solo leen, y solo de ia-skills. ChatGPT exige
+     * que las tres pistas vayan escritas, aunque coincidan con lo habitual.
+     */
+    private const READ_ONLY = ['readOnlyHint' => true, 'destructiveHint' => false, 'openWorldHint' => false];
+
     private const PROFESSIONS = ['marketing', 'desarrollo', 'diseno', 'ventas', 'product-management', 'rrhh', 'finanzas', 'legal', 'customer-support', 'freelancers'];
 
     public function __construct(private readonly ?User $user = null) {}
@@ -58,7 +64,7 @@ class McpConnector
                     ],
                     'required' => ['query'],
                 ],
-                'annotations' => ['readOnlyHint' => true, 'openWorldHint' => false],
+                'annotations' => self::READ_ONLY,
             ],
             [
                 'name' => 'get_skill',
@@ -69,7 +75,7 @@ class McpConnector
                     'properties' => ['slug' => ['type' => 'string']],
                     'required' => ['slug'],
                 ],
-                'annotations' => ['readOnlyHint' => true, 'openWorldHint' => false],
+                'annotations' => self::READ_ONLY,
             ],
         ];
 
@@ -84,14 +90,14 @@ class McpConnector
                         'status' => ['type' => 'string', 'enum' => ['all', 'private', 'published'], 'default' => 'all'],
                     ],
                 ],
-                'annotations' => ['readOnlyHint' => true, 'openWorldHint' => false],
+                'annotations' => self::READ_ONLY,
             ];
             $tools[] = [
                 'name' => 'saved_skills',
                 'title' => 'Mis guardadas',
                 'description' => 'Lista las fichas que el usuario ha guardado en ia-skills.com con el botón «Guardar». Úsala cuando pida "mis guardadas", "mis favoritos" o "los prompts que guardé".',
                 'inputSchema' => ['type' => 'object', 'properties' => (object) []],
-                'annotations' => ['readOnlyHint' => true, 'openWorldHint' => false],
+                'annotations' => self::READ_ONLY,
             ];
         }
 

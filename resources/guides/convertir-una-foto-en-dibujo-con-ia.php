@@ -91,7 +91,7 @@ return [
 <h2 id="usos">Usos que funcionan bien</h2>
 
 <ul>
-    <li><strong>Regalos</strong>: un retrato de pareja, de los abuelos o de la mascota en acuarela, enmarcado o en una taza. Para imprimirlo, amplía la imagen y exporta a 300 ppp.</li>
+    <li><strong>Regalos</strong>: un retrato de pareja, de los abuelos o de la mascota en acuarela, enmarcado o en una taza. Para imprimirlo, amplía la imagen y exporta a 300 ppp. Si es para el 14 de febrero, en <a href="/guias/san-valentin-con-ia">San Valentín con IA</a> hay más ideas.</li>
     <li><strong>Láminas para colorear</strong>: pide «solo contornos en línea negra, sin sombras ni color, fondo blanco» y tendrás la foto familiar convertida en un dibujo para pintar. Más detalles en <a href="/guias/dibujos-para-colorear-con-ia">dibujos para colorear con IA</a>.</li>
     <li><strong>Invitaciones y tarjetas</strong>: los protagonistas en dibujo animado quedan bien en una invitación de cumpleaños o boda, como se explica en <a href="/guias/hacer-invitaciones-con-ia">hacer invitaciones con IA</a>.</li>
     <li><strong>Foto de perfil</strong>: un retrato ilustrado distingue en redes, aunque para un perfil profesional suele ser mejor una foto real; ver <a href="/guias/foto-de-perfil-profesional-con-ia">foto de perfil profesional con IA</a>.</li>

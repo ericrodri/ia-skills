@@ -13,6 +13,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\LlmsTxtController;
 use App\Http\Controllers\McpController;
+use App\Http\Controllers\MyDataController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\OAuthAuthorizeController;
 use App\Http\Controllers\OAuthServerController;
@@ -20,16 +21,15 @@ use App\Http\Controllers\OgImageController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProfessionController;
 use App\Http\Controllers\ProfessionPackController;
-use App\Http\Controllers\ThemePackController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PromptGeneratorController;
 use App\Http\Controllers\RankingController;
 use App\Http\Controllers\SavedSkillController;
-use App\Http\Controllers\MyDataController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SkillController;
 use App\Http\Controllers\SkillMarkdownController;
 use App\Http\Controllers\SkillVersionController;
+use App\Http\Controllers\ThemePackController;
 use App\Http\Controllers\ToolController;
 use App\Http\Controllers\VoteController;
 use App\Support\PromptGenerator;
@@ -122,7 +122,6 @@ Route::get('/acerca-de', [PageController::class, 'about'])->name('about');
 Route::get('/mcp', McpController::class)->name('mcp');
 Route::get('/privacidad', [LegalController::class, 'privacy'])->name('legal.privacy');
 
-
 // Guardar no exige confirmar el email: es privado y no publica nada. Antes lo
 // exigía y solo una de cada cuatro altas llegaba a confirmarlo (26-11-2026).
 Route::post('/skills/{skill:slug}/guardar', [SavedSkillController::class, 'toggle'])
@@ -177,6 +176,13 @@ Route::get('/.well-known/oauth-protected-resource/api/mcp', [OAuthServerControll
 Route::get('/.well-known/oauth-protected-resource/api/mcp/cuenta', [OAuthServerController::class, 'protectedResource']);
 Route::get('/.well-known/oauth-authorization-server', [OAuthServerController::class, 'authorizationServer']);
 
+// Verificación del dominio para el directorio de ChatGPT (config/distribution.php)
+Route::get('/.well-known/openai-apps-challenge', function () {
+    abort_unless((string) config('distribution.openai_challenge') !== '', 404);
+
+    return response(config('distribution.openai_challenge'), 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+});
+
 // Cambiar el enlace para compartir una skill privada (el anterior deja de funcionar)
 Route::post('/skills/{skill:slug}/enlace', [SkillController::class, 'resetShareLink'])
     ->middleware(['auth', 'throttle:skill-writes'])
@@ -213,4 +219,4 @@ Route::post('/hola/accion', [AnalyticsController::class, 'action'])
     ->middleware('throttle:60,1')
     ->name('analytics.action');
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

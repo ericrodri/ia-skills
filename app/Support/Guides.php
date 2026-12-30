@@ -39,6 +39,7 @@ class Guides
         'carta-a-los-reyes-magos-con-ia',
         'propositos-de-ano-nuevo-con-ia',
         'hacer-un-calendario-con-ia',
+        'san-valentin-con-ia',
         'felicitar-un-cumpleanos-con-ia',
         'hacer-invitaciones-con-ia',
         'hacer-un-cartel-con-ia',

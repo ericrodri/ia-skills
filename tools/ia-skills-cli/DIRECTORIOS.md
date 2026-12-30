@@ -47,11 +47,11 @@ título y `readOnlyHint: true`, así que no deberían salir avisos.
 - **Server name** (máx. 100): `ia-skills`
 - **One-liner** (máx. 200):
 
-  > 7,000+ ready-to-use AI prompts and skills in Spanish, organized by profession: marketing, legal, sales, HR, finance, software development and more.
+  > 6,700+ ready-to-use AI prompts and skills in Spanish, organized by profession: marketing, legal, sales, HR, finance, software development and more.
 
 - **Description** (máx. 2.000):
 
-  > ia-skills (ia-skills.com) is a free, community-curated library of more than 7,000 AI prompts and skills written in Spanish for professionals, organized by profession and task: marketing, legal, sales, HR, finance, customer support, product, design, software development and freelancers. It also covers everyday tasks such as editing photos with ChatGPT or Gemini, writing letters or planning a trip.
+  > ia-skills (ia-skills.com) is a free library of more than 6,700 AI prompts and skills written in Spanish for professionals, organized by profession and task: marketing, legal, sales, HR, finance, customer support, product, design, software development and freelancers. It also covers everyday tasks such as editing photos with ChatGPT or Gemini, writing letters or planning a trip.
   >
   > With this connector, Claude can find the right prompt for what you're working on and apply it directly in the conversation, without copying and pasting:
   >
@@ -77,7 +77,7 @@ título y `readOnlyHint: true`, así que no deberían salir avisos.
 
 - **Primary use cases:**
 
-  > Professionals who use AI at work find a proven prompt for their task (contracts, proposals, campaigns, job descriptions, financial analysis, code reviews, photo editing…) and have Claude apply it to their own material in the same conversation.
+  > Professionals who use AI at work find a ready-made prompt for their task (contracts, proposals, campaigns, job descriptions, financial analysis, code reviews, photo editing…) and have Claude apply it to their own material in the same conversation.
 
 - **What users need before connecting:** `Nothing. No account, plan or setup is required.`
 - **Reads, writes or both:** `Reads only.`
@@ -135,6 +135,11 @@ instrucciones, sin recoger conversaciones y documentación pública).
 - **Plazos:** no los publican.
 - **Estado:** se sigue en el mismo portal.
 - **Si se atasca:** mcp-review@anthropic.com.
+
+## Directorio de ChatGPT (OpenAI)
+
+Todo preparado en `tools/ia-skills-chatgpt/`: el paquete, los pasos y el guion del
+vídeo.
 
 ## Datos comunes
 

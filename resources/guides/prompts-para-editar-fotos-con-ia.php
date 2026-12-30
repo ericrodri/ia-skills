@@ -12,7 +12,7 @@ return [
     'readingMinutes' => 10,
     'words' => 1717,
     'about' => 'Instrucciones (prompts) para editar fotografías con ChatGPT y Gemini',
-    'related' => ['editar-fotos-con-ia', 'borrar-personas-de-una-foto-con-ia', 'mejorar-calidad-de-una-foto-con-ia', 'restaurar-fotos-antiguas-con-ia', 'crear-imagenes-con-ia', 'quitar-el-fondo-de-una-foto-con-ia', 'imagenes-con-ia-derechos-y-uso-comercial'],
+    'related' => ['san-valentin-con-ia', 'editar-fotos-con-ia', 'borrar-personas-de-una-foto-con-ia', 'mejorar-calidad-de-una-foto-con-ia', 'restaurar-fotos-antiguas-con-ia', 'crear-imagenes-con-ia', 'quitar-el-fondo-de-una-foto-con-ia', 'imagenes-con-ia-derechos-y-uso-comercial'],
     'toc' => [
         'regla' => 'La regla que evita que te cambie la cara',
         'plantilla' => 'La plantilla base',
@@ -102,7 +102,7 @@ return [
 
 <ul>
     <li><a href="/skills/prompt-para-unir-a-dos-personas-en-una-foto-con-ia">Unir a dos personas en una foto</a>, con luz y escala coherentes.</li>
-    <li><a href="/skills/prompt-para-hacer-una-foto-de-pareja-con-ia-para-aniversario-o-san-valentin">Foto de pareja</a> para un aniversario o San Valentín.</li>
+    <li><a href="/skills/prompt-para-hacer-una-foto-de-pareja-con-ia-para-aniversario-o-san-valentin">Foto de pareja</a> para un aniversario o San Valentín. En <a href="/guias/san-valentin-con-ia">San Valentín con IA</a> hay variantes en blanco y negro, foto instantánea y dibujo.</li>
     <li><a href="/skills/prompt-para-hacer-una-foto-familiar-con-ia-juntando-fotos-de-varias-personas">Foto familiar juntando fotos de varias personas</a>, y su versión para <a href="/skills/prompt-para-hacer-la-foto-familiar-de-navidad-con-ia-aunque-no-esteis-juntos">la foto familiar de Navidad aunque no estéis juntos</a>.</li>
     <li><a href="/skills/prompt-para-hacer-una-sesion-de-fotos-con-ia-6-poses-y-escenarios-con-la-misma-persona">Sesión de fotos con IA</a>: seis poses y escenarios con la misma persona.</li>
     <li><a href="/skills/prompt-para-hacer-una-sesion-de-fotos-de-estudio-de-tu-bebe-con-ia-a-partir-de-una-foto-del-movil">Sesión de fotos de estudio de tu bebé</a> a partir de una foto del móvil.</li>

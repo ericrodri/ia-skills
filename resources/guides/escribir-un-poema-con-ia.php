@@ -12,7 +12,7 @@ return [
     'readingMinutes' => 7,
     'words' => 1107,
     'about' => 'Escritura de poemas, dedicatorias y versos personalizados con asistentes de inteligencia artificial',
-    'related' => ['escribir-una-carta-de-amor-con-ia', 'felicitar-un-cumpleanos-con-ia', 'escribir-un-discurso-con-ia', 'se-nota-si-un-texto-lo-escribe-una-ia', 'felicitar-la-navidad-con-ia', 'crear-musica-con-ia', 'como-escribir-prompts-efectivos', 'crear-un-cuento-infantil-con-ia'],
+    'related' => ['escribir-una-carta-de-amor-con-ia', 'san-valentin-con-ia', 'felicitar-un-cumpleanos-con-ia', 'escribir-un-discurso-con-ia', 'se-nota-si-un-texto-lo-escribe-una-ia', 'felicitar-la-navidad-con-ia', 'crear-musica-con-ia', 'como-escribir-prompts-efectivos', 'crear-un-cuento-infantil-con-ia'],
     'toc' => [
         'por-que-suena-a-ia' => 'Por qué los poemas de IA se parecen todos',
         'material' => 'El material: detalles, no adjetivos',
@@ -95,7 +95,7 @@ return [
 
 <ul>
     <li><strong>Cumpleaños</strong>: un poema que recorra los años de la persona con un detalle de cada década.</li>
-    <li><strong>Amor y aniversarios</strong>: mejor un recuerdo compartido muy preciso que una declaración grandilocuente.</li>
+    <li><strong>Amor y aniversarios</strong>: mejor un recuerdo compartido muy preciso que una declaración grandilocuente. Para acompañarlo con una foto o una tarjeta, mira <a href="/guias/san-valentin-con-ia">San Valentín con IA</a>.</li>
     <li><strong>Despedidas y jubilaciones</strong>: humor suave sobre las manías de la persona y una imagen del futuro que le espera.</li>
     <li><strong>Duelo</strong>: aquí la IA ayuda a ordenar, pero las palabras deben ser casi todas tuyas. Pide pocas sugerencias y sencillas.</li>
     <li><strong>Navidad</strong>: unos versos breves para una tarjeta funcionan mejor que un poema largo; en <a href="/guias/felicitar-la-navidad-con-ia">felicitar la Navidad con IA</a> tienes ideas para acompañarlos con una imagen.</li>

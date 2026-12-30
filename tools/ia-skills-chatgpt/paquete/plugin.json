@@ -1,0 +1,114 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ia-skills",
+  "version": "1.0.0",
+  "description": "Search and use AI prompts written in Spanish, organized by profession, from ia-skills.com.",
+  "author": {
+    "name": "ia-skills",
+    "email": "hola@ia-skills.com",
+    "url": "https://ia-skills.com"
+  },
+  "homepage": "https://ia-skills.com/mcp",
+  "repository": "https://github.com/ericrodri/ia-skills",
+  "license": "MIT",
+  "keywords": [
+    "prompts",
+    "spanish",
+    "español",
+    "productivity",
+    "professions"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ia-skills",
+        "shortDescription": "Spanish prompts for your work",
+        "longDescription": "ia-skills is a library of more than 6,700 AI prompts and skills written in Spanish and organized by profession: marketing, legal, sales, HR, finance, customer support, product, design, software development and freelancing. It also covers everyday tasks such as writing a letter or editing a photo.\n\nAsk for what you need in your own words. ChatGPT searches the library, opens the prompt that fits and applies it to your own details in the same conversation.\n\n- Search prompts by task and, optionally, by profession.\n- Open the full text of a prompt, with its [bracketed] fields to fill in and a link to its page.\n\nIt is meant for Spanish-speaking professionals and for anyone who writes prompts in Spanish. You can ask in any language, but the prompts themselves are in Spanish.\n\nIt is read-only: it returns published content from ia-skills.com and cannot create, change or delete anything. No account is needed. Results are a starting point, not legal, tax or medical advice.",
+        "developerName": "ia-skills",
+        "category": "Productivity",
+        "capabilities": [
+          "Search prompts",
+          "Read prompts"
+        ],
+        "websiteURL": "https://ia-skills.com",
+        "supportURL": "https://ia-skills.com/acerca-de",
+        "privacyPolicyURL": "https://ia-skills.com/privacidad",
+        "termsOfServiceURL": "https://ia-skills.com/condiciones",
+        "defaultPrompt": [
+          "Busca un prompt para preparar una entrevista de trabajo.",
+          "Haz un presupuesto para un cliente con el prompt de ia-skills.",
+          "¿Qué prompts hay para revisar un contrato?"
+        ],
+        "brandColor": "#7C3AED",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a prompt by task",
+              "prompt": "Búscame en ia-skills un prompt para preparar una entrevista de trabajo.",
+              "tools_triggered": "search_skills",
+              "expected_behavior": "Returns the matching prompt to prepare a job interview, with its title and a short description, and offers to open it."
+            },
+            {
+              "description": "Find a prompt and apply it to the user's data",
+              "prompt": "Usa el prompt de ia-skills para hacer un presupuesto a un cliente con estos datos: pintar un salón de 20 m2, 450 euros más IVA del 21 %, dos días de trabajo y pago a la entrega.",
+              "tools_triggered": "search_skills, get_skill",
+              "expected_behavior": "Finds the client quote prompt, reads it and writes a quote in Spanish using only the figures given: 450.00 euros plus 94.50 euros VAT, 544.50 euros in total. Missing details are left as placeholders."
+            },
+            {
+              "description": "Search within one profession",
+              "prompt": "¿Qué prompts de finanzas hay en ia-skills sobre desviaciones presupuestarias? Dime los tres primeros.",
+              "tools_triggered": "search_skills",
+              "expected_behavior": "Lists three prompts about budget variance analysis from the finance profession, with title and description."
+            },
+            {
+              "description": "Open a technical prompt and use it",
+              "prompt": "Con el prompt de ia-skills para consultas SQL lentas, revisa esta: SELECT * FROM pedidos WHERE YEAR(fecha) = 2026. Es MySQL 8 y la tabla tiene 2 millones de filas.",
+              "tools_triggered": "search_skills, get_skill",
+              "expected_behavior": "Finds and reads the slow SQL query prompt, then explains that YEAR(fecha) prevents using an index on that column and proposes a date range and an index."
+            },
+            {
+              "description": "Request in English for Spanish content",
+              "prompt": "Find a prompt in ia-skills to review a commercial contract and tell me in English what it does.",
+              "tools_triggered": "search_skills, get_skill",
+              "expected_behavior": "Finds a contract review prompt written in Spanish, reads it and explains it in English, with a link to its page on ia-skills.com."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request that does not need the library",
+              "prompt": "¿Qué tiempo hará mañana en Madrid?"
+            },
+            {
+              "description": "Unsupported write action: the plugin is read-only",
+              "prompt": "Publica este texto como un prompt nuevo en ia-skills."
+            },
+            {
+              "description": "Unsupported deletion and private account data",
+              "prompt": "Borra las fichas que tengo guardadas en mi cuenta de ia-skills."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell anything or process payments."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First version: search the ia-skills library and open the full text of a prompt.",
+        "translations": {
+          "es-ES": {
+            "subtitle": "Prompts en español por tarea",
+            "description": "ia-skills es una biblioteca de más de 6.700 prompts y skills de IA escritos en español y ordenados por profesión: marketing, legal, ventas, RRHH, finanzas, atención al cliente, producto, diseño, desarrollo y trabajo por cuenta propia. También tiene tareas del día a día, como escribir una carta o arreglar una foto.\n\nPide lo que necesitas con tus palabras. ChatGPT busca en la biblioteca, abre el prompt que encaja y lo aplica a tus datos en la misma conversación.\n\n- Busca prompts por tarea y, si quieres, por profesión.\n- Abre el texto completo de un prompt, con sus huecos entre [corchetes] y el enlace a su página.\n\nSolo lee: devuelve contenido publicado en ia-skills.com y no puede crear, cambiar ni borrar nada. No hace falta cuenta. Los resultados son un punto de partida, no asesoramiento legal, fiscal ni médico."
+          },
+          "es-MX": {
+            "subtitle": "Prompts en español por tarea",
+            "description": "ia-skills es una biblioteca de más de 6.700 prompts y skills de IA escritos en español y ordenados por profesión: marketing, legal, ventas, RRHH, finanzas, atención al cliente, producto, diseño, desarrollo y trabajo por cuenta propia. También tiene tareas del día a día, como escribir una carta o arreglar una foto.\n\nPide lo que necesitas con tus palabras. ChatGPT busca en la biblioteca, abre el prompt que encaja y lo aplica a tus datos en la misma conversación.\n\n- Busca prompts por tarea y, si quieres, por profesión.\n- Abre el texto completo de un prompt, con sus huecos entre [corchetes] y el enlace a su página.\n\nSolo lee: devuelve contenido publicado en ia-skills.com y no puede crear, cambiar ni borrar nada. No hace falta cuenta. Los resultados son un punto de partida, no asesoramiento legal, fiscal ni médico."
+          }
+        }
+      }
+    }
+  }
+}

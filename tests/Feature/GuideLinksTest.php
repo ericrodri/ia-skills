@@ -41,7 +41,7 @@ class GuideLinksTest extends TestCase
         );
     }
 
-    public function test_la_portada_enlaza_la_guia_de_propositos_solo_en_temporada(): void
+    public function test_la_portada_enlaza_cada_guia_de_temporada_solo_en_sus_fechas(): void
     {
         $url = route('guides.show', ['slug' => 'propositos-de-ano-nuevo-con-ia']);
 
@@ -53,10 +53,21 @@ class GuideLinksTest extends TestCase
                 ->assertInertia(fn ($page) => $page->where('seasonalGuides.0.url', $url));
         }
 
-        Carbon::setTestNow('2027-01-16 12:00:00');
+        // Fuera de su ventana deja sitio a la siguiente, y sin ninguna no hay hueco.
+        $sanValentin = route('guides.show', ['slug' => 'san-valentin-con-ia']);
+
+        foreach (['2027-01-16', '2027-02-14'] as $day) {
+            Carbon::setTestNow($day.' 12:00:00');
+            $this->get('/')
+                ->assertOk()
+                ->assertDontSee('<a href="'.$url.'">', false)
+                ->assertInertia(fn ($page) => $page->has('seasonalGuides', 1)->where('seasonalGuides.0.url', $sanValentin));
+        }
+
+        Carbon::setTestNow('2027-02-15 12:00:00');
         $this->get('/')
             ->assertOk()
-            ->assertDontSee('<a href="'.$url.'">', false)
+            ->assertDontSee('<a href="'.$sanValentin.'">', false)
             ->assertInertia(fn ($page) => $page->where('seasonalGuides', []));
     }
 

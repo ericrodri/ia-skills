@@ -12,7 +12,7 @@ return [
     'readingMinutes' => 7,
     'words' => 1203,
     'about' => 'Uso de asistentes de inteligencia artificial para elegir regalos y organizar el amigo invisible',
-    'related' => ['carta-a-los-reyes-magos-con-ia', 'loteria-de-navidad-con-ia', 'hacer-un-arbol-genealogico-con-ia', 'comprar-con-ia-black-friday', 'felicitar-la-navidad-con-ia', 'crear-un-cuento-infantil-con-ia', 'restaurar-fotos-antiguas-con-ia', 'como-usar-perplexity', 'crear-musica-con-ia'],
+    'related' => ['carta-a-los-reyes-magos-con-ia', 'san-valentin-con-ia', 'loteria-de-navidad-con-ia', 'hacer-un-arbol-genealogico-con-ia', 'comprar-con-ia-black-friday', 'felicitar-la-navidad-con-ia', 'crear-un-cuento-infantil-con-ia', 'restaurar-fotos-antiguas-con-ia', 'como-usar-perplexity', 'crear-musica-con-ia'],
     'toc' => [
         'perfil' => 'El truco: describir a la persona',
         'prompts' => 'Prompts para pedir ideas',
@@ -87,7 +87,7 @@ return [
     <li><strong>Un vale de experiencia</strong> diseñado con IA: una ruta planificada, una cena cocinada por ti con un menú escrito para la ocasión.</li>
 </ul>
 
-<p>Lo que hace especial a estos regalos no es la herramienta, sino los detalles que aportas tú. Y acompáñalos de una tarjeta que no suene a plantilla: en <a href="/guias/felicitar-la-navidad-con-ia">felicitar la Navidad con IA</a> tienes cómo escribirla.</p>
+<p>Lo que hace especial a estos regalos no es la herramienta, sino los detalles que aportas tú. Y acompáñalos de una tarjeta que no suene a plantilla: en <a href="/guias/felicitar-la-navidad-con-ia">felicitar la Navidad con IA</a> tienes cómo escribirla. Si el regalo es para tu pareja, mira también <a href="/guias/san-valentin-con-ia">San Valentín con IA</a>: la foto, la tarjeta y un plan con presupuesto.</p>
 
 <h2 id="comprar">De la idea a la compra</h2>
 

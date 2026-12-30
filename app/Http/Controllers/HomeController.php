@@ -59,6 +59,7 @@ class HomeController extends Controller
      */
     private const SEASONAL_GUIDES = [
         ['slug' => 'propositos-de-ano-nuevo-con-ia', 'from' => '12-01', 'until' => '01-15'],
+        ['slug' => 'san-valentin-con-ia', 'from' => '01-07', 'until' => '02-14'],
     ];
 
     /**

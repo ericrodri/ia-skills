@@ -21,4 +21,11 @@ return [
      * comando que ve el usuario se actualiza solo.
      */
     'npm_package' => env('DISTRIBUTION_NPM_PACKAGE', 'ia-skills'),
+
+    /*
+     * Código que da OpenAI al enviar el conector al directorio de ChatGPT, para
+     * comprobar que el dominio es nuestro. Se sirve tal cual en
+     * /.well-known/openai-apps-challenge, así que es público: pégalo aquí.
+     */
+    'openai_challenge' => env('OPENAI_APPS_CHALLENGE'),
 ];

@@ -142,6 +142,18 @@ ficha y guías relacionadas). De ahí salen la página, la muestra de la portada
 - `/acerca-de` solo afirma lo que se puede comprobar en el código. Si cambia el
   orden del catálogo o de qué vive la web, cámbialo también ahí.
 
+## Fuera de la web: GitHub y directorios
+
+- `ericrodri/skills-en-espanol` (repositorio público, MIT) lleva 20 skills
+  escritas para agentes a partir de nuestras fichas. Solo textos propios: nada
+  de otras cuentas ni de skills de terceros.
+- Las guías de temporada van también en `HomeController::SEASONAL_GUIDES` (con
+  sus fechas) y en `RelatedContent::SEASONAL_GUIDES`.
+- Directorio de ChatGPT: `tools/ia-skills-chatgpt/`. Directorio de Claude:
+  `tools/ia-skills-cli/DIRECTORIOS.md`. Las herramientas del conector declaran
+  siempre `McpConnector::READ_ONLY`; si alguna deja de ser de solo lectura, hay
+  que cambiar también esos textos, `/mcp` y la política de privacidad.
+
 ## Skills nuevas y correcciones: `database/imports/`
 
 El deploy importa cada `database/imports/*.json` con `php artisan skills:import`

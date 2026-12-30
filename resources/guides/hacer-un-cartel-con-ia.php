@@ -12,7 +12,7 @@ return [
     'readingMinutes' => 7,
     'words' => 1157,
     'about' => 'Diseño de carteles para eventos, actividades y pequeños negocios con herramientas de inteligencia artificial generativa',
-    'related' => ['hacer-una-infografia-con-ia', 'crear-imagenes-con-ia', 'hacer-invitaciones-con-ia', 'prompts-para-diseno-grafico', 'crear-un-logo-con-ia', 'ia-para-redes-sociales', 'imagenes-con-ia-derechos-y-uso-comercial'],
+    'related' => ['hacer-una-infografia-con-ia', 'crear-imagenes-con-ia', 'hacer-invitaciones-con-ia', 'san-valentin-con-ia', 'prompts-para-diseno-grafico', 'crear-un-logo-con-ia', 'ia-para-redes-sociales', 'imagenes-con-ia-derechos-y-uso-comercial'],
     'toc' => [
         'que-hace' => 'Qué hace bien la IA y qué no',
         'texto' => 'Primero el texto',

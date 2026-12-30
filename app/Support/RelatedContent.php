@@ -110,6 +110,7 @@ class RelatedContent
         'crear-un-videojuego-con-ia' => [['desarrollo'], 'código'],
         'convertir-una-foto-en-dibujo-con-ia' => [['diseno', 'marketing'], 'imagen'],
         'interpretar-una-analitica-con-ia' => [['analisis-de-datos', 'freelancers'], 'document'],
+        'san-valentin-con-ia' => [['marketing', 'diseno'], 'imagen'],
         'escribir-una-carta-de-amor-con-ia' => [['marketing', 'rrhh'], 'redacción'],
         'carta-de-baja-voluntaria-con-ia' => [['rrhh', 'freelancers'], 'redacción'],
         'identificar-plantas-con-ia' => [['analisis-de-datos', 'freelancers'], 'imagen'],
@@ -261,6 +262,7 @@ class RelatedContent
         'carta-a-los-reyes-magos-con-ia',
         'comprar-con-ia-black-friday',
         'disfraz-de-halloween-con-ia',
+        'san-valentin-con-ia',
     ];
 
     /**

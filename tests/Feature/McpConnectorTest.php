@@ -157,6 +157,32 @@ class McpConnectorTest extends TestCase
         $this->rpc('tools/call', ['name' => 'saved_skills', 'arguments' => []])->assertJsonPath('error.code', -32602);
     }
 
+    public function test_todas_las_herramientas_declaran_que_solo_leen(): void
+    {
+        $tools = $this->rpc('tools/list', [], $this->key)->json('result.tools');
+        $this->assertCount(4, $tools);
+
+        foreach ($tools as $tool) {
+            $this->assertSame(
+                ['readOnlyHint' => true, 'destructiveHint' => false, 'openWorldHint' => false],
+                $tool['annotations'],
+                $tool['name'],
+            );
+        }
+    }
+
+    public function test_la_direccion_para_verificar_el_dominio_en_chatgpt_solo_responde_con_codigo(): void
+    {
+        config(['distribution.openai_challenge' => null]);
+        $this->get('/.well-known/openai-apps-challenge')->assertNotFound();
+
+        config(['distribution.openai_challenge' => 'codigo-de-prueba']);
+        $response = $this->get('/.well-known/openai-apps-challenge')->assertOk();
+
+        $this->assertSame('codigo-de-prueba', $response->getContent());
+        $this->assertStringStartsWith('text/plain', $response->headers->get('Content-Type'));
+    }
+
     public function test_una_clave_invalida_o_regenerada_no_entra(): void
     {
         $this->rpc('tools/list', [], 'clave-inventada')->assertNotFound()->assertJsonPath('error.code', -32001);
