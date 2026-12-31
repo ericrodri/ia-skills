@@ -12,6 +12,8 @@ const props = defineProps({
     tools: Array,
     // Si la búsqueda no encuentra nada: fichas cercanas o las más vistas.
     suggestions: { type: Array, default: () => [] },
+    // true si las sugerencias se parecen a lo buscado; false si son las más usadas.
+    related: { type: Boolean, default: false },
     // Lo que se ha buscado en realidad cuando lo escrito parecía una errata.
     corrected: { type: String, default: null },
 })
@@ -262,7 +264,10 @@ function clearAll() {
                             <p class="font-medium text-gray-800 dark:text-gray-200">
                                 No hay nada<template v-if="filters?.q"> para «{{ filters.q }}»</template><template v-if="activeFilters.length > 1"> con esos filtros</template>.
                             </p>
-                            <p class="mt-0.5 text-gray-500 dark:text-gray-400">
+                            <p v-if="related && activeFilters.length <= 1" class="mt-0.5 text-gray-500 dark:text-gray-400">
+                                Esto es lo que más se parece:
+                            </p>
+                            <p v-else class="mt-0.5 text-gray-500 dark:text-gray-400">
                                 Prueba con otras palabras<template v-if="activeFilters.length > 1"> o <button type="button" @click="clearAll" class="text-brand-600 dark:text-brand-400 hover:underline">quita los filtros</button></template>. Mientras, quizá te sirvan estas:
                             </p>
                         </div>

@@ -164,6 +164,22 @@ class SkillSearch
         'gracias' => ['agradecimiento'],
         // «crear video misterio» (27-12-2026).
         'misterio' => ['terror', 'suspense'],
+        // «hola. mañana es el cumple de mi niño…» y «aprender a invertir»
+        // (30-12-2026): las fichas dicen «cumpleaños», «infantil» o «aprende».
+        'cumple' => ['cumpleanos'],
+        'nino' => ['infantil'],
+        'nina' => ['infantil'],
+        'ninos' => ['infantil'],
+        'ninas' => ['infantil'],
+        'hijo' => ['nino', 'infantil'],
+        'hija' => ['nina', 'infantil'],
+        'hijos' => ['ninos', 'infantil'],
+        'infantil' => ['ninos'],
+        // «inversión» no es sinónimo de «invertir»: aquí es la de las startups.
+        'inverto' => ['invertir'],
+        'aprender' => ['aprende', 'aprendizaje'],
+        'playera' => ['camiseta', 'camisetas'],
+        'playeras' => ['camiseta', 'camisetas'],
         // Las fichas dicen «CI/CD», que el índice guarda como una palabra.
         'cicd' => ['ci/cd'],
     ];
@@ -182,9 +198,21 @@ class SkillSearch
         'dar las gracias' => 'agradecimiento',
         'micro dramas' => 'microdramas',
         'micro drama' => 'microdrama',
+        // «Cumple» a secas suele ser el verbo: «cumple con el RGPD».
+        'el cumple' => 'cumpleanos',
+        'cumple de' => 'cumpleanos',
         'deep search' => 'deep research',
         'deep seach' => 'deep research',
     ];
+
+    /**
+     * Palabras distintas que se tienen en cuenta. Sin tope, una búsqueda de
+     * cien palabras tenía a la base de datos diez segundos trabajando.
+     */
+    private const MAX_WORDS = 12;
+
+    /** Signos que se quedan pegados a una palabra: «hola.», «¿cómo», «(gratis)». */
+    private const PUNCTUATION = " .,;:!?¿¡\"'()[]{}<>«»/";
 
     /**
      * Palabras que no aportan: las vacías y las genéricas del catálogo
@@ -196,6 +224,21 @@ class SkillSearch
         // Búsquedas escritas como una pregunta o un encargo: «cómo modernizar
         // un logotipo…», «hazme un guion…», «cómo puedo ganar dinero…».
         'como', 'puedo', 'quiero', 'necesito', 'hazme', 'hasme', 'dame', 'me', 'mis', 'sus', 'unos', 'unas',
+        // Frases enteras, como se le hablaría a ChatGPT: «hola. mañana es el
+        // cumple de mi niño…», «aprender a invertir» (30-12-2026).
+        'a', 'e', 'hola', 'buenas', 'es', 'son', 'hay', 'se', 'su', 'lo', 'le', 'te', 'este', 'esta', 'favor', 'ayuda', 'ayudame',
+    ];
+
+    /**
+     * Palabras que en una frase larga son relleno, pero que solas o en una
+     * búsqueda corta sí dicen algo («rutina de mañana»): solo se descartan al
+     * buscar lo más parecido (anyWord).
+     */
+    private const FILLER = [
+        'manana', 'hoy', 'dia', 'dias', 'ano', 'anos', 'dice', 'dicen', 'sea', 'ser', 'hacer', 'crear', 'tener', 'tengo',
+        'tipo', 'alguna', 'alguno', 'algun', 'algo', 'mucho', 'mucha', 'muy', 'mas', 'sin', 'sobre', 'desde', 'hasta', 'entre',
+        'cuando', 'donde', 'cual', 'quien', 'porque', 'pero', 'solo', 'todo', 'todos', 'toda', 'todas', 'primera', 'primero',
+        'usar', 'utilizando', 'usando',
     ];
 
     /**
@@ -227,9 +270,9 @@ class SkillSearch
         // búsqueda no tenga otra cosa.
         $content = array_values(array_filter(
             $words,
-            fn ($w) => ! in_array(self::normalize($w), self::STOPWORDS, true),
+            fn ($w) => ! in_array(trim(self::normalize($w), self::PUNCTUATION), self::STOPWORDS, true),
         ));
-        $words = $content !== [] ? $content : $words;
+        $words = array_slice(array_values(array_unique($content !== [] ? $content : $words)), 0, self::MAX_WORDS);
 
         // Sinónimos de la búsqueda entera, para el nombre de la profesión:
         // «medicina» también encuentra la profesión Salud.
@@ -292,52 +335,190 @@ class SkillSearch
     }
 
     /**
-     * Búsqueda amplia para cuando la normal no encuentra nada: basta con que
-     * coincida una de las palabras (o un sinónimo). Sirve para sugerir algo
-     * en vez de una página vacía. Devuelve false si no hay palabras útiles.
+     * Lo más parecido, para cuando la búsqueda normal no encuentra nada: basta
+     * con que coincida una de las palabras (o un sinónimo). Devuelve false si
+     * no hay ninguna que sirva.
      *
-     * @param  Builder|Relation  $query
+     * Cada palabra pesa según lo rara que es en el catálogo: en «mensaje para
+     * la lápida de mi tío» manda «lápida», no «mensaje». Hasta el 31-12-2026
+     * se ordenaba solo con ts_rank, que premia las palabras repetidas, y a
+     * quien preguntaba por el cumple de su niño le salía una ficha de UX. En
+     * el título, la palabra vale el doble. Se quedan fuera las fichas que no
+     * llegan a la mitad del peso de la mejor.
+     *
+     * @param  Builder  $query
      */
     public static function anyWord($query, ?string $term): bool
     {
-        $words = array_values(array_filter(
-            preg_split('/[\s\-]+/', self::replacePhrases(self::normalize((string) $term))),
+        $term = self::replacePhrases(self::normalize((string) $term));
+        $words = array_values(array_unique(array_filter(
+            array_map(fn ($w) => trim($w, self::PUNCTUATION), preg_split('/[\s\-]+/', $term)),
             fn ($w) => mb_strlen($w) >= 3 && ! in_array($w, self::STOPWORDS, true),
-        ));
+        )));
+        $words = array_slice(array_values(array_diff($words, self::FILLER)) ?: $words, 0, self::MAX_WORDS);
 
-        if ($words === []) {
+        [$matches, $bindings, $weights] = self::weigh($words);
+
+        if ($matches === []) {
             return false;
         }
 
-        if (DB::connection()->getDriverName() !== 'pgsql') {
-            $query->where(function ($q) use ($words) {
-                foreach ($words as $word) {
-                    foreach (self::variants($word) as $variant) {
-                        $like = '%'.$variant.'%';
-                        $q->orWhere('title', 'like', $like)->orWhere('description', 'like', $like);
-                    }
-                }
-            });
+        $score = implode(' + ', array_map(
+            fn (string $match, float $weight) => sprintf('(case when %s then %.4F else 0 end)', $match, $weight),
+            $matches,
+            $weights,
+        ));
 
-            return true;
+        // Primero las que tienen alguna de las palabras, que salen del índice.
+        $query->whereRaw('('.implode(' or ', $matches).')', $bindings);
+
+        $best = (float) $query->toBase()
+            ->cloneWithout(['columns', 'orders'])
+            ->cloneWithoutBindings(['select', 'order'])
+            ->selectRaw("max($score) as best", $bindings)
+            ->value('best');
+
+        // El umbral va escrito en la consulta: como parámetro, SQLite lo
+        // compara como si fuera texto.
+        $query->whereRaw(sprintf('(%s) >= %.4F', $score, $best / 2), $bindings)
+            ->orderByRaw("($score) DESC", $bindings);
+
+        if (DB::connection()->getDriverName() === 'pgsql') {
+            $query->orderByRaw(
+                'ts_rank(search_vector, ('.implode(' || ', array_map(fn ($m) => substr($m, strpos($m, '@@') + 2), $matches)).')) DESC',
+                $bindings,
+            );
         }
 
-        $parts = [];
-        $bindings = [];
-
-        foreach ($words as $word) {
-            [$sql, $wordBindings] = self::wordQuery($word, prefix: true);
-            $parts[] = $sql;
-            array_push($bindings, ...$wordBindings);
-        }
-
-        $tsQuery = implode(' || ', $parts);
-
-        $query->whereRaw("search_vector @@ ($tsQuery)", $bindings)
-            ->orderByRaw("ts_rank(search_vector, ($tsQuery)) DESC", $bindings)
-            ->orderByDesc('skills.popularity');
+        $query->orderByDesc('skills.popularity');
 
         return true;
+    }
+
+    /**
+     * La condición de cada palabra que está en el catálogo y su peso: el
+     * logaritmo de cuántas veces más fichas hay que fichas con esa palabra.
+     * Las que no están se prueban como principio de otra («tik» → «tiktok»),
+     * con su raíz («elicitar» → «elicitación») y corregidas («prpiedades»); si
+     * tampoco, se descartan. Solo las que no están: «spring» no es «sprint».
+     *
+     * @param  list<string>  $words
+     * @return array{0: list<string>, 1: list<string>, 2: list<float>}
+     */
+    private static function weigh(array $words): array
+    {
+        $last = count($words) - 1;
+        $exact = array_map(fn ($word, $i) => self::condition($word, prefix: $i === $last), $words, array_keys($words));
+        [$total, $counts] = self::countMatches($exact);
+
+        $guesses = [];
+        foreach (array_keys($counts, 0, true) as $i) {
+            $fixed = self::correct($words[$i]);
+            $guesses["$i.0"] = self::condition($words[$i], prefix: true);
+            $guesses["$i.1"] = self::stemCondition($words[$i]);
+            $guesses["$i.2"] = $fixed !== null ? self::condition($fixed, prefix: false) : null;
+        }
+        $guesses = array_filter($guesses);
+        [, $guessCounts] = self::countMatches($guesses);
+
+        $matches = $bindings = $weights = [];
+
+        foreach ($exact as $i => $condition) {
+            $count = $counts[$i];
+            $sure = 1;
+
+            foreach (["$i.0", "$i.1", "$i.2"] as $key) {
+                if ($count === 0 && ($guessCounts[$key] ?? 0) > 0) {
+                    [$condition, $count, $sure] = [$guesses[$key], $guessCounts[$key], 0.5];
+                }
+            }
+
+            if ($count === 0) {
+                continue;
+            }
+
+            foreach ([$condition[0], self::inTitle($condition[0])] as $match) {
+                $matches[] = $match;
+                // El 1 evita un peso cero si la palabra está en todas. Lo que
+                // no es la palabra tal cual vale la mitad.
+                $weights[] = log(1 + $total / $count) * $sure;
+                array_push($bindings, ...$condition[1]);
+            }
+        }
+
+        return [$matches, $bindings, $weights];
+    }
+
+    /**
+     * Cuántas fichas publicadas hay y cuántas cumplen cada condición.
+     *
+     * @param  array<array-key, array{0: string, 1: list<string>}>  $conditions
+     * @return array{0: int, 1: array<array-key, int>}
+     */
+    private static function countMatches(array $conditions): array
+    {
+        if ($conditions === []) {
+            return [0, []];
+        }
+
+        $query = Skill::published()->toBase()->selectRaw('count(*) as total');
+
+        foreach (array_values($conditions) as $n => [$sql, $bindings]) {
+            $query->selectRaw("sum(case when $sql then 1 else 0 end) as n$n", $bindings);
+        }
+
+        $row = array_map(intval(...), array_values((array) $query->first()));
+
+        return [$row[0], array_combine(array_keys($conditions), array_slice($row, 1))];
+    }
+
+    /** @return array{0: string, 1: list<string>} */
+    private static function condition(string $word, bool $prefix): array
+    {
+        if (DB::connection()->getDriverName() === 'pgsql') {
+            [$sql, $bindings] = self::wordQuery($word, $prefix);
+
+            return ["search_vector @@ ($sql)", $bindings];
+        }
+
+        $bindings = [];
+        foreach (self::variants($word) as $variant) {
+            array_push($bindings, '%'.$variant.'%', '%'.$variant.'%');
+        }
+
+        return ['('.implode(' or ', array_fill(0, count($bindings) / 2, 'title like ? or description like ?')).')', $bindings];
+    }
+
+    /**
+     * La misma condición, solo en el título (el peso A del índice). Lleva los
+     * mismos datos en el mismo orden.
+     */
+    private static function inTitle(string $sql): string
+    {
+        return str_replace(
+            ['search_vector @@', 'description like ?'],
+            ["ts_filter(search_vector, '{a}') @@", 'title like ?'],
+            $sql,
+        );
+    }
+
+    /**
+     * Lo mismo con la raíz aproximada de la palabra: «elicitar» encuentra
+     * «elicitación». Con menos de seis letras coincidiría con cualquier cosa.
+     *
+     * @return array{0: string, 1: list<string>}|null
+     */
+    private static function stemCondition(string $word): ?array
+    {
+        $stem = preg_replace('/(aciones|acion|ando|iendo|ados|adas|idos|idas|ado|ada|ido|ida|ar|er|ir|os|as|es|o|a|e)$/', '', $word);
+
+        if (! ctype_alpha($word) || $stem === $word || strlen($stem) < 6) {
+            return null;
+        }
+
+        return DB::connection()->getDriverName() === 'pgsql'
+            ? ["search_vector @@ (to_tsquery('simple', ?))", [$stem.':*']]
+            : ['(title like ? or description like ?)', ['%'.$stem.'%', '%'.$stem.'%']];
     }
 
     /**
@@ -354,8 +535,11 @@ class SkillSearch
         $vocabulary = null;
         $changed = false;
 
-        $words = array_map(function (string $word) use (&$vocabulary, &$changed) {
-            if (strlen($word) < 6 || ! ctype_alpha($word) || self::synonyms($word) !== [] || in_array($word, self::STOPWORDS, true)) {
+        $seen = 0;
+
+        $words = array_map(function (string $word) use (&$vocabulary, &$changed, &$seen) {
+            // Cada palabra se compara con miles: solo las primeras.
+            if (++$seen > self::MAX_WORDS || strlen($word) < 6 || ! ctype_alpha($word) || self::synonyms($word) !== [] || in_array($word, self::STOPWORDS, true)) {
                 return $word;
             }
 
@@ -500,6 +684,13 @@ class SkillSearch
             $bindings[] = $singular;
         }
 
+        // Y al revés: «efecto grunge» no encontraba «efectos». Con el prefijo
+        // ya entra; sin él, solo la forma exacta: «tipo:*» daba «tipografía».
+        if (! $prefix && ($plural = self::plural($word)) !== null) {
+            $parts[] = "plainto_tsquery('simple', unaccent(?))";
+            $bindings[] = $plural;
+        }
+
         return [count($parts) === 1 ? $parts[0] : '('.implode(' || ', $parts).')', $bindings];
     }
 
@@ -530,6 +721,26 @@ class SkillSearch
         $stem = preg_match('/[^aeiou]es$/', $word) ? mb_substr($word, 0, -2) : mb_substr($word, 0, -1);
 
         return mb_strlen($stem) >= 4 ? $stem : null;
+    }
+
+    /**
+     * Plural de una palabra española: «efecto» → «efectos», «imagen» →
+     * «imágenes» (sin tilde, como el índice). Null si no es una palabra suelta
+     * de letras, si es muy corta o si ya acaba en s.
+     */
+    public static function plural(string $word): ?string
+    {
+        $word = self::normalize($word);
+
+        if (strlen($word) < 4 || ! ctype_alpha($word) || str_ends_with($word, 's')) {
+            return null;
+        }
+
+        return match (true) {
+            str_ends_with($word, 'z') => substr($word, 0, -1).'ces',
+            (bool) preg_match('/[aeiou]$/', $word) => $word.'s',
+            default => $word.'es',
+        };
     }
 
     /**

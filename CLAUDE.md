@@ -99,6 +99,9 @@ guardados (26 reales) puestos por los seeders, y ordenaba el catálogo con ellos
   datos que rellenar: sus corchetes son de los ejemplos.
 - Si una búsqueda no da nada, `SkillSearch::correct()` prueba a corregir la
   errata y la página dice qué ha cambiado. Sigue apuntándose como fallida.
+- Si tampoco así sale nada, `SkillSearch::anyWord()` enseña lo más parecido (web y
+  conector): pesa más la palabra menos común. Los tests usan SQLite; al tocar el
+  buscador, compáralo también en PostgreSQL con las búsquedas de `search_misses`.
 - `/guias` lleva todas las guías en el HTML; `resources/js/guides.js` solo oculta.
 - No vuelvas a poner «Experto verificado»: no hay ninguna verificación detrás.
 

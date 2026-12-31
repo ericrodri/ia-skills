@@ -46,6 +46,7 @@ class SkillController extends Controller
         // fichas cercanas, en vez de una página vacía.
         $corrected = null;
         $suggestions = [];
+        $related = false;
         if ($request->filled('q') && $skills->total() === 0) {
             // Con otros filtros, el vacío puede ser culpa del filtro y no del catálogo.
             if (array_filter($request->only(['profession', 'tool', 'difficulty', 'type'])) === []) {
@@ -59,7 +60,7 @@ class SkillController extends Controller
                 $skills = $found;
             } else {
                 $corrected = null;
-                $suggestions = $this->searchSuggestions((string) $request->q);
+                [$suggestions, $related] = $this->searchSuggestions((string) $request->q);
             }
         }
 
@@ -73,6 +74,7 @@ class SkillController extends Controller
             // como filtro para llegar a un listado vacío es un callejón sin salida.
             'tools' => SiteData::tools(),
             'suggestions' => $suggestions,
+            'related' => $related,
             'corrected' => $corrected,
         ]);
     }
@@ -119,9 +121,12 @@ class SkillController extends Controller
     /**
      * Fichas para sugerir cuando una búsqueda no encuentra nada: primero las
      * que coinciden con alguna de sus palabras (sin los filtros aplicados) y,
-     * si tampoco hay, las más usadas.
+     * si tampoco hay, las más usadas. El segundo valor dice cuáles son, porque
+     * la página no puede llamar «parecidas» a las más usadas.
+     *
+     * @return array{0: Collection, 1: bool}
      */
-    private function searchSuggestions(string $term): Collection
+    private function searchSuggestions(string $term): array
     {
         $base = fn () => Skill::published()
             ->with(['profession:id,name,slug', 'author:id,name,username,avatar,is_verified_expert'])
@@ -131,8 +136,8 @@ class SkillController extends Controller
         $suggestions = SkillSearch::anyWord($related, $term) ? $related->limit(6)->get() : new Collection;
 
         return $suggestions->isNotEmpty()
-            ? $suggestions
-            : $base()->popular()->limit(6)->get();
+            ? [$suggestions, true]
+            : [$base()->popular()->limit(6)->get(), false];
     }
 
     public function create(): Response

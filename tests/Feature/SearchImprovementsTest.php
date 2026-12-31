@@ -252,6 +252,95 @@ class SearchImprovementsTest extends TestCase
                 ->where('suggestions.0.slug', $match->slug));
     }
 
+    /**
+     * Búsqueda real del 30-12-2026. Lo que decide es la palabra poco común, no
+     * la que sale en muchas fichas.
+     */
+    public function test_una_frase_larga_sugiere_por_la_palabra_menos_comun(): void
+    {
+        // Sin tildes ni eñes: SQLite no tiene unaccent.
+        $fiesta = Skill::factory()->create(['title' => 'Organizar una fiesta de cumpleanos', 'description' => 'Juegos para todas las edades']);
+        foreach (range(1, 6) as $i) {
+            Skill::factory()->create(['title' => "Plataforma infantil $i", 'description' => 'Diseño infantil', 'popularity' => 900]);
+        }
+        Skill::factory()->create(['title' => 'Hola a todos', 'description' => 'Saludo de cada mañana']);
+
+        $this->get('/skills?q='.urlencode('hola. mañana es el cumple de mi niño 9 años qnpuedobahcer'))
+            ->assertInertia(fn ($page) => $page
+                ->where('skills.total', 0)
+                ->where('related', true)
+                ->where('suggestions.0.slug', $fiesta->slug)
+                ->where('suggestions', fn ($s) => collect($s)->doesntContain('title', 'Hola a todos')));
+    }
+
+    public function test_las_sugerencias_poco_parecidas_se_quedan_fuera(): void
+    {
+        $lapida = Skill::factory()->create(['title' => 'Frases para una lapida', 'description' => 'Para un familiar']);
+        foreach (range(1, 8) as $i) {
+            Skill::factory()->create(['title' => "Marketing $i", 'description' => 'El mensaje de tu marca']);
+        }
+
+        $this->get('/skills?q='.urlencode('mensaje para lapida de mi tio'))
+            ->assertInertia(fn ($page) => $page->has('suggestions', 1)->where('suggestions.0.slug', $lapida->slug));
+    }
+
+    public function test_solo_corrige_en_las_sugerencias_lo_que_no_esta_en_ninguna_ficha(): void
+    {
+        $spring = Skill::factory()->create(['title' => 'API con Spring Boot', 'description' => 'Validación y errores']);
+        Skill::factory()->count(3)->create(['title' => 'Sprint planning', 'description' => 'Del backlog al sprint']);
+        $propiedades = Skill::factory()->create(['title' => 'Valoración de propiedades', 'description' => 'Vender propiedades']);
+        Skill::factory()->create(['title' => 'Fotos de propiedades', 'description' => 'Para el anuncio']);
+
+        $this->get('/skills?q='.urlencode('spring bootjava'))
+            ->assertInertia(fn ($page) => $page->has('suggestions', 1)->where('suggestions.0.slug', $spring->slug));
+
+        $this->get('/skills?q='.urlencode('valoracion prpiedades keycloak'))
+            ->assertInertia(fn ($page) => $page->where('related', true)
+                ->where('suggestions', fn ($s) => collect($s)->contains('slug', $propiedades->slug)));
+    }
+
+    public function test_aprender_a_invertir_no_exige_la_preposicion(): void
+    {
+        Skill::factory()->create(['title' => 'Aprende finanzas personales', 'description' => 'Antes de invertir, un colchón']);
+
+        foreach (['aprender a invertir', 'aprender a inverto'] as $q) {
+            $this->get('/skills?q='.urlencode($q))
+                ->assertInertia(fn ($page) => $page->where('skills.total', 1));
+        }
+    }
+
+    /** Cien palabras tenían a la base de datos diez segundos trabajando. */
+    public function test_solo_cuentan_las_primeras_palabras_distintas(): void
+    {
+        $query = Skill::published();
+        SkillSearch::apply($query, str_repeat('contrato alquiler ', 50));
+        $this->assertLessThan(20, count($query->getBindings()));
+
+        $query = Skill::published();
+        SkillSearch::apply($query, implode(' ', array_map(fn ($i) => "contrato$i", range(1, 80))));
+        $this->assertCount(1 + 12 * 2, $query->getBindings());
+
+        $this->get('/skills?q='.urlencode(str_repeat('zzqqxx ', 90)))->assertOk();
+    }
+
+    public function test_los_signos_pegados_no_bloquean_la_busqueda(): void
+    {
+        Skill::factory()->create(['title' => 'Prompt para modernizar un logo', 'description' => 'Sin perder su esencia']);
+
+        $this->get('/skills?q='.urlencode('hola. ¿como modernizar un logo'))
+            ->assertInertia(fn ($page) => $page->where('skills.total', 1));
+    }
+
+    public function test_el_plural_de_una_palabra(): void
+    {
+        $this->assertSame('efectos', SkillSearch::plural('efecto'));
+        $this->assertSame('imagenes', SkillSearch::plural('Imagen'));
+        $this->assertSame('aprendices', SkillSearch::plural('aprendiz'));
+        $this->assertNull(SkillSearch::plural('luz'));
+        $this->assertNull(SkillSearch::plural('efectos'));
+        $this->assertNull(SkillSearch::plural('ci/cd'));
+    }
+
     public function test_si_ninguna_palabra_coincide_sugiere_las_mas_vistas(): void
     {
         Skill::factory()->create(['title' => 'Poco vista', 'popularity' => 1]);
@@ -260,6 +349,7 @@ class SearchImprovementsTest extends TestCase
         $this->get('/skills?q=zzzqqq')
             ->assertInertia(fn ($page) => $page
                 ->where('skills.total', 0)
+                ->where('related', false)
                 ->has('suggestions', 2)
                 ->where('suggestions.0.slug', $top->slug));
     }
