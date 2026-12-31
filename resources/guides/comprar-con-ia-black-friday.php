@@ -74,7 +74,7 @@ return [
     <li>Pide que calcule el <strong>precio final</strong> con envío, accesorios necesarios y extensión de garantía si la ofrecen.</li>
 </ul>
 
-<p>Recuerda que en la Unión Europea, cuando una tienda anuncia una rebaja, el precio anterior que muestra debe ser el más bajo de los 30 días previos. Si la cifra tachada no cuadra con el historial, desconfía.</p>
+<p>Recuerda que en la Unión Europea, cuando una tienda anuncia una rebaja, el precio anterior que muestra debe ser el más bajo de los 30 días previos. Si la cifra tachada no cuadra con el historial, desconfía. En rebajas pasa lo mismo: la ficha para <a href="/skills/prompt-para-saber-si-una-oferta-merece-la-pena-precio-real-coste-total-y-alternativas">saber si una oferta merece la pena</a> lo comprueba paso a paso.</p>
 
 <h2 id="tiendas">Tiendas fiables y estafas</h2>
 

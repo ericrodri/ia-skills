@@ -12,7 +12,7 @@ return [
     'readingMinutes' => 7,
     'words' => 1165,
     'about' => 'Preparación de oposiciones con asistentes de inteligencia artificial',
-    'related' => ['hacer-un-examen-tipo-test-con-ia', 'estudiar-con-ia', 'alucinaciones-de-la-ia', 'gemini-notebook-antes-notebooklm', 'mapas-mentales-y-esquemas-con-ia', 'resumir-documentos-largos-con-ia', 'pasar-audio-a-texto-con-ia'],
+    'related' => ['prompts-para-notebooklm', 'hacer-un-examen-tipo-test-con-ia', 'estudiar-con-ia', 'alucinaciones-de-la-ia', 'gemini-notebook-antes-notebooklm', 'mapas-mentales-y-esquemas-con-ia', 'resumir-documentos-largos-con-ia', 'pasar-audio-a-texto-con-ia'],
     'toc' => [
         'regla' => 'La regla de oro: el BOE manda',
         'temario' => 'Montar el temario con la IA',
@@ -50,7 +50,7 @@ return [
 
 <h2 id="temario">Montar el temario con la IA</h2>
 
-<p>Lo más cómodo es crear un espacio fijo con tu material: un cuaderno en Gemini (lo explicamos en <a href="/guias/gemini-notebook-antes-notebooklm">Gemini Notebook</a>), un proyecto en ChatGPT o en Claude. Subes la legislación y los temas una vez y todas las conversaciones parten de ahí.</p>
+<p>Lo más cómodo es crear un espacio fijo con tu material: un cuaderno en Gemini (lo explicamos en <a href="/guias/gemini-notebook-antes-notebooklm">Gemini Notebook</a>), un proyecto en ChatGPT o en Claude. Subes la legislación y los temas una vez y todas las conversaciones parten de ahí. Si eliges el cuaderno, copia los <a href="/guias/prompts-para-notebooklm">prompts para NotebookLM</a>.</p>
 
 <p>Con el material cargado, pídele trabajo de estudio, no de sustitución:</p>
 

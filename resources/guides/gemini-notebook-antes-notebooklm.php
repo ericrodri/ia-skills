@@ -12,7 +12,7 @@ return [
     'readingMinutes' => 13,
     'words' => 2103,
     'about' => 'Gemini Notebook (anteriormente NotebookLM) como herramienta de trabajo documental anclada en fuentes',
-    'related' => ['como-usar-gemini', 'resumir-documentos-largos-con-ia', 'alucinaciones-de-la-ia', 'investigar-con-ia-deep-research'],
+    'related' => ['prompts-para-notebooklm', 'como-usar-gemini', 'resumir-documentos-largos-con-ia', 'alucinaciones-de-la-ia', 'investigar-con-ia-deep-research'],
     'toc' => [
         'que-es' => 'Qué es, en una frase',
         'cambio-de-nombre' => 'El cambio de nombre: qué cambia y qué no',
@@ -119,6 +119,8 @@ Si tuviera que defender la posición contraria usando solo estas fuentes, ¿con 
 <p>Merece la pena arrastrar a todas ellas una coletilla que reduce mucho el relleno: <em>«si algo no está en las fuentes, dilo en vez de completarlo»</em>. La herramienta está diseñada para respetarla, pero pedirlo explícitamente la hace mucho más literal.</p>
 
 <p>La última pregunta de la lista —construir el argumento contrario— es la que más rendimiento da y la que casi nadie usa. Un corpus revisado por quien lo montó tiende a leerse siempre igual; obligar a leerlo al revés es la forma barata de encontrar el agujero antes de que lo encuentre otro.</p>
+
+<p>Si buscas más peticiones listas para copiar, también para estudiar, hacer audios o presentaciones, están en <a href="/guias/prompts-para-notebooklm">prompts para NotebookLM</a>.</p>
 
 <h2 id="limites">Los límites que hay que conocer antes</h2>
 

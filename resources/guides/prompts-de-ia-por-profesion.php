@@ -115,7 +115,7 @@ return [
 
 <p>En <strong>legal</strong>, la extracción de cláusulas frente a una lista de comprobación, la comparación de dos versiones de un contrato señalando qué cambió en las obligaciones y la traducción de jerga a lenguaje entendible para el equipo de negocio. Siempre con revisión de un profesional: un resumen que se salte una cláusula es peor que no tener resumen.</p>
 
-<p><a href="/profesiones/finanzas">Prompts de finanzas</a> · <a href="/profesiones/legal">Prompts de legal</a></p>
+<p><a href="/profesiones/finanzas">Prompts de finanzas</a> · <a href="/profesiones/legal">Prompts de legal</a> · <a href="/guias/prompts-para-abogados">Prompts para abogados</a></p>
 
 <h2 id="diseno-producto-soporte">Diseño, producto y soporte</h2>
 
@@ -127,7 +127,7 @@ return [
     <tbody>
         <tr>
             <td><a href="/profesiones/diseno">Diseño</a></td>
-            <td>Briefs a partir de una conversación, crítica estructurada de una pantalla, variantes de microcopy (ver <a href="/guias/prompts-para-diseno-grafico">prompts para diseño gráfico</a>)</td>
+            <td>Briefs a partir de una conversación, crítica estructurada de una pantalla, variantes de microcopy (ver <a href="/guias/prompts-para-diseno-grafico">prompts para diseño gráfico</a> y <a href="/guias/prompts-para-arquitectura">para arquitectura</a>)</td>
             <td>La dirección visual y la decisión final</td>
         </tr>
         <tr>

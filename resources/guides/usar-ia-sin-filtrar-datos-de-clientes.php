@@ -12,7 +12,7 @@ return [
     'readingMinutes' => 14,
     'words' => 2237,
     'about' => 'Protección de datos e inteligencia artificial',
-    'related' => ['meta-ai-en-whatsapp', 'estafas-con-ia-deepfakes-y-suplantacion', 'resumir-documentos-largos-con-ia', 'politica-de-uso-de-ia-en-la-empresa', 'ai-act-obligaciones-empresas'],
+    'related' => ['prompts-para-abogados', 'meta-ai-en-whatsapp', 'estafas-con-ia-deepfakes-y-suplantacion', 'resumir-documentos-largos-con-ia', 'politica-de-uso-de-ia-en-la-empresa', 'ai-act-obligaciones-empresas'],
     'toc' => [
         'la-pregunta' => 'La pregunta no es «¿es legal usar IA?»',
         'que-pasa' => 'Qué pasa con lo que escribes en el prompt',

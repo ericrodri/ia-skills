@@ -73,6 +73,10 @@ class SkillSearch
         // Búsquedas de fotos que Google sugiere (15-11-2026): «foto estudio
         // bebé», «poner traje a una foto», «saber si una foto está retocada».
         'bebe' => ['recien', 'nacido', 'newborn'],
+        // «foto embarazada» no encontraba la ficha: dice «embarazo» y «premamá».
+        'embarazada' => ['embarazo', 'premama'],
+        'embarazadas' => ['embarazo', 'premama'],
+        'premama' => ['embarazo'],
         'newborn' => ['bebe', 'recien', 'nacido'],
         'traje' => ['americana', 'formal', 'corbata'],
         'retocada' => ['retoque', 'editada', 'manipulada', 'falsa'],

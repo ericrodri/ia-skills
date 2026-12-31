@@ -12,7 +12,7 @@ return [
     'readingMinutes' => 7,
     'words' => 1212,
     'about' => 'Uso de asistentes y generadores de imágenes de inteligencia artificial para idear, visualizar y preparar disfraces de Halloween',
-    'related' => ['crear-imagenes-con-ia', 'editar-fotos-con-ia', 'crear-stickers-con-ia', 'crear-un-avatar-con-ia', 'imagenes-con-ia-derechos-y-uso-comercial', 'como-escribir-prompts-efectivos'],
+    'related' => ['carnaval-con-ia', 'crear-imagenes-con-ia', 'editar-fotos-con-ia', 'crear-stickers-con-ia', 'crear-un-avatar-con-ia', 'imagenes-con-ia-derechos-y-uso-comercial', 'como-escribir-prompts-efectivos'],
     'toc' => [
         'ideas' => 'Pedir ideas que encajen contigo',
         'probar' => 'Probarte el disfraz en una foto',
@@ -102,6 +102,6 @@ return [
     <li><strong>Fotos del día</strong>: pide ideas de poses y encuadres para el grupo. Si luego las retocas con IA, no publiques imágenes de otras personas sin preguntar.</li>
 </ul>
 
-<p>Para todo lo que sean imágenes, la guía de <a href="/guias/crear-imagenes-con-ia">crear imágenes con IA</a> explica qué herramienta elegir y cómo escribir el prompt. Y si piensas vender disfraces o ilustraciones generadas, revisa antes <a href="/guias/imagenes-con-ia-derechos-y-uso-comercial">los derechos de uso comercial</a>.</p>
+<p>Para todo lo que sean imágenes, la guía de <a href="/guias/crear-imagenes-con-ia">crear imágenes con IA</a> explica qué herramienta elegir y cómo escribir el prompt. Y si piensas vender disfraces o ilustraciones generadas, revisa antes <a href="/guias/imagenes-con-ia-derechos-y-uso-comercial">los derechos de uso comercial</a>. En febrero todo esto vuelve a servir: en <a href="/guias/carnaval-con-ia">Carnaval con IA</a> están los prompts para esa fecha.</p>
 HTML,
 ];

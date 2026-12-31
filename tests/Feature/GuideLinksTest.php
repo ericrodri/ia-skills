@@ -61,7 +61,16 @@ class GuideLinksTest extends TestCase
             $this->get('/')
                 ->assertOk()
                 ->assertDontSee('<a href="'.$url.'">', false)
-                ->assertInertia(fn ($page) => $page->has('seasonalGuides', 1)->where('seasonalGuides.0.url', $sanValentin));
+                ->assertInertia(fn ($page) => $page->where('seasonalGuides.0.url', $sanValentin));
+        }
+
+        // Carnaval convive con San Valentín hasta el Miércoles de Ceniza.
+        $carnaval = route('guides.show', ['slug' => 'carnaval-con-ia']);
+
+        foreach (['2027-01-15' => false, '2027-01-16' => true, '2027-02-10' => true, '2027-02-11' => false] as $day => $visible) {
+            Carbon::setTestNow($day.' 12:00:00');
+            $html = $this->get('/')->assertOk()->getContent();
+            $this->assertSame($visible, str_contains($html, '<a href="'.$carnaval.'">'), $day);
         }
 
         Carbon::setTestNow('2027-02-15 12:00:00');

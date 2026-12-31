@@ -459,6 +459,15 @@ class SearchImprovementsTest extends TestCase
         $this->assertSame(1, DB::table('search_misses')->where('term', 'curriculun')->count());
     }
 
+    public function test_embarazada_encuentra_las_fichas_de_embarazo(): void
+    {
+        Skill::factory()->create(['title' => 'Prompt para hacer fotos de embarazo con IA', 'description' => 'Con tu foto del móvil']);
+
+        foreach (['foto embarazada', 'fotos embarazadas'] as $term) {
+            $this->searchFromPage($term)->assertOk()->assertJsonPath('props.skills.total', 1);
+        }
+    }
+
     public function test_no_corrige_lo_que_no_es_una_errata(): void
     {
         Skill::factory()->count(2)->create(['title' => 'Las razones de un regulador', 'description' => 'Razón y currículum']);

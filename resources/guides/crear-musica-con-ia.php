@@ -67,6 +67,7 @@ return [
     <li><strong>Voz:</strong> grave o aguda, rasgada o limpia, en solitario o con coros.</li>
     <li><strong>Tempo y energía:</strong> «lenta, que crezca en el último estribillo».</li>
     <li><strong>Estructura:</strong> muchas herramientas aceptan marcas como [Estrofa], [Estribillo] o [Puente] dentro de la letra.</li>
+    <li><strong>Letras con un género muy marcado:</strong> para un <a href="/skills/prompt-para-hacer-un-corrido-con-ia-la-letra-de-una-historia-real-y-la-musica-para-regalar">corrido</a> o para la <a href="/guias/carnaval-con-ia">letra de una chirigota</a> hay prompts aparte.</li>
 </ul>
 
 <p>Genera varias versiones, quédate con la mejor base y retoca por partes. Es el mismo método que en la guía de <a href="/guias/crear-imagenes-con-ia">crear imágenes con IA</a>: describir con precisión y repetir sobre lo que ya funciona, en vez de empezar de cero cada vez.</p>

@@ -40,6 +40,7 @@ class RelatedContent
         'ventana-de-contexto-conversaciones-largas' => [['desarrollo', 'product-management'], 'document'],
         'prompts-de-ia-por-profesion' => [[], null],
         'prompts-para-diseno-grafico' => [['diseno'], 'gráfic'],
+        'prompts-para-arquitectura' => [['diseno'], 'plano'],
         'crear-imagenes-con-ia' => [['diseno', 'marketing'], 'imagen'],
         'como-usar-chatgpt' => [['marketing', 'freelancers', 'ventas'], null],
         'como-usar-gemini' => [['marketing', 'freelancers', 'analisis-de-datos'], null],
@@ -97,6 +98,7 @@ class RelatedContent
         'corregir-ortografia-con-ia' => [['marketing', 'customer-support', 'freelancers'], 'redacción'],
         'parafrasear-textos-con-ia' => [['marketing', 'ventas', 'freelancers'], 'redacción'],
         'revisar-un-contrato-con-ia' => [['legal', 'freelancers'], 'contrat'],
+        'prompts-para-abogados' => [['legal'], 'jurispruden'],
         'escribir-un-poema-con-ia' => [['marketing', 'diseno'], 'redacción'],
         'organizar-tu-tiempo-con-ia' => [['product-management', 'freelancers'], 'planific'],
         'dibujos-para-colorear-con-ia' => [['diseno', 'marketing'], 'imagen'],
@@ -111,6 +113,7 @@ class RelatedContent
         'convertir-una-foto-en-dibujo-con-ia' => [['diseno', 'marketing'], 'imagen'],
         'interpretar-una-analitica-con-ia' => [['analisis-de-datos', 'freelancers'], 'document'],
         'san-valentin-con-ia' => [['marketing', 'diseno'], 'imagen'],
+        'carnaval-con-ia' => [['diseno', 'marketing'], 'imagen'],
         'escribir-una-carta-de-amor-con-ia' => [['marketing', 'rrhh'], 'redacción'],
         'carta-de-baja-voluntaria-con-ia' => [['rrhh', 'freelancers'], 'redacción'],
         'identificar-plantas-con-ia' => [['analisis-de-datos', 'freelancers'], 'imagen'],
@@ -170,6 +173,7 @@ class RelatedContent
         'escribir-correos-con-ia' => [['ventas', 'customer-support'], 'email'],
         'resumir-documentos-largos-con-ia' => [['legal', 'finanzas'], 'resum'],
         'gemini-notebook-antes-notebooklm' => [['product-management', 'legal'], 'document'],
+        'prompts-para-notebooklm' => [['product-management', 'rrhh'], 'notebook'],
         'investigar-con-ia-deep-research' => [['product-management', 'marketing'], 'investiga'],
         'errores-al-usar-ia-en-el-trabajo' => [['freelancers', 'customer-support'], null],
         'alucinaciones-de-la-ia' => [['legal', 'finanzas'], 'verifica'],
@@ -263,6 +267,7 @@ class RelatedContent
         'comprar-con-ia-black-friday',
         'disfraz-de-halloween-con-ia',
         'san-valentin-con-ia',
+        'carnaval-con-ia',
     ];
 
     /**
