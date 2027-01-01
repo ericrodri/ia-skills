@@ -1,16 +1,16 @@
 <?php
 
 return [
-    'title' => 'llms.txt: qué es y si sirve de algo en 2026',
+    'title' => 'llms.txt: qué es y si sirve de algo',
     'navTitle' => 'llms.txt',
-    'seoTitle' => 'llms.txt: ¿sirve de algo en 2026?',
+    'seoTitle' => 'llms.txt: qué es y si sirve de algo',
     'description' => 'Los datos de 2026 dicen que casi nadie lee el fichero llms.txt. Qué es, qué ha dicho Google, cuándo compensa ponerlo igualmente y qué hacer en su lugar.',
     'excerpt' => 'Medio sector recomienda añadir un llms.txt y los datos dicen que casi ningún bot lo pide. Aquí están las cifras, la postura de Google y la decisión razonable: cuesta veinte minutos, no es una estrategia.',
     'category' => 'Método',
     'published' => '2026-09-19',
     'updated' => '2026-09-19',
     'readingMinutes' => 10,
-    'words' => 1588,
+    'words' => 1592,
     'about' => 'El fichero llms.txt y su utilidad real para la visibilidad en IA',
     'related' => ['robots-txt-y-bots-de-ia', 'aparecer-en-chatgpt-y-perplexity-geo', 'datos-estructurados-para-ia', 'medir-el-trafico-de-ia', 'auditoria-seo-tecnica', 'ai-overviews-caida-de-clics'],
     'toc' => [

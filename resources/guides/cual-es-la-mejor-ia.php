@@ -1,23 +1,24 @@
 <?php
 
 return [
-    'title' => '¿Cuál es la mejor IA en 2026? Comparativa según lo que necesitas',
+    'title' => '¿Cuál es la mejor IA en 2027? Comparativa según lo que necesitas',
     'navTitle' => 'Cuál es la mejor IA',
-    'seoTitle' => '¿Cuál es la mejor IA? Las mejores IA de 2026 por uso',
+    'seoTitle' => '¿Cuál es la mejor IA? Las mejores IA de 2027 por uso',
     // «cual es la mejor ia»: 3.844 impresiones, puesto 8,2 y 0,3 % de CTR en 28 días
     // a 08-12-2026. La descripción da ya la respuesta en el resultado de Google.
     'description' => 'Respuesta corta: ChatGPT o Gemini para empezar gratis, Claude si escribes mucho y Perplexity para buscar con fuentes. La mejor IA por tarea, con precios.',
     'excerpt' => 'Preguntar cuál es la mejor IA es como preguntar cuál es el mejor coche: depende de para qué. Esta guía te dice qué asistente encaja con cada tarea y cómo comprobarlo tú mismo en media hora.',
     'category' => 'Herramientas',
     'published' => '2026-10-04',
-    'updated' => '2026-12-25',
-    'readingMinutes' => 9,
-    'words' => 1492,
+    'updated' => '2027-01-01',
+    'readingMinutes' => 11,
+    'words' => 1745,
     'about' => 'Comparativa de asistentes de inteligencia artificial según el tipo de tarea',
     'related' => ['chatgpt-vs-gemini', 'claude-vs-chatgpt-para-trabajar', 'vale-la-pena-pagar-chatgpt-plus', 'herramientas-de-ia-gratis', 'como-usar-perplexity', 'como-usar-deepseek'],
     'toc' => [
         'respuesta-corta' => 'La respuesta corta',
         'tabla' => 'Comparativa de las principales IA',
+        'antes-de-elegir' => 'Cuatro cosas que conviene saber en 2027',
         'por-tarea' => 'La mejor IA para cada tarea',
         'mas-alla-del-chat' => 'Las mejores IA para imágenes, vídeo, voz y música',
         'ecosistema' => 'El factor que más pesa: dónde trabajas',
@@ -26,8 +27,8 @@ return [
         'errores' => 'Errores habituales al elegir',
     ],
     'faq' => [
-        '¿Cuáles son las mejores IA en 2026?' => 'Entre los asistentes generales, ChatGPT, Gemini y Claude, con Copilot para quien trabaja en Microsoft 365 y Perplexity para buscar con fuentes. Para tareas concretas hay herramientas especializadas: Midjourney para imágenes artísticas, Veo y Kling para vídeo, ElevenLabs para voz, Suno y Udio para música y Gamma para presentaciones.',
-        '¿Cuál es la mejor IA gratis?' => 'Para uso general, ChatGPT y Gemini tienen las versiones gratuitas más completas. Para buscar información con fuentes, Perplexity. Para textos largos y documentos, Claude. La diferencia real entre ellas en el plan gratuito está más en los límites de uso que en la calidad de las respuestas.',
+        '¿Cuáles son las mejores IA en 2027?' => 'Entre los asistentes generales, ChatGPT, Gemini y Claude, con Copilot para quien trabaja en Microsoft 365 y Perplexity para buscar con fuentes. Para tareas concretas hay herramientas especializadas: Midjourney para imágenes artísticas, Gemini Omni y Kling para vídeo, ElevenLabs para voz, Suno para música y Gamma para presentaciones.',
+        '¿Cuál es la mejor IA gratis?' => 'Para uso general, ChatGPT y Gemini. ChatGPT gratis no limita los chats de texto, pero sí los archivos, las imágenes y la voz, y puede mostrar anuncios. Gemini gratis incluye imágenes e informes de investigación (Deep Research), con límites de uso. Para buscar información con fuentes, Perplexity. Para textos largos y documentos, Claude, que tiene un límite cada cinco horas y otro semanal.',
         '¿Qué IA es mejor, ChatGPT o Gemini?' => 'Rinden de forma parecida en la mayoría de tareas. ChatGPT suele ser más versátil y tiene más extras (proyectos, GPTs, agentes); Gemini encaja mejor si trabajas en Gmail, Google Drive y Docs, porque accede a tus archivos sin copiar y pegar.',
         '¿Cuál es la mejor IA para programar?' => 'Los modelos de Anthropic (Claude) y de OpenAI son los más usados por desarrolladores, sobre todo a través de herramientas como Claude Code, Cursor o Codex, que trabajan directamente sobre el proyecto en lugar de en un chat.',
         '¿Cuál es la IA más inteligente ahora mismo?' => 'Las clasificaciones públicas cambian cada pocas semanas y los primeros puestos suelen estar separados por márgenes pequeños. Para el trabajo diario importa más que la herramienta encaje con tus tareas y tus archivos que estar en el número uno de un ranking.',
@@ -46,7 +47,7 @@ return [
 
 <h2 id="tabla">Comparativa de las principales IA</h2>
 
-<p>Situación en noviembre de 2026. Los precios son los del plan individual principal en España y cambian a menudo; compruébalos antes de pagar.</p>
+<p>Situación a 1 de enero de 2027. Los precios de ChatGPT, Gemini y Claude son los que muestran ese día sus páginas oficiales en España, al mes. Cambian a menudo, así que compruébalos antes de pagar.</p>
 
 <figure>
 <table>
@@ -54,17 +55,28 @@ return [
         <tr><th>IA</th><th>Mejor para</th><th>Plan gratuito</th><th>Plan de pago</th></tr>
     </thead>
     <tbody>
-        <tr><td><strong>ChatGPT</strong></td><td>Uso general, la más versátil y con más extras</td><td>Muy completo, con límites</td><td>Go, unos 8 €; Plus, unos 23 €</td></tr>
-        <tr><td><strong>Gemini</strong></td><td>Quien trabaja en Gmail, Drive y Docs; imágenes</td><td>Muy completo, con límites</td><td>Google AI Pro, unos 22 €</td></tr>
-        <tr><td><strong>Claude</strong></td><td>Escribir, documentos largos y programar</td><td>Correcto, con límites más estrictos</td><td>Claude Pro, unos 22 €</td></tr>
+        <tr><td><strong>ChatGPT</strong></td><td>Uso general, la más versátil y con más extras</td><td>Chat de texto sin límite; archivos, imágenes y voz, limitados. Puede mostrar anuncios</td><td>Go, 8 € (puede mostrar anuncios); Plus, 23 €</td></tr>
+        <tr><td><strong>Gemini</strong></td><td>Quien trabaja en Gmail, Drive y Docs; imágenes</td><td>Con límites de uso; incluye imágenes, Deep Research y 15 GB de espacio</td><td>AI Plus, 4,99 €; AI Pro, 21,99 €</td></tr>
+        <tr><td><strong>Claude</strong></td><td>Escribir, documentos largos y programar</td><td>Crea archivos, ejecuta código y busca en la web; límite cada 5 horas y semanal</td><td>Pro, 21,78 € (18,15 € con pago anual)</td></tr>
         <tr><td><strong>Copilot</strong></td><td>Word, Excel y Outlook en empresas con Microsoft 365</td><td>Sí, en la web y en Windows</td><td>Incluido en algunos planes de Microsoft 365</td></tr>
-        <tr><td><strong>Perplexity</strong></td><td>Buscar información con fuentes citadas</td><td>Sí, con búsquedas avanzadas limitadas</td><td>Perplexity Pro</td></tr>
+        <tr><td><strong>Perplexity</strong></td><td>Buscar información con fuentes citadas</td><td>Sí, con búsquedas avanzadas limitadas</td><td>Pro, desde 17 $ con pago anual</td></tr>
         <tr><td><strong>DeepSeek</strong></td><td>Uso gratuito intensivo, sin datos sensibles</td><td>Muy generoso</td><td>No tiene plan de pago para el chat</td></tr>
     </tbody>
 </table>
 </figure>
 
 <p>Cómo se reparten los precios y qué incluye cada plan está en <a href="/guias/vale-la-pena-pagar-chatgpt-plus">¿vale la pena pagar ChatGPT Plus?</a>.</p>
+
+<h2 id="antes-de-elegir">Cuatro cosas que conviene saber en 2027</h2>
+
+<p>Si elegiste tu IA hace medio año, puede que lo que recuerdas ya no sea así:</p>
+
+<ul>
+    <li><strong>ChatGPT gratis no limita los chats de texto, pero puede llevar anuncios.</strong> Los límites están en los archivos, las imágenes, la voz y la investigación. Los anuncios llegaron a España en agosto de 2026 y afectan a los planes Gratis y Go; Plus y Pro no los tienen.</li>
+    <li><strong>Claude gratis hace más que conversar.</strong> Crea archivos, ejecuta código, busca en la web y recuerda entre conversaciones. Lo que corta es el uso: hay un límite cada cinco horas y otro por semana.</li>
+    <li><strong>Gemini ya no usa Veo para los vídeos.</strong> En la aplicación lo ha sustituido <a href="https://gemini.google/es/overview/video-generation/" rel="noopener" target="_blank">Gemini Omni</a>, que también edita un vídeo hablándole. Hace falta un plan de pago.</li>
+    <li><strong>Las descargas de música tienen tope.</strong> Con Suno gratis son 7 canciones en total y solo para uso personal; su plan Pro permite 20 al mes. Udio las tiene desactivadas. Lo contamos en <a href="/guias/crear-musica-con-ia">crear música con IA</a>.</li>
+</ul>
 
 <h2 id="por-tarea">La mejor IA para cada tarea</h2>
 
@@ -75,14 +87,14 @@ return [
     <li><strong>Programar:</strong> Claude y los modelos de OpenAI, usados a través de herramientas que leen todo el proyecto. Lo explicamos en <a href="/guias/ia-para-programar">IA para programar</a>.</li>
     <li><strong>Crear y editar imágenes:</strong> Gemini (Nano Banana) y ChatGPT para editar por instrucciones; Midjourney si buscas un acabado artístico.</li>
     <li><strong>Hojas de cálculo y correo de oficina:</strong> Copilot si usas Microsoft 365; Gemini si usas Google Workspace.</li>
-    <li><strong>Uso gratuito sin límites estrictos:</strong> DeepSeek ofrece mucho sin pagar, con matices de privacidad que explicamos en <a href="/guias/como-usar-deepseek">cómo usar DeepSeek</a>.</li>
+    <li><strong>Uso gratuito intensivo:</strong> ChatGPT, si te basta con texto. DeepSeek también ofrece mucho sin pagar, con matices de privacidad que explicamos en <a href="/guias/como-usar-deepseek">cómo usar DeepSeek</a>.</li>
 </ul>
 
 <p>Si dudas entre las dos más populares, tienes la comparativa detallada de <a href="/guias/chatgpt-vs-gemini">ChatGPT vs Gemini</a>, y si tu duda es para el trabajo, la de <a href="/guias/claude-vs-chatgpt-para-trabajar">Claude vs ChatGPT</a>. Para buscar información, compara <a href="/guias/perplexity-vs-chatgpt">Perplexity vs ChatGPT</a>, y si usas Office, <a href="/guias/copilot-vs-chatgpt">Copilot vs ChatGPT</a>.</p>
 
 <h2 id="mas-alla-del-chat">Las mejores IA para imágenes, vídeo, voz y música</h2>
 
-<p>Los asistentes de la tabla hacen un poco de todo, pero para algunas tareas hay herramientas especializadas que dan mejor resultado. Estas son las más usadas en noviembre de 2026:</p>
+<p>Los asistentes de la tabla hacen un poco de todo, pero para algunas tareas hay herramientas especializadas que dan mejor resultado. Estas son las más conocidas a comienzos de 2027:</p>
 
 <figure>
 <table>
@@ -92,9 +104,9 @@ return [
     <tbody>
         <tr><td><strong>Crear imágenes</strong></td><td>Gemini (Nano Banana) y ChatGPT para crear y editar con instrucciones; Midjourney para un acabado artístico; Firefly si trabajas con Adobe</td><td><a href="/guias/crear-imagenes-con-ia">Crear imágenes con IA</a></td></tr>
         <tr><td><strong>Retocar fotos</strong></td><td>ChatGPT y Gemini con un buen prompt para mejorar, restaurar o borrar objetos; editores con IA para quitar el fondo</td><td><a href="/guias/editar-fotos-con-ia">Editar fotos con IA</a></td></tr>
-        <tr><td><strong>Vídeo</strong></td><td>Veo (dentro de Gemini) para tomas realistas; Kling y Runway para controlar la cámara; CapCut para montar</td><td><a href="/guias/crear-videos-con-ia">Crear vídeos con IA</a></td></tr>
+        <tr><td><strong>Vídeo</strong></td><td>Gemini Omni (dentro de Gemini, de pago) para crear y editar hablando; Kling y Runway para controlar la cámara; CapCut para montar</td><td><a href="/guias/crear-videos-con-ia">Crear vídeos con IA</a></td></tr>
         <tr><td><strong>Voz y locución</strong></td><td>ElevenLabs para voces naturales, doblaje y clonar tu propia voz</td><td><a href="/guias/convertir-texto-a-voz-con-ia">Convertir texto a voz</a></td></tr>
-        <tr><td><strong>Música</strong></td><td>Suno y Udio para canciones completas con voz</td><td><a href="/guias/crear-musica-con-ia">Crear música con IA</a></td></tr>
+        <tr><td><strong>Música</strong></td><td>Suno para canciones completas con voz; gratis, hasta 7 descargas en total</td><td><a href="/guias/crear-musica-con-ia">Crear música con IA</a></td></tr>
         <tr><td><strong>Presentaciones</strong></td><td>Copilot en PowerPoint o Gemini en Slides si usas plantillas de empresa; Gamma para un diseño rápido</td><td><a href="/guias/presentaciones-con-ia">Presentaciones con IA</a></td></tr>
         <tr><td><strong>Traducir</strong></td><td>DeepL o Google Traductor para documentos; ChatGPT, Claude o Gemini cuando importan el tono y el contexto</td><td><a href="/guias/traducir-con-ia">Traducir con IA</a></td></tr>
         <tr><td><strong>Pasar audio a texto</strong></td><td>Las transcripciones de los propios asistentes o Whisper si prefieres hacerlo en tu ordenador</td><td><a href="/guias/pasar-audio-a-texto-con-ia">Pasar audio a texto</a></td></tr>

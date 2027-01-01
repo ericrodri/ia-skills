@@ -8,9 +8,9 @@ return [
     'excerpt' => 'Tu equipo ya está usando IA, con política o sin ella. La diferencia entre tenerla y no tenerla es saber con qué datos y poder demostrarlo.',
     'category' => 'Método',
     'published' => '2026-08-31',
-    'updated' => '2026-08-31',
+    'updated' => '2027-01-01',
     'readingMinutes' => 14,
-    'words' => 2313,
+    'words' => 2353,
     'about' => 'Gobernanza de la inteligencia artificial',
     'related' => ['estafas-con-ia-deepfakes-y-suplantacion', 'errores-al-usar-ia-en-el-trabajo', 'ai-act-obligaciones-empresas', 'usar-ia-sin-filtrar-datos-de-clientes'],
     'toc' => [
@@ -64,8 +64,9 @@ return [
         <tr><th>Fecha</th><th>Qué aplica</th></tr>
     </thead>
     <tbody>
-        <tr><td>2 de febrero de 2025</td><td>Prácticas prohibidas y obligación de alfabetización en IA del personal que usa estos sistemas (artículo 4)</td></tr>
+        <tr><td>2 de febrero de 2025</td><td>Prácticas prohibidas y formación en IA del personal que usa estos sistemas (artículo 4). Desde el 27 de julio de 2026 se piden medidas para apoyarla, no garantizar un nivel</td></tr>
         <tr><td>2 de agosto de 2026</td><td>Obligaciones de transparencia del artículo 50: informar de la interacción con IA y etiquetar contenido sintético</td></tr>
+        <tr><td>2 de diciembre de 2026</td><td>Prohibición de generar imágenes íntimas de una persona sin su consentimiento y material de abuso sexual de menores (artículo 5)</td></tr>
         <tr><td>2 de diciembre de 2027</td><td>Obligaciones de los sistemas de alto riesgo del Anexo III, aplazadas desde 2026 por el paquete Ómnibus Digital (Reglamento UE 2026/1744, en vigor el 27 de julio de 2026)</td></tr>
         <tr><td>2 de agosto de 2028</td><td>Alto riesgo del Anexo I: IA integrada en productos ya regulados</td></tr>
     </tbody>
@@ -125,7 +126,7 @@ return [
 
 <h2 id="formacion">Paso 5: formación y registro</h2>
 
-<p>La obligación de alfabetización en IA no exige un máster: exige que quien usa estos sistemas entienda lo que hace, sus límites y sus riesgos, de forma proporcionada al puesto. Lo que el artículo 4 dice exactamente y lo que se te puede pedir como evidencia está desglosado en la <a href="/guias/ai-act-obligaciones-empresas">guía del AI Act para empresas</a>. En la práctica, y para poder demostrarlo:</p>
+<p>La obligación de formar en IA no exige un máster: pide medidas para que quien usa estos sistemas entienda lo que hace, sus límites y sus riesgos, de forma proporcionada al puesto. Lo que el artículo 4 dice exactamente y lo que se te puede pedir como evidencia está desglosado en la <a href="/guias/ai-act-obligaciones-empresas">guía del AI Act para empresas</a>. En la práctica, y para poder demostrarlo:</p>
 
 <ol>
     <li><strong>Una sesión de una hora</strong> por área, con ejemplos de su trabajo real y no diapositivas genéricas.</li>

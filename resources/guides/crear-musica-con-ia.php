@@ -1,29 +1,31 @@
 <?php
 
 return [
-    'title' => 'Crear música con IA: canciones, derechos y qué puedes publicar',
+    'title' => 'Crear música con IA: canciones, descargas y qué puedes publicar',
     'navTitle' => 'Crear música con IA',
-    'seoTitle' => 'Crear música con IA: herramientas y derechos',
-    'description' => 'Cómo crear canciones con IA (Suno, Udio y alternativas), cómo pedir el estilo y la letra, y qué puedes publicar o usar en un negocio según tu plan.',
+    'seoTitle' => 'Crear música con IA: Suno, Udio, descargas y derechos',
+    'description' => 'Cómo crear canciones con IA, cuántas puedes descargar con cada plan, cómo pedir el estilo y la letra, y qué puedes publicar o usar en un negocio.',
     'excerpt' => 'Hoy basta una frase para tener una canción con voz, letra y producción. Lo difícil ya no es generarla, sino saber si puedes subirla a Spotify o ponerla en un anuncio. Aquí va el proceso y las reglas.',
     'category' => 'Herramientas',
     'published' => '2026-10-02',
-    'updated' => '2026-10-02',
-    'readingMinutes' => 8,
-    'words' => 1308,
+    'updated' => '2027-01-01',
+    'readingMinutes' => 10,
+    'words' => 1585,
     'about' => 'Generación de música y canciones con inteligencia artificial y sus condiciones de uso comercial',
     'related' => ['crear-un-podcast-con-ia', 'imagenes-con-ia-derechos-y-uso-comercial', 'video-y-audio-con-ia-en-el-trabajo', 'ia-para-redes-sociales', 'crear-imagenes-con-ia', 'herramientas-de-ia-gratis'],
     'toc' => [
         'que-hay' => 'Qué se puede hacer hoy',
         'herramientas' => 'Las herramientas y en qué se diferencian',
+        'descargar' => 'Descargar la canción: qué deja cada plan',
         'pedir' => 'Cómo pedir una canción que no suene genérica',
         'letra' => 'La letra: escríbela tú',
         'derechos' => 'Derechos: lo que decide tu plan',
         'publicar' => 'Publicar en Spotify, YouTube o en un anuncio',
     ],
     'faq' => [
-        '¿Qué IA sirve para crear música?' => 'Las más usadas para canciones completas con voz son Suno y Udio: escribes una descripción del estilo y, si quieres, la letra, y devuelven una pista terminada en menos de un minuto. Para música instrumental de fondo hay generadores específicos, y algunos editores de vídeo ya incluyen el suyo. Para producir tú mismo, existen herramientas que separan pistas, masterizan o sugieren acordes.',
-        '¿Crear música con IA es gratis?' => 'La mayoría tiene un plan gratuito con unos créditos diarios o mensuales, suficiente para probar. La pega es que en los planes gratuitos lo habitual es que la canción solo pueda usarse sin fines comerciales. Si quieres monetizarla, necesitas un plan de pago y leer sus condiciones.',
+        '¿Qué IA sirve para crear música?' => 'Las más conocidas para canciones completas con voz son Suno y Udio: escribes una descripción del estilo y, si quieres, la letra, y devuelven una pista terminada. Si quieres guardar la canción, elige Suno: Udio tiene las descargas desactivadas. Para música instrumental de fondo hay generadores específicos, y algunos editores de vídeo ya incluyen el suyo. Para producir tú mismo, existen herramientas que separan pistas, masterizan o sugieren acordes.',
+        '¿Crear música con IA es gratis?' => 'Sí, para uso personal. Suno da 50 créditos al día sin pagar y deja descargar hasta 7 canciones en total, no al mes. Para usarlas en un negocio o descargar más necesitas un plan de pago, desde 9 € al mes (impuestos aparte) a 1 de enero de 2027.',
+        '¿Cómo descargo una canción de Suno?' => 'Desde tu biblioteca o desde el menú de la propia canción. Con el plan gratuito puedes descargar hasta 7 en total, solo para uso personal, y no se renuevan. El plan Pro incluye 20 al mes; el Premier, 60, y el Platinum, 120. Las que no gastas no se acumulan. Desconfía de las webs que prometen bajarlas sin pagar: no te dan derecho a usar la canción.',
         '¿Puedo subir a Spotify una canción hecha con IA?' => 'Las distribuidoras aceptan música generada con IA siempre que tengas derecho a explotarla comercialmente, lo que en la práctica exige haberla creado con un plan de pago. Muchas plataformas piden declarar el uso de IA y retiran contenido que imita la voz de artistas reales o que se sube en masa para captar reproducciones.',
         '¿De quién son los derechos de una canción hecha con IA?' => 'Hay dos capas. Por contrato, la herramienta te cede la titularidad si pagas, y se la queda si usas el plan gratuito. Por ley, en España y en la UE la propiedad intelectual protege creaciones humanas, así que lo generado sin aportación creativa tuya difícilmente tiene protección propia. La letra que escribas tú sí está protegida.',
         '¿Puedo pedir a la IA que imite a un cantante famoso?' => 'No conviene. Las herramientas suelen bloquear los nombres de artistas, y aunque consigas un parecido, usar la voz o el estilo reconocible de una persona real sin permiso puede vulnerar sus derechos de imagen y acabar en una retirada o una reclamación. Describe el género, la época y el tipo de voz en lugar del nombre.',
@@ -55,7 +57,29 @@ return [
     <li><strong>Si permiten editar</strong> un fragmento sin regenerar todo: cambiar una estrofa, alargar el final o sustituir la voz.</li>
 </ol>
 
+<p>Hoy la segunda es la que decide, porque las dos han recortado las descargas. Lo vemos en el apartado siguiente.</p>
+
 <p>Ambas han tenido pleitos con las grandes discográficas por cómo entrenaron sus modelos, y han empezado a cerrar acuerdos de licencia con ellas. Eso cambia sus condiciones cada pocos meses, así que lee los términos vigentes el día que vayas a publicar, no los que viste en un vídeo de hace un año.</p>
+
+<h2 id="descargar">Descargar la canción: qué deja cada plan</h2>
+
+<p>Hasta hace poco, lo normal era crear la canción y bajarte el archivo sin más. Ahora hay un tope. Esto es lo que mostraban las páginas oficiales de <a href="https://suno.com/pricing" rel="noopener" target="_blank">Suno</a> y <a href="https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership" rel="noopener" target="_blank">Udio</a> el 1 de enero de 2027, con los precios mensuales antes de impuestos:</p>
+
+<table>
+    <thead>
+        <tr><th>Plan</th><th>Precio al mes</th><th>Descargas</th><th>Uso comercial</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Suno gratis</td><td>0 €</td><td>Hasta 7 en total, no se renuevan</td><td>No</td></tr>
+        <tr><td>Suno Pro</td><td>9 €</td><td>20 al mes</td><td>Sí</td></tr>
+        <tr><td>Suno Premier</td><td>28 €</td><td>60 al mes</td><td>Sí</td></tr>
+        <tr><td>Udio (todos los planes)</td><td>Desde 0 $</td><td>Desactivadas</td><td>No puedes sacarla de la web</td></tr>
+    </tbody>
+</table>
+
+<p>El tope de las 7 descargas gratuitas está en la <a href="https://help.suno.com/en/articles/13926209" rel="noopener" target="_blank">ayuda de Suno</a>. Cada canción cuenta una sola vez, aunque la bajes en varios formatos.</p>
+
+<p>Para una canción de cumpleaños te basta el plan gratuito: escucha todas las versiones y descarga solo la buena, o comparte el enlace. Si es para un anuncio, un negocio o una plataforma de música, cuenta con un mes de pago y créala después de suscribirte.</p>
 
 <h2 id="pedir">Cómo pedir una canción que no suene genérica</h2>
 

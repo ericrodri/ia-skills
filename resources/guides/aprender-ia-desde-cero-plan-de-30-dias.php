@@ -8,9 +8,9 @@ return [
     'excerpt' => 'La mayoría de los cursos de IA enseñan lo que la IA es, y el problema de casi todo el mundo es otro: qué hacer con ella el lunes. Un plan de cuatro semanas, veinte minutos al día, construido sobre tus propias tareas en lugar de sobre ejercicios de juguete.',
     'category' => 'Método',
     'published' => '2026-09-17',
-    'updated' => '2026-09-17',
+    'updated' => '2027-01-01',
     'readingMinutes' => 11,
-    'words' => 1851,
+    'words' => 1874,
     'about' => 'Formación y alfabetización en inteligencia artificial para profesionales',
     'related' => ['cursos-de-inteligencia-artificial', 'que-es-la-inteligencia-artificial', 'como-usar-chatgpt', 'estudiar-con-ia', 'como-escribir-prompts-efectivos', 'que-tareas-de-tu-profesion-automatiza-la-ia', 'medir-si-la-ia-ahorra-tiempo'],
     'toc' => [
@@ -27,7 +27,7 @@ return [
         '¿Necesito saber programar para aprender a usar la IA?' => 'No, y es la confusión que más gente aparta. Programar sirve para construir sistemas con IA dentro; usar la IA en tu trabajo es otra disciplina, más cercana a saber delegar bien: explicar contexto, poner límites, dar un ejemplo y revisar el resultado. Un abogado o una responsable de compras sacan más partido que muchos programadores, porque el cuello de botella es el criterio sobre el oficio, no la sintaxis.',
         '¿Cuánto se tarda en aprender a usar la IA en el trabajo?' => 'Para llegar a algo útil, unas cuatro semanas de veinte minutos al día sobre tareas reales. Lo que se aprende en ese tiempo no es teoría: es reconocer qué tareas encajan, escribir instrucciones que no hay que repetir tres veces y saber cuándo el resultado no es fiable. Ese último punto es el que separa al que ahorra horas del que genera trabajo de revisión para otros.',
         '¿Merece la pena pagar un curso de IA?' => 'Para empezar, no. Hay formación gratuita de buena calidad —Elements of AI, los programas gratuitos de Google y las universidades públicas— que cubre de sobra los fundamentos. Un curso de pago tiene sentido más tarde y por razones concretas: certificación que te pide tu empresa, un ámbito muy específico, o acompañamiento con casos de tu sector. Pagar antes de haber usado la herramienta treinta días seguidos es casi siempre dinero adelantado.',
-        '¿Qué es la alfabetización en IA que exige el Reglamento europeo?' => 'El artículo 4 del AI Act obliga desde febrero de 2025 a que las organizaciones que usan sistemas de IA garanticen un nivel suficiente de formación en su plantilla, proporcionado al contexto y al riesgo. No hay umbral de tamaño: aplica igual a una multinacional que a una empresa de seis personas cuyo equipo use IA a diario. Tampoco exige un título concreto, sino medidas razonables y demostrables.',
+        '¿Qué es la alfabetización en IA que exige el Reglamento europeo?' => 'El artículo 4 del AI Act obliga desde febrero de 2025 a las organizaciones que usan IA a ocuparse de la formación de su plantilla. Desde el 27 de julio de 2026 lo que pide es adoptar medidas para apoyarla, según el contexto y lo que cada uno ya sabe, sin garantizar un nivel concreto. No hay umbral de tamaño: aplica igual a una multinacional que a una empresa de seis personas cuyo equipo use IA a diario. Tampoco exige un título concreto, sino medidas razonables y demostrables.',
         '¿Por dónde empiezo si no sé ni qué pedirle?' => 'Por la tarea que más te aburre de tu semana, no por la más importante. Las tareas aburridas son repetitivas, tienen un resultado que sabes reconocer de un vistazo y el coste de equivocarse es bajo: las tres condiciones ideales para aprender. La tarea importante llega en la semana tres, cuando ya sabes comprobar si lo que sale sirve.',
         '¿Qué herramienta uso para aprender?' => 'Una, de pago, durante un mes. Cualquiera de las tres grandes sirve para todo lo de este plan. Saltar entre herramientas al principio parece diligente y en realidad impide lo único que importa, que es acumular criterio sobre una. La comparación entre modelos es un ejercicio del mes dos, y para entonces la harás con tus propios casos en lugar de con opiniones ajenas.',
     ],
@@ -142,7 +142,7 @@ return [
 
 <h2 id="empresa">Si tienes que formar a un equipo</h2>
 
-<p>Además de por utilidad, hay un motivo legal. El <strong>artículo 4 del Reglamento europeo de IA</strong> obliga desde febrero de 2025 a garantizar un nivel suficiente de alfabetización en IA entre quienes usan estos sistemas en nombre de la organización. No fija umbral de tamaño ni exige un título concreto: pide medidas razonables, proporcionadas al riesgo, y que puedas demostrar que existen. El detalle está en <a href="/guias/ai-act-obligaciones-empresas">la guía del AI Act</a>.</p>
+<p>Además de por utilidad, hay un motivo legal. El <strong>artículo 4 del Reglamento europeo de IA</strong> obliga a las organizaciones a tomar medidas para formar a quienes usan estos sistemas en su nombre. Se aplica desde febrero de 2025 y se suavizó en julio de 2026: ya no hay que garantizar un nivel concreto. No fija umbral de tamaño ni exige un título, pero conviene poder demostrar qué has hecho. El detalle está en <a href="/guias/ai-act-obligaciones-empresas">la guía del AI Act</a>.</p>
 
 <p>Lo que funciona en equipos pequeños, por experiencia repetida:</p>
 

@@ -9,8 +9,8 @@ return [
     'category' => 'Práctica',
     'published' => '2026-10-26',
     'updated' => '2026-12-25',
-    'readingMinutes' => 7,
-    'words' => 1240,
+    'readingMinutes' => 8,
+    'words' => 1242,
     'about' => 'Animación de fotografías fijas con generadores de vídeo de inteligencia artificial',
     'related' => ['crear-videos-con-ia', 'restaurar-fotos-antiguas-con-ia', 'mejorar-calidad-de-una-foto-con-ia', 'estafas-con-ia-deepfakes-y-suplantacion', 'imagenes-con-ia-derechos-y-uso-comercial', 'herramientas-de-ia-gratis'],
     'toc' => [
@@ -23,7 +23,7 @@ return [
     ],
     'faq' => [
         '¿Se puede animar una foto con IA gratis?' => 'Sí, con límites. Varias herramientas dan créditos diarios o de bienvenida que alcanzan para unos pocos clips de cinco a diez segundos. Lo habitual en los planes gratuitos es una marca de agua, menos resolución y una cola de espera más larga.',
-        '¿Qué IA anima mejor las fotos antiguas?' => 'Para retratos familiares dan buen resultado los generadores de vídeo generales, como Veo dentro de Gemini o Kling, siempre que pidas un movimiento muy pequeño. Las aplicaciones de genealogía, como MyHeritage, tienen funciones pensadas solo para caras. Restaura antes la foto: una imagen nítida se anima mucho mejor.',
+        '¿Qué IA anima mejor las fotos antiguas?' => 'Para retratos familiares dan buen resultado los generadores de vídeo generales, como Gemini (con un plan de pago) o Kling, siempre que pidas un movimiento muy pequeño. Las aplicaciones de genealogía, como MyHeritage, tienen funciones pensadas solo para caras. Restaura antes la foto: una imagen nítida se anima mucho mejor.',
         '¿Puedo hacer que una persona de la foto hable?' => 'Sí, algunas herramientas sincronizan los labios con un audio o un texto. Es la parte que peor funciona y la más delicada: es fácil que parezca falso, y hacer hablar a alguien real sin su permiso es un uso que las plataformas y la ley tratan con dureza.',
         '¿Cuánto dura el vídeo que sale de una foto?' => 'Entre cinco y diez segundos en la mayoría de herramientas. Para algo más largo se generan varios clips y se unen en un editor, aunque cuanto más se alarga el movimiento más fácil es que la cara o las manos se deformen.',
         '¿Tengo que avisar de que el vídeo está hecho con IA?' => 'Si lo publicas y parece real, sí. En la Unión Europea el Reglamento de IA obliga a señalar los contenidos que aparentan ser auténticos sin serlo, y YouTube, TikTok o Instagram piden marcarlos. Para un recuerdo familiar que se queda en casa no hace falta.',

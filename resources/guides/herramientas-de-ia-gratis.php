@@ -3,14 +3,14 @@
 return [
     'title' => 'Herramientas de IA gratis para trabajar: qué ofrece cada una',
     'navTitle' => 'IA gratis para trabajar',
-    'seoTitle' => 'Herramientas de IA gratis para trabajar en 2026',
+    'seoTitle' => 'Herramientas de IA gratis para trabajar en 2027',
     'description' => 'Las herramientas de IA gratis que sirven para trabajar: asistentes, imágenes, transcripción y presentaciones, con sus límites y qué pagas con tus datos.',
     'excerpt' => 'Casi todo lo que hace la IA se puede probar sin pagar. Lo que cambia entre la versión gratuita y la de pago no es tanto lo que puede hacer como cuánto, con qué modelo y qué pasa con lo que le cuentas.',
     'category' => 'Herramientas',
     'published' => '2026-09-28',
-    'updated' => '2026-09-28',
-    'readingMinutes' => 7,
-    'words' => 1218,
+    'updated' => '2027-01-01',
+    'readingMinutes' => 8,
+    'words' => 1355,
     'about' => 'Herramientas gratuitas de inteligencia artificial para uso profesional',
     'related' => ['convertir-texto-a-voz-con-ia', 'como-usar-copilot', 'planificar-un-viaje-con-ia', 'cual-es-la-mejor-ia', 'vale-la-pena-pagar-chatgpt-plus', 'chatgpt-vs-gemini', 'como-usar-deepseek', 'como-usar-claude', 'como-usar-perplexity', 'como-usar-gemini', 'como-usar-chatgpt', 'crear-imagenes-con-ia', 'claude-vs-chatgpt-para-trabajar', 'usar-ia-sin-filtrar-datos-de-clientes', 'ia-local-privada-en-tu-ordenador', 'ia-para-autonomos-y-pymes'],
     'toc' => [
@@ -22,9 +22,9 @@ return [
     ],
     'faq' => [
         '¿Cuál es la mejor IA gratis?' => 'Para uso general, ChatGPT, Gemini y Claude tienen versiones gratuitas muy capaces y la diferencia entre ellas depende más de la tarea que de una clasificación general. Si solo vas a usar una, elige la que se integre con lo que ya usas: Gemini si trabajas con Google, Copilot si trabajas con Microsoft.',
-        '¿ChatGPT es gratis?' => 'Sí, tiene una versión gratuita con acceso a sus modelos, búsqueda web, generación de imágenes y análisis de archivos, con un número limitado de usos. Cuando llegas al límite pasa a un modelo más sencillo o te pide esperar. Las versiones de pago amplían los límites y dan acceso a los modelos más potentes.',
+        '¿ChatGPT es gratis?' => 'Sí. La versión gratuita no limita los chats de texto, salvo las medidas contra abusos, pero sí los archivos, las imágenes, la voz y la investigación a fondo. En España puede mostrar anuncios desde agosto de 2026. Las versiones de pago amplían los límites y dan acceso a los modelos de razonamiento avanzado; la primera sin anuncios es Plus, de 23 euros al mes.',
         '¿Es seguro usar IA gratis en el trabajo?' => 'Depende de lo que le cuentes. En las versiones gratuitas de consumo, las conversaciones pueden usarse para entrenar modelos salvo que lo desactives, y no tienes las garantías de una cuenta de empresa. No introduzcas datos personales de clientes, contratos ni información confidencial sin revisar la configuración y la política de tu empresa.',
-        '¿Hay alguna IA gratis sin límites?' => 'Las herramientas en la nube siempre tienen límites, porque cada respuesta les cuesta dinero. La alternativa sin límites de uso es ejecutar un modelo abierto en tu propio ordenador con programas como Ollama o LM Studio: es gratis e ilimitado, aunque los modelos son menos capaces y necesitas un equipo razonablemente potente.',
+        '¿Hay alguna IA gratis sin límites?' => 'Para chatear por escrito, ChatGPT: su plan gratuito no pone límite a los chats de texto, aunque sí a los archivos, las imágenes y la voz. La alternativa sin límites de ningún tipo es ejecutar un modelo abierto en tu propio ordenador con programas como Ollama o LM Studio: es gratis e ilimitado, aunque los modelos son menos capaces y necesitas un equipo razonablemente potente.',
         '¿Qué IA gratis sirve para hacer presentaciones?' => 'Gamma y Canva permiten crear presentaciones con IA en su plan gratuito, con límites de créditos. También puedes pedir a ChatGPT, Claude o Gemini el guion y la estructura de las diapositivas y montarlas tú, que suele dar mejor resultado en presentaciones importantes.',
     ],
     'ctaTitle' => 'Saca más partido a la versión gratuita',
@@ -36,7 +36,7 @@ return [
 
 <h2 id="asistentes">Asistentes de uso general</h2>
 
-<p>Son los que resuelven el 80 % de las tareas: redactar, resumir, analizar un documento, preparar una reunión o buscar información.</p>
+<p>Son los que resuelven casi todas las tareas: redactar, resumir, analizar un documento, preparar una reunión o buscar información. La tabla está revisada el 1 de enero de 2027.</p>
 
 <figure>
 <table>
@@ -44,9 +44,9 @@ return [
         <tr><th>Asistente</th><th>Qué incluye gratis</th><th>Destaca en</th></tr>
     </thead>
     <tbody>
-        <tr><td>ChatGPT</td><td>Chat, búsqueda web, imágenes, análisis de archivos, voz</td><td>Versatilidad, el más completo en gratuito</td></tr>
-        <tr><td><a href="/guias/como-usar-gemini">Gemini</a></td><td>Chat, búsqueda, imágenes, integración con Gmail y Drive</td><td>Si trabajas con Google Workspace</td></tr>
-        <tr><td>Claude</td><td>Chat, análisis de documentos largos, búsqueda web</td><td>Redacción cuidada, textos largos, razonamiento</td></tr>
+        <tr><td>ChatGPT</td><td>Chat de texto sin límite; búsqueda web, imágenes, archivos y voz con límites. Puede mostrar anuncios</td><td>Versatilidad y uso diario por escrito</td></tr>
+        <tr><td><a href="/guias/como-usar-gemini">Gemini</a></td><td>Chat, imágenes, voz, informes de investigación (Deep Research) y 15 GB de espacio, con límites de uso</td><td>Si trabajas con Google Workspace</td></tr>
+        <tr><td><a href="/guias/como-usar-claude">Claude</a></td><td>Chat, búsqueda web, creación de archivos, ejecución de código y memoria, con un límite cada 5 horas y otro semanal</td><td>Redacción cuidada, textos largos, razonamiento</td></tr>
         <tr><td><a href="/guias/como-usar-copilot">Microsoft Copilot</a></td><td>Chat, búsqueda con Bing, imágenes</td><td>Si trabajas con Windows y Edge</td></tr>
         <tr><td>Perplexity</td><td>Búsqueda con fuentes citadas</td><td>Investigar y comprobar datos</td></tr>
         <tr><td><a href="/guias/como-usar-deepseek">DeepSeek</a></td><td>Chat, modo de razonamiento, búsqueda web</td><td>Lógica y código; ojo con los datos que le das</td></tr>
@@ -64,6 +64,7 @@ return [
     <li><strong>Documentos y estudio:</strong> NotebookLM, ahora integrado en Gemini, responde solo a partir de los documentos que subes, lo que reduce las invenciones. Lo explica la guía de <a href="/guias/gemini-notebook-antes-notebooklm">Gemini Notebook</a>.</li>
     <li><strong>Transcripción de reuniones:</strong> los asistentes de reuniones como Otter o tl;dv tienen planes gratuitos con minutos limitados, y Teams y Meet incluyen transcripción en muchas licencias. Más en la guía de <a href="/guias/ia-para-reuniones-y-actas">reuniones y actas con IA</a>.</li>
     <li><strong>Voz:</strong> la lectura en voz alta de Edge y las voces del móvil son gratis, y servicios como ElevenLabs tienen un plan gratuito con caracteres limitados. Lo explicamos en <a href="/guias/convertir-texto-a-voz-con-ia">convertir texto a voz con IA</a>.</li>
+    <li><strong>Música:</strong> con el plan gratuito de Suno puedes crear canciones y descargar hasta 7 en total, solo para uso personal. Más en <a href="/guias/crear-musica-con-ia">crear música con IA</a>.</li>
     <li><strong>Casa y día a día:</strong> cualquier asistente gratuito prepara el <a href="/guias/menu-semanal-con-ia">menú semanal y la lista de la compra</a> o el itinerario de un viaje.</li>
     <li><strong>Presentaciones:</strong> Gamma y Canva generan diapositivas a partir de un texto con créditos gratuitos.</li>
     <li><strong>Automatización:</strong> n8n se puede instalar gratis en tu servidor, y Make y Zapier tienen planes gratuitos con pocas ejecuciones al mes.</li>
@@ -75,7 +76,7 @@ return [
 <p>Las versiones gratuitas no suelen quitar funciones enteras. Limitan tres cosas:</p>
 
 <ol>
-    <li><strong>Cantidad.</strong> Un número de mensajes, imágenes o archivos por día o por franja de horas. Cuando lo agotas, esperas o pasas a un modelo más sencillo.</li>
+    <li><strong>Cantidad.</strong> Un número de mensajes, imágenes o archivos por día o por franja de horas. Cuando lo agotas, esperas o pasas a un modelo más sencillo. La excepción es ChatGPT, que ya no limita los chats de texto.</li>
     <li><strong>Modelo.</strong> El modelo más potente, el que razona más despacio y mejor, suele estar reservado a los planes de pago o muy limitado en el gratuito.</li>
     <li><strong>Tamaño.</strong> Menos documentos por conversación, archivos más pequeños y conversaciones más cortas antes de que el asistente <a href="/guias/ventana-de-contexto-conversaciones-largas">pierda el hilo</a>.</li>
 </ol>
@@ -84,7 +85,7 @@ return [
 
 <h2 id="datos">El precio real: tus datos</h2>
 
-<p>Lo gratuito se paga de otra forma. En la mayoría de planes gratuitos y personales, las conversaciones pueden usarse para mejorar los modelos salvo que lo desactives en la configuración. Y no tienes los compromisos de privacidad de una cuenta de empresa.</p>
+<p>Lo gratuito se paga de otra forma. A veces, con publicidad: ChatGPT puede mostrar anuncios en sus planes Gratis y Go. Y casi siempre, con datos: en la mayoría de planes gratuitos y personales, las conversaciones pueden usarse para mejorar los modelos salvo que lo desactives en la configuración. Y no tienes los compromisos de privacidad de una cuenta de empresa.</p>
 
 <p>Tres reglas prácticas:</p>
 
@@ -98,7 +99,7 @@ return [
 
 <h2 id="cuando-pagar">Cuándo merece la pena pagar</h2>
 
-<p>Una suscripción individual cuesta en torno a 20 euros al mes. Merece la pena cuando se cumple alguna de estas condiciones:</p>
+<p>Una suscripción individual cuesta entre 22 y 23 euros al mes en ChatGPT, Gemini o Claude, y hay planes reducidos desde 5 euros (Google AI Plus) u 8 (ChatGPT Go). Merece la pena cuando se cumple alguna de estas condiciones:</p>
 
 <ul>
     <li>Llegas al límite de uso varias veces por semana.</li>

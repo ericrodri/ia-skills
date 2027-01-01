@@ -10,9 +10,9 @@ return [
     'excerpt' => 'Los dos cuestan lo mismo y responden a un nivel parecido. La diferencia está en lo que los rodea: tu correo, tus documentos y las herramientas que ya usas. Así se decide sin perder el tiempo.',
     'category' => 'Herramientas',
     'published' => '2026-10-02',
-    'updated' => '2026-12-09',
-    'readingMinutes' => 8,
-    'words' => 1398,
+    'updated' => '2027-01-01',
+    'readingMinutes' => 9,
+    'words' => 1429,
     'about' => 'Comparativa práctica entre los asistentes de inteligencia artificial ChatGPT y Gemini',
     'related' => ['cual-es-la-mejor-ia', 'vale-la-pena-pagar-chatgpt-plus', 'como-usar-chatgpt', 'como-usar-gemini', 'claude-vs-chatgpt-para-trabajar', 'herramientas-de-ia-gratis', 'microsoft-365-copilot-en-el-trabajo', 'como-usar-grok'],
     'toc' => [
@@ -83,9 +83,9 @@ return [
 
 <h2 id="gratis">Plan gratuito y precio</h2>
 
-<p>El plan gratuito de Gemini es de los más generosos del mercado, y para un uso personal ocasional puede bastar. El de ChatGPT también permite mucho, aunque con límites más ajustados en los modelos mejores y en las imágenes. La lista completa de opciones sin pagar está en <a href="/guias/herramientas-de-ia-gratis">herramientas de IA gratis</a>.</p>
+<p>El plan gratuito de Gemini es de los más generosos del mercado, y para un uso personal ocasional puede bastar. Incluye imágenes, informes de investigación y 15 GB de espacio. El de ChatGPT ya no limita los chats de texto, pero sí los archivos, las imágenes y la voz, y en España puede mostrar anuncios desde agosto de 2026. La lista completa de opciones sin pagar está en <a href="/guias/herramientas-de-ia-gratis">herramientas de IA gratis</a>.</p>
 
-<p>En pago, sus planes individuales cuestan casi lo mismo: unos 23 euros al mes ChatGPT Plus y unos 22 Google AI Pro, con opciones más baratas de unos 8 y 5 euros (comprueba los precios actuales antes de contratar). La diferencia es qué incluyen: el de Gemini va dentro de Google One y suma almacenamiento en la nube y Gemini en Gmail y Docs; el de ChatGPT da más uso de sus modelos, imágenes, agentes y proyectos. Si ya pagas almacenamiento de Google, Gemini puede salirte casi gratis.</p>
+<p>En pago, sus planes individuales cuestan casi lo mismo: 23 euros al mes ChatGPT Plus y 21,99 Google AI Pro, con opciones más baratas de 8 euros (ChatGPT Go, que también puede mostrar anuncios) y 4,99 (Google AI Plus). Son los precios en España el 1 de enero de 2027. La diferencia es qué incluyen: el de Gemini va dentro de Google One y suma almacenamiento en la nube y Gemini en Gmail y Docs; el de ChatGPT da más uso de sus modelos, imágenes, agentes y proyectos. Si ya pagas almacenamiento de Google, Gemini puede salirte casi gratis.</p>
 
 <h2 id="datos">Privacidad en el trabajo</h2>
 

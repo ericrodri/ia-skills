@@ -3189,7 +3189,7 @@
         ]
     },
     "prompt-para-animar-un-logo-con-ia-intro-de-pocos-segundos-para-videos-y-redes": {
-        "answer": "Sube tu logo en PNG sobre fondo liso a un generador de vídeo que parta de una imagen, como Veo en Gemini o Flow, Kling o Runway, y pide una animación de 4 a 8 segundos que acabe con el logo exacto y quieto. Si tiene texto, anima solo el símbolo y añade el nombre en un editor de vídeo.",
+        "answer": "Sube tu logo en PNG sobre fondo liso a un generador de vídeo que parta de una imagen, como Gemini, Flow, Kling o Runway, y pide una animación de 4 a 8 segundos que acabe con el logo exacto y quieto. Si tiene texto, anima solo el símbolo y añade el nombre en un editor de vídeo.",
         "steps": [
             "Prepara el logo en PNG grande, centrado y sobre un fondo de un solo color.",
             "Abre un generador de vídeo que acepte una imagen de partida y súbelo.",
@@ -3204,7 +3204,7 @@
             },
             {
                 "q": "¿Se puede animar un logo con Gemini?",
-                "a": "Gemini puede generar vídeo a partir de una imagen con Veo, según tu plan y tu país. También puedes usar Flow, de Google, u otros generadores como Kling o Runway."
+                "a": "Gemini puede generar vídeo a partir de una imagen con su modelo Omni, con un plan de pago de Google AI. También puedes usar Flow, de Google, u otros generadores como Kling o Runway."
             },
             {
                 "q": "¿Por qué la IA deforma las letras de mi logo?",

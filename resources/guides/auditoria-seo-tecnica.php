@@ -3,14 +3,14 @@
 return [
     'title' => 'Auditoría SEO técnica: el checklist que mueve la aguja',
     'navTitle' => 'Auditoría SEO técnica',
-    'seoTitle' => 'Auditoría SEO técnica: checklist 2026',
+    'seoTitle' => 'Auditoría SEO técnica: lista de comprobación',
     'description' => 'En qué orden mirar las cosas: indexación, renderizado de JavaScript, Core Web Vitals y datos estructurados. Con los umbrales reales y qué parte se delega.',
     'excerpt' => 'Casi todas las auditorías técnicas empiezan por donde no toca y acaban en un informe de doscientos avisos que nadie ejecuta. Este es el orden que sí importa, con los umbrales que se miden de verdad y la parte que conviene delegar.',
     'category' => 'Método',
     'published' => '2026-09-18',
     'updated' => '2026-09-18',
-    'readingMinutes' => 12,
-    'words' => 2056,
+    'readingMinutes' => 13,
+    'words' => 2085,
     'about' => 'Auditoría SEO técnica',
     'related' => ['herramientas-seo-gratis', 'robots-txt-y-bots-de-ia', 'paginas-que-google-no-indexa', 'diagnosticar-caida-de-trafico-seo', 'enlazado-interno-y-arquitectura-web', 'datos-estructurados-para-ia', 'medir-el-trafico-de-ia', 'aparecer-en-chatgpt-y-perplexity-geo', 'ai-overviews-caida-de-clics', 'escribir-contenido-seo-con-ia'],
     'toc' => [

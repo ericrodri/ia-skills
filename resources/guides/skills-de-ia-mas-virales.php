@@ -1,21 +1,21 @@
 <?php
 
 return [
-    'title' => 'Los skills de IA más virales de 2026 y cuáles merecen la pena',
+    'title' => 'Los skills de IA más virales y cuáles merecen la pena en 2027',
     'navTitle' => 'Skills más virales',
-    'seoTitle' => 'Los skills de IA más virales de 2026',
-    'description' => 'Superpowers, las reglas de Karpathy, los skills de documentos y las modas de imagen: qué hacen los skills más virales de 2026 y cuáles valen la pena.',
-    'excerpt' => 'Hay miles de skills en GitHub y la mayoría están abandonados. Estos son los que de verdad se han extendido este año, qué hace cada uno y la versión en español que puedes usar hoy.',
+    'seoTitle' => 'Los skills de IA más virales (enero de 2027)',
+    'description' => 'Superpowers, las reglas de Karpathy, los skills de documentos y las modas de imagen: qué hacen los skills más instalados en 2027 y cuáles valen la pena.',
+    'excerpt' => 'Hay miles de skills en GitHub y la mayoría están abandonados. Estos son los que de verdad se han extendido en el último año, qué hace cada uno y la versión en español que puedes usar hoy.',
     'category' => 'Herramientas',
     'published' => '2026-10-10',
-    'updated' => '2026-12-28',
-    'readingMinutes' => 14,
-    'words' => 2255,
+    'updated' => '2027-01-01',
+    'readingMinutes' => 15,
+    'words' => 2516,
     'about' => 'Claude Code',
     'related' => ['que-son-los-skills-de-claude-code', 'como-crear-un-skill-para-claude-code', 'plugins-y-mcp-en-claude-code'],
     'toc' => [
         'como-medimos' => 'Qué significa «viral» en un skill',
-        'mas-instalados' => 'Los más instalados a finales de 2026',
+        'mas-instalados' => 'Los más instalados en enero de 2027',
         'por-profesion' => 'Los plugins oficiales de Claude, por profesión',
         'desarrollo' => 'Programar: Superpowers y las reglas de Karpathy',
         'diseno' => 'Diseño: interfaces que no parezcan hechas por IA',
@@ -28,7 +28,7 @@ return [
         'elegir' => 'Cómo elegir sin llenarte de skills',
     ],
     'faq' => [
-        '¿Qué skill de Claude es el más popular?' => 'Depende de dónde lo mires. En el directorio skills.sh, el más instalado el 28 de diciembre de 2026 era Find Skills, de Vercel, que sirve para encontrar otros skills. En el directorio de Claude, ordenado por popularidad, los primeros son conectores como Google Drive o Gmail, y el primer paquete de skills es Superpowers, que obliga a la IA a trabajar en orden: pensar, planificar, probar, programar y revisar.',
+        '¿Qué skill de Claude es el más popular?' => 'Depende de dónde lo mires. En el directorio skills.sh, el más instalado el 1 de enero de 2027 era Find Skills, de Vercel, que sirve para encontrar otros skills. En el directorio de Claude, ordenado por popularidad, los primeros son conectores como Google Drive o Gmail, y el primer paquete de skills es Superpowers, que obliga a la IA a trabajar en orden: pensar, planificar, probar, programar y revisar.',
         '¿Las reglas de Karpathy las escribió Andrej Karpathy?' => 'No. Es un skill de la comunidad que resume en reglas los comentarios públicos de Karpathy sobre los errores típicos de la IA al programar: dar por buenos supuestos sin comprobarlos, tocar código que nadie pidió cambiar o hacer cambios más grandes de lo necesario. Se ha hecho popular por su nombre, pero lo útil es el contenido.',
         '¿Sirven estos skills fuera de Claude?' => 'El formato SKILL.md es un estándar abierto, así que la mayoría funcionan también en otros asistentes que lo admiten. Y aunque tu herramienta no cargue skills, el texto de las instrucciones se puede pegar como prompt. Cada ficha de ia-skills se puede descargar como SKILL.md o copiar como prompt.',
         '¿Es seguro instalar un skill que he encontrado en GitHub?' => 'Un skill es texto, pero ese texto puede pedirle al asistente que ejecute comandos con tus permisos. Léelo entero antes de instalarlo, igual que leerías un script antes de ejecutarlo, y desconfía de los que piden descargar cosas o enviar datos a direcciones externas sin explicar por qué. En diciembre de 2026 aparecieron unos 10.000 skills falsos que copiaban el nombre de otros conocidos: más abajo explicamos cómo distinguirlos.',
@@ -47,32 +47,32 @@ return [
 
 <p>Los hemos agrupado por el tipo de trabajo que resuelven, no por popularidad, porque lo que te interesa es cuál encaja con lo que haces.</p>
 
-<h2 id="mas-instalados">Los más instalados a finales de 2026</h2>
+<h2 id="mas-instalados">Los más instalados en enero de 2027</h2>
 
-<p>El directorio skills.sh, de Vercel, publica cuántas veces se ha instalado cada skill. Estas son las cifras que mostraba el 28 de diciembre de 2026. Es una selección: hemos puesto un skill por proyecto y hemos dejado fuera los que solo sirven para el producto de una empresa concreta, como Azure o Prisma.</p>
+<p>El directorio skills.sh, de Vercel, publica cuántas veces se ha instalado cada skill. Estas son las cifras que mostraba el 1 de enero de 2027. Es una selección: hemos puesto un skill por proyecto y hemos dejado fuera los que solo sirven para el producto de una empresa concreta, como Azure o Prisma.</p>
 
 <table>
     <thead>
         <tr><th>Skill y autor</th><th>Instalaciones</th><th>Para qué sirve</th></tr>
     </thead>
     <tbody>
-        <tr><td><a href="/skills/find-skills-encuentra-e-instala-la-skill-adecuada-sin-salir-de-claude-code">Find Skills</a><br>Vercel</td><td>4,9 M</td><td>Busca e instala otros skills</td></tr>
+        <tr><td><a href="/skills/find-skills-encuentra-e-instala-la-skill-adecuada-sin-salir-de-claude-code">Find Skills</a><br>Vercel</td><td>5,0 M</td><td>Busca e instala otros skills</td></tr>
         <tr><td><a href="/skills/agent-browser-claude-navega-rellena-formularios-y-hace-capturas-desde-la-terminal">Agent Browser</a><br>Vercel</td><td>2,3 M</td><td>Navega, rellena formularios y hace capturas</td></tr>
-        <tr><td><a href="/skills/hyperframes-de-heygen-crea-videos-en-mp4-desde-claude-code-con-html-y-animaciones">HyperFrames</a><br>HeyGen</td><td>2,0 M</td><td>Crea vídeos a partir de código</td></tr>
+        <tr><td><a href="/skills/hyperframes-de-heygen-crea-videos-en-mp4-desde-claude-code-con-html-y-animaciones">HyperFrames</a><br>HeyGen</td><td>2,1 M</td><td>Crea vídeos a partir de código</td></tr>
         <tr><td><a href="/skills/grill-me-claude-te-interroga-sobre-tu-plan-hasta-que-no-queden-dudas">Grill Me</a><br>Matt Pocock</td><td>1,8 M</td><td>Te hace preguntas hasta aclarar tu plan</td></tr>
         <tr><td><a href="/skills/frontend-design-la-skill-oficial-de-anthropic-para-interfaces-con-criterio-visual">Frontend Design</a><br>Anthropic</td><td>1,3 M</td><td>Diseña webs con criterio visual</td></tr>
         <tr><td><a href="/skills/remotion-skills-videos-programados-con-react-desde-claude-code">Remotion</a><br>Remotion</td><td>1,2 M</td><td>Vídeos programados con React</td></tr>
         <tr><td><a href="/skills/agent-skills-de-vercel-buenas-practicas-de-react-nextjs-y-diseno-web">Web Design Guidelines</a><br>Vercel</td><td>1,0 M</td><td>Revisa una web con buenas prácticas de diseño</td></tr>
-        <tr><td><a href="/skills/taste-skill-webs-con-direccion-de-arte-que-claude-revisa-en-un-navegador-real">Taste Skill</a><br>Leonxlnx</td><td>938.000</td><td>Webs con dirección de arte</td></tr>
-        <tr><td><a href="/skills/caveman-reduce-un-75-los-tokens-de-respuesta-en-claude-code">Caveman</a><br>Julius Brussee</td><td>698.000</td><td>Respuestas más cortas para gastar menos</td></tr>
-        <tr><td><a href="/skills/skills-de-emil-kowalski-animaciones-y-detalles-de-interfaz-con-buen-criterio">Emil Design Eng</a><br>Emil Kowalski</td><td>567.000</td><td>Animaciones y detalles de interfaz</td></tr>
-        <tr><td><a href="/skills/uiux-pro-max-sistema-de-diseno-completo-generado-a-partir-de-tu-brief">UI/UX Pro Max</a><br>Next Level Builder</td><td>538.000</td><td>Sistema de diseño a partir de tu encargo</td></tr>
-        <tr><td><a href="/skills/impeccable-pule-el-diseno-de-tu-web-y-quitale-el-aspecto-de-hecha-con-ia">Impeccable</a><br>Paul Bakaus</td><td>516.000</td><td>Critica y pule una web que ya existe</td></tr>
-        <tr><td><a href="/skills/superpowers-metodologia-completa-de-desarrollo-para-claude-code">Brainstorming (Superpowers)</a><br>Jesse Vincent</td><td>479.000</td><td>Piensa la idea antes de programar</td></tr>
-        <tr><td><a href="/skills/higgsfield-skills-fotos-de-producto-anuncios-y-miniaturas-desde-claude-code">Higgsfield Generate</a><br>Higgsfield</td><td>321.000</td><td>Imágenes y vídeos de producto</td></tr>
-        <tr><td><a href="/skills/marketing-skills-de-corey-haines-53-skills-de-cro-copy-seo-y-growth">Copywriting</a><br>Corey Haines</td><td>302.000</td><td>Textos que venden, en un paquete de marketing</td></tr>
-        <tr><td><a href="/skills/archify-diagramas-interactivos-de-un-proyecto-una-idea-o-un-proceso">Archify</a><br>tt-a1i</td><td>211.000</td><td>Diagramas interactivos</td></tr>
-        <tr><td><a href="/skills/ponytail-menos-codigo-y-menos-gasto-de-tokens-en-claude-code">Ponytail</a><br>Dietrich Gebert</td><td>185.000</td><td>Menos código y menos gasto</td></tr>
+        <tr><td><a href="/skills/taste-skill-webs-con-direccion-de-arte-que-claude-revisa-en-un-navegador-real">Taste Skill</a><br>Leonxlnx</td><td>947.000</td><td>Webs con dirección de arte</td></tr>
+        <tr><td><a href="/skills/caveman-reduce-un-75-los-tokens-de-respuesta-en-claude-code">Caveman</a><br>Julius Brussee</td><td>702.000</td><td>Respuestas más cortas para gastar menos</td></tr>
+        <tr><td><a href="/skills/skills-de-emil-kowalski-animaciones-y-detalles-de-interfaz-con-buen-criterio">Emil Design Eng</a><br>Emil Kowalski</td><td>575.000</td><td>Animaciones y detalles de interfaz</td></tr>
+        <tr><td><a href="/skills/uiux-pro-max-sistema-de-diseno-completo-generado-a-partir-de-tu-brief">UI/UX Pro Max</a><br>Next Level Builder</td><td>544.000</td><td>Sistema de diseño a partir de tu encargo</td></tr>
+        <tr><td><a href="/skills/impeccable-pule-el-diseno-de-tu-web-y-quitale-el-aspecto-de-hecha-con-ia">Impeccable</a><br>Paul Bakaus</td><td>523.000</td><td>Critica y pule una web que ya existe</td></tr>
+        <tr><td><a href="/skills/superpowers-metodologia-completa-de-desarrollo-para-claude-code">Brainstorming (Superpowers)</a><br>Jesse Vincent</td><td>482.000</td><td>Piensa la idea antes de programar</td></tr>
+        <tr><td><a href="/skills/higgsfield-skills-fotos-de-producto-anuncios-y-miniaturas-desde-claude-code">Higgsfield Generate</a><br>Higgsfield</td><td>329.000</td><td>Imágenes y vídeos de producto</td></tr>
+        <tr><td><a href="/skills/marketing-skills-de-corey-haines-53-skills-de-cro-copy-seo-y-growth">Copywriting</a><br>Corey Haines</td><td>306.000</td><td>Textos que venden, en un paquete de marketing</td></tr>
+        <tr><td><a href="/skills/archify-diagramas-interactivos-de-un-proyecto-una-idea-o-un-proceso">Archify</a><br>tt-a1i</td><td>213.000</td><td>Diagramas interactivos</td></tr>
+        <tr><td><a href="/skills/ponytail-menos-codigo-y-menos-gasto-de-tokens-en-claude-code">Ponytail</a><br>Dietrich Gebert</td><td>189.000</td><td>Menos código y menos gasto</td></tr>
     </tbody>
 </table>
 
@@ -134,7 +134,7 @@ return [
 
 <h2 id="video">Vídeo: cortar, recortar y reutilizar</h2>
 
-<p>La sorpresa del año ha sido el vídeo. Una serie de skills pequeños, cada uno con una sola tarea, se ha extendido entre creadores porque ahorran justo la parte más tediosa de la edición:</p>
+<p>La sorpresa de 2026 fue el vídeo. Una serie de skills pequeños, cada uno con una sola tarea, se ha extendido entre creadores porque ahorran justo la parte más tediosa de la edición:</p>
 
 <ul>
     <li><a href="/skills/guion-de-corte-eliminar-silencios-muletillas-y-repeticiones-de-una-transcripcion">Quitar silencios, muletillas y repeticiones</a> respetando las pausas que sí son intencionadas.</li>
@@ -161,11 +161,11 @@ return [
 
 <p>Si has buscado «prompts virales» seguramente te has encontrado otra cosa: estilos de imagen que se extienden por redes en pocos días. No son skills de GitHub sino modas, pero funcionan igual de bien convertidos en instrucciones reutilizables. En el catálogo los hemos montado así: Claude te hace las preguntas necesarias y te devuelve el prompt final, en inglés, listo para pegar en el generador de imágenes que uses.</p>
 
-<p>Los más compartidos este año: el <a href="/skills/mini-yo-en-un-diorama-tu-version-en-miniatura-dentro-de-un-mundo-a-escala">mini-yo dentro de un diorama</a>, el <a href="/skills/poster-de-viaje-en-doble-exposicion-con-ia-tu-silueta-llena-de-paisaje">póster de viaje en doble exposición</a>, el <a href="/skills/retrato-old-money-para-perfil-profesional-elegancia-discreta-generada-con-ia">retrato «old money»</a>, la <a href="/skills/tu-yo-de-la-infancia-y-tu-yo-actual-juntos-en-la-misma-foto-con-ia">foto con tu yo de la infancia</a> y los <a href="/skills/video-estilo-plastilina-y-stop-motion-para-un-anuncio-de-tu-producto">vídeos de plastilina</a>. Antes de publicar nada, repasa <a href="/guias/imagenes-con-ia-derechos-y-uso-comercial">qué derechos tienes sobre las imágenes generadas con IA</a>: imitar el estilo reconocible de un estudio o usar la foto de otra persona sin permiso sigue siendo un problema aunque lo haya hecho una máquina.</p>
+<p>Los más compartidos en 2026: el <a href="/skills/mini-yo-en-un-diorama-tu-version-en-miniatura-dentro-de-un-mundo-a-escala">mini-yo dentro de un diorama</a>, el <a href="/skills/poster-de-viaje-en-doble-exposicion-con-ia-tu-silueta-llena-de-paisaje">póster de viaje en doble exposición</a>, el <a href="/skills/retrato-old-money-para-perfil-profesional-elegancia-discreta-generada-con-ia">retrato «old money»</a>, la <a href="/skills/tu-yo-de-la-infancia-y-tu-yo-actual-juntos-en-la-misma-foto-con-ia">foto con tu yo de la infancia</a> y los <a href="/skills/video-estilo-plastilina-y-stop-motion-para-un-anuncio-de-tu-producto">vídeos de plastilina</a>. Antes de publicar nada, repasa <a href="/guias/imagenes-con-ia-derechos-y-uso-comercial">qué derechos tienes sobre las imágenes generadas con IA</a>: imitar el estilo reconocible de un estudio o usar la foto de otra persona sin permiso sigue siendo un problema aunque lo haya hecho una máquina.</p>
 
 <h2 id="falsos">Skills falsos: cómo comprobar uno antes de instalarlo</h2>
 
-<p>El 21 de diciembre de 2026, la empresa de seguridad <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" rel="noopener" target="_blank">JFrog</a> avisó de una campaña de skills falsos en skills.sh. Encontró unos 10.000, con los mismos nombres que otros conocidos y colocados en los primeros puestos. En Windows, robaban las contraseñas guardadas en el navegador, las sesiones abiertas y las carteras de criptomonedas. <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" rel="noopener" target="_blank">Vercel retiró</a> los primeros del directorio, y el 24 de diciembre JFrog ya no veía aparecer nuevos. Pero quitarlos de la lista no los borra de los ordenadores donde se instalaron.</p>
+<p>El 21 de diciembre de 2026, la empresa de seguridad <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" rel="noopener" target="_blank">JFrog</a> avisó de una campaña de skills falsos en skills.sh. Encontró unos 10.000, con los mismos nombres que otros conocidos y colocados en los primeros puestos. En Windows, robaban las contraseñas guardadas en el navegador, las sesiones abiertas y las carteras de criptomonedas. <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" rel="noopener" target="_blank">Vercel retiró</a> los primeros del directorio, y el 24 de diciembre JFrog ya no veía aparecer nuevos. Pero quitarlos de la lista no los borra de los ordenadores donde se instalaron. Y el 1 de enero, al buscar un skill conocido en ese directorio, seguían saliendo copias con el mismo nombre publicadas por otras cuentas. No significa que sean malas, pero obliga a mirar el autor.</p>
 
 <p>Antes de instalar cualquiera, cinco comprobaciones:</p>
 

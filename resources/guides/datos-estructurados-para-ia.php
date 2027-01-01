@@ -1,16 +1,16 @@
 <?php
 
 return [
-    'title' => 'Datos estructurados en 2026: qué marcar y qué no',
+    'title' => 'Datos estructurados: qué marcar y qué no',
     'navTitle' => 'Datos estructurados',
-    'seoTitle' => 'Datos estructurados: qué marcar en 2026',
+    'seoTitle' => 'Datos estructurados: qué marcar y qué no',
     'description' => 'Marcar con schema no compra citas en la IA: hay un estudio que lo midió. Qué tipos siguen mereciendo la pena, cómo generar el JSON-LD con IA y cómo validarlo.',
     'excerpt' => 'El marcado con Schema.org se vende hoy como la llave para que la IA te cite. Los datos dicen otra cosa. Aquí está lo que sí consigue, lo que no, y el orden en el que conviene implementarlo.',
     'category' => 'Método',
     'published' => '2026-09-19',
     'updated' => '2026-09-19',
     'readingMinutes' => 10,
-    'words' => 1667,
+    'words' => 1656,
     'about' => 'Datos estructurados Schema.org y búsqueda con IA',
     'related' => ['seo-para-tiendas-online', 'auditoria-seo-tecnica', 'aparecer-en-chatgpt-y-perplexity-geo', 'llms-txt-sirve-para-algo', 'seo-local-con-ia', 'ai-overviews-caida-de-clics'],
     'toc' => [

@@ -3,20 +3,20 @@
 return [
     'title' => 'AI Act: las obligaciones que ya afectan a tu empresa',
     'navTitle' => 'AI Act para empresas',
-    'seoTitle' => 'AI Act 2026: qué obliga a tu empresa y qué no',
+    'seoTitle' => 'AI Act 2027: qué obliga a tu empresa y qué no',
     'description' => 'El Reglamento Europeo de IA ya se sanciona. Qué obliga a cualquier empresa que use IA: formar al personal, avisar y marcar el contenido generado.',
     'excerpt' => 'No hace falta desarrollar IA para tener obligaciones: basta con usarla. Las tres que aplican a casi todo el mundo —formar al personal, avisar y marcar—, las que se han aplazado y un plan de 30 días para dejarlo cerrado.',
     'category' => 'Normativa',
     'published' => '2026-09-02',
-    'updated' => '2026-09-02',
-    'readingMinutes' => 15,
-    'words' => 2418,
+    'updated' => '2027-01-01',
+    'readingMinutes' => 16,
+    'words' => 2673,
     'about' => 'Reglamento Europeo de Inteligencia Artificial',
     'related' => ['politica-de-uso-de-ia-en-la-empresa', 'usar-ia-sin-filtrar-datos-de-clientes', 'automatizar-tareas-con-ia-en-el-trabajo'],
     'toc' => [
         'quien-obliga' => 'La confusión de base: esto no va solo de quien fabrica IA',
         'calendario' => 'Qué está en vigor y qué se ha aplazado',
-        'alfabetizacion' => 'Artículo 4: formar al personal no es opcional',
+        'alfabetizacion' => 'Artículo 4: la formación sigue siendo obligatoria, pero se pide menos',
         'que-cuenta' => 'Qué cuenta como alfabetización y qué no',
         'transparencia' => 'Artículo 50: avisar que es una IA y marcar lo que genera',
         'prohibiciones' => 'Las prácticas prohibidas que sí te pueden pillar',
@@ -25,11 +25,11 @@ return [
         'plan' => 'Plan de 30 días',
     ],
     'faq' => [
-        '¿El AI Act obliga a mi empresa si solo usamos ChatGPT?' => 'Sí, en la parte que importa. El Reglamento distingue entre proveedor (quien desarrolla o comercializa el sistema) y responsable del despliegue (quien lo usa en el ejercicio de su actividad), y una empresa que pone ChatGPT, Claude o Copilot a trabajar cae en la segunda categoría. Como responsable del despliegue no tienes que auditar el modelo ni documentar cómo se entrenó, pero sí garantizar la alfabetización en IA de tu personal (artículo 4) y cumplir las obligaciones de transparencia del artículo 50 cuando el sistema interactúa con personas o genera contenido publicable.',
-        '¿Desde cuándo es obligatoria la formación en IA?' => 'Desde el 2 de febrero de 2025. El artículo 4 fue una de las primeras piezas del Reglamento en aplicarse, junto con las prohibiciones del artículo 5, y no ha entrado en ninguno de los aplazamientos posteriores. Lo que cambió después es la capacidad real de exigirlo: el régimen sancionador del artículo 99 empezó a aplicarse el 2 de agosto de 2025 y la supervisión nacional está desplegada desde agosto de 2026. La obligación llevaba año y medio en vigor antes de que hubiera quien pudiera preguntar por ella.',
-        '¿Cuántas horas de formación exige el AI Act?' => 'Ninguna. El artículo 4 no fija horas, ni temario, ni exige un proveedor externo o un certificado. Habla de un «nivel suficiente de alfabetización en materia de IA» teniendo en cuenta los conocimientos técnicos, la experiencia y la formación de las personas afectadas, y el contexto en que se usan los sistemas. Eso es deliberado y tiene una consecuencia práctica: como no hay un mínimo que puedas cumplir por defecto, lo que se te va a pedir es evidencia de que has valorado el riesgo de tus usos concretos y has formado en consecuencia.',
+        '¿El AI Act obliga a mi empresa si solo usamos ChatGPT?' => 'Sí, en la parte que importa. El Reglamento distingue entre proveedor (quien desarrolla o comercializa el sistema) y responsable del despliegue (quien lo usa en el ejercicio de su actividad), y una empresa que pone ChatGPT, Claude o Copilot a trabajar cae en la segunda categoría. Como responsable del despliegue no tienes que auditar el modelo ni documentar cómo se entrenó, pero sí tomar medidas para formar en IA a tu personal (artículo 4) y cumplir las obligaciones de transparencia del artículo 50 cuando el sistema interactúa con personas o genera contenido publicable.',
+        '¿Desde cuándo es obligatoria la formación en IA?' => 'Desde el 2 de febrero de 2025. El artículo 4 fue una de las primeras piezas del Reglamento en aplicarse, junto con las prohibiciones del artículo 5, y no ha entrado en ninguno de los aplazamientos posteriores. Lo que sí cambió, el 27 de julio de 2026, es lo que pide: antes había que garantizar un nivel suficiente y ahora hay que adoptar medidas para apoyar esa formación. También cambió la capacidad real de exigirlo: el régimen sancionador del artículo 99 empezó a aplicarse el 2 de agosto de 2025 y la supervisión nacional está desplegada desde agosto de 2026. La obligación llevaba año y medio en vigor antes de que hubiera quien pudiera preguntar por ella.',
+        '¿Cuántas horas de formación exige el AI Act?' => 'Ninguna. El artículo 4 no fija horas, ni temario, ni exige un proveedor externo o un certificado. Y desde el 27 de julio de 2026 aclara que tampoco obliga a garantizar un nivel concreto de ninguna persona. Lo que pide es que adoptes medidas para apoyar la formación de tu personal, teniendo en cuenta sus conocimientos, su experiencia y para qué usa la IA. En la práctica, conviene poder enseñar qué has hecho: quién recibió qué formación, cuándo y sobre qué herramientas.',
         '¿Hay que avisar de que un texto lo ha escrito una IA?' => 'Depende de para qué sea. El artículo 50 obliga a marcar el contenido sintético en formato legible por máquina y a informar cuando se publica texto generado por IA con el fin de informar al público sobre asuntos de interés público, o cuando se difunden ultrafalsificaciones de imagen, audio o vídeo. Un correo interno o un borrador que un humano revisa y firma no entran ahí. Un artículo de tu blog corporativo sobre un tema de interés público, publicado sin revisión editorial humana, sí. Y ojo con la excepción: si una persona revisa el contenido y alguien asume la responsabilidad editorial, la obligación de informar decae.',
-        '¿Qué pasó con el aplazamiento de las obligaciones de alto riesgo?' => 'El paquete conocido como Digital Omnibus movió el calendario de los sistemas de alto riesgo: los del anexo III pasaron de agosto de 2026 a finales de 2027, y los del anexo I a 2028. Lo importante es lo que no movió: las prohibiciones del artículo 5, la alfabetización del artículo 4, las obligaciones de los modelos de uso general y la transparencia del artículo 50 siguen su calendario original. Si tu conclusión al leer la noticia del aplazamiento fue «tenemos un año más para todo», es la conclusión equivocada.',
+        '¿Qué pasó con el aplazamiento de las obligaciones de alto riesgo?' => 'El paquete conocido como Digital Omnibus movió el calendario de los sistemas de alto riesgo: los del anexo III pasaron de agosto de 2026 a finales de 2027, y los del anexo I a 2028. Lo importante es lo que no aplazó: las prohibiciones del artículo 5, la formación del artículo 4 (aunque con una redacción más suave), las obligaciones de los modelos de uso general y la transparencia del artículo 50. Además, añadió dos prohibiciones nuevas, que se aplican desde el 2 de diciembre de 2026. Si tu conclusión al leer la noticia del aplazamiento fue «tenemos un año más para todo», es la conclusión equivocada.',
         '¿Cuál es la multa por incumplir el artículo 50?' => 'Hasta 15 millones de euros o el 3 % del volumen de negocio mundial anual, la cifra que sea mayor. Para las prácticas prohibidas del artículo 5 la horquilla sube a 35 millones o el 7 %, y facilitar información incorrecta a las autoridades se queda en 7,5 millones o el 1 %. Para pymes y empresas emergentes se aplica la menor de las dos cifras en lugar de la mayor, y la autoridad debe ponderar gravedad, duración, cooperación y si el incumplimiento fue intencionado.',
     ],
     'ctaTitle' => 'La formación se sostiene mejor con material propio',
@@ -61,7 +61,7 @@ return [
 
 <h2 id="calendario">Qué está en vigor y qué se ha aplazado</h2>
 
-<p>El calendario se ha movido y las noticias sobre el movimiento han generado más confusión que el calendario original. El estado a septiembre de 2026:</p>
+<p>El calendario se ha movido y las noticias sobre el movimiento han generado más confusión que el calendario original. Los últimos cambios vienen del <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj/spa" rel="noopener" target="_blank">Reglamento (UE) 2026/1744</a>, en vigor desde el 27 de julio de 2026. El estado a 1 de enero de 2027:</p>
 
 <figure>
 <table>
@@ -69,32 +69,36 @@ return [
         <tr><th>Fecha</th><th>Qué aplica</th><th>Estado</th></tr>
     </thead>
     <tbody>
-        <tr><td>2 feb 2025</td><td>Prohibiciones (art. 5) y alfabetización en IA (art. 4)</td><td><strong>En vigor</strong></td></tr>
+        <tr><td>2 feb 2025</td><td>Prohibiciones (art. 5) y formación en IA del personal (art. 4)</td><td><strong>En vigor</strong>; el art. 4, suavizado en julio de 2026</td></tr>
         <tr><td>2 ago 2025</td><td>Modelos de uso general, gobernanza y régimen sancionador (art. 99)</td><td><strong>En vigor</strong></td></tr>
         <tr><td>2 ago 2026</td><td>Transparencia del art. 50 y aplicación general del Reglamento</td><td><strong>En vigor</strong></td></tr>
-        <tr><td>dic 2027</td><td>Sistemas de alto riesgo del anexo III</td><td>Aplazado</td></tr>
-        <tr><td>ago 2028</td><td>Sistemas de alto riesgo del anexo I (productos regulados)</td><td>Aplazado</td></tr>
+        <tr><td>2 dic 2026</td><td>Dos prohibiciones nuevas (art. 5): imágenes íntimas de una persona sin su consentimiento y material de abuso sexual de menores</td><td><strong>En vigor</strong></td></tr>
+        <tr><td>2 dic 2026</td><td>Fin del plazo para que los generadores que ya estaban en el mercado marquen lo que producen (art. 50.2)</td><td><strong>En vigor</strong>; obliga al proveedor</td></tr>
+        <tr><td>2 dic 2027</td><td>Sistemas de alto riesgo del anexo III</td><td>Aplazado</td></tr>
+        <tr><td>2 ago 2028</td><td>Sistemas de alto riesgo del anexo I (productos regulados)</td><td>Aplazado</td></tr>
     </tbody>
 </table>
 </figure>
 
 <p>El aplazamiento afecta a los sistemas de alto riesgo: los que deciden sobre acceso al empleo, a la educación, a servicios esenciales o al crédito. Si estás usando IA para cribar currículums, eso es alto riesgo del anexo III y tienes margen hasta finales de 2027 para el paquete completo de obligaciones.</p>
 
-<p>Lo que <strong>no</strong> se ha aplazado es todo lo demás. Las tres obligaciones transversales —artículo 4, artículo 5 y artículo 50— siguen exactamente donde estaban, y son las que afectan a la empresa que no hace nada de alto riesgo.</p>
+<p>Lo que <strong>no</strong> se ha aplazado es todo lo demás. Las tres obligaciones transversales —artículo 4, artículo 5 y artículo 50— se siguen aplicando, y son las que afectan a la empresa que no hace nada de alto riesgo.</p>
 
-<h2 id="alfabetizacion">Artículo 4: formar al personal no es opcional</h2>
+<h2 id="alfabetizacion">Artículo 4: la formación sigue siendo obligatoria, pero se pide menos</h2>
 
-<p>El artículo 4 es corto y por eso se lee mal. Obliga a proveedores y responsables del despliegue a adoptar medidas para garantizar que su personal —y cualquiera que opere los sistemas por su cuenta— tenga un <em>nivel suficiente de alfabetización en materia de IA</em>, teniendo en cuenta sus conocimientos previos y el contexto en que se van a usar los sistemas.</p>
+<p>El artículo 4 es corto y por eso se lee mal. Además, cambió el 27 de julio de 2026, y muchas guías y cursos siguen citando el texto antiguo. Antes obligaba a <em>garantizar</em> un nivel suficiente de conocimientos. Ahora pide a proveedores y responsables del despliegue que <strong>adopten medidas para apoyar la formación en IA</strong> de su personal y de quien maneje los sistemas en su nombre, según lo que ya saben y para qué los van a usar. Y aclara que eso no exige garantizar un nivel concreto de ninguna persona.</p>
+
+<p>Es menos exigente, pero no es voluntario: no hacer nada sigue sin cumplir la norma.</p>
 
 <p>Tres cosas que la gente da por hechas y no están en el texto:</p>
 
 <ul>
     <li><strong>No fija horas ni temario.</strong> No hay un mínimo de cuatro horas ni un programa oficial que puedas comprar y dar por cumplido.</li>
     <li><strong>No exige certificado ni proveedor externo.</strong> Puedes formar en casa. Lo que necesitas es poder demostrar que lo has hecho.</li>
-    <li><strong>No es un curso único.</strong> «Nivel suficiente» es un estado, no un evento. Quien entra nuevo en la empresa también tiene que llegar a ese nivel.</li>
+    <li><strong>No es un curso único.</strong> Las herramientas cambian y entra gente nueva, así que las medidas tienen que repetirse.</li>
 </ul>
 
-<p>La ausencia de mínimos es lo que desconcierta a todo el mundo, y es intencionada: el Reglamento está escrito para ser proporcional. La consecuencia práctica es que no puedes cumplir por defecto, pero tampoco hace falta desplegar un máster. Lo que se te va a pedir en una inspección es evidencia de que <strong>has valorado tus usos concretos y has formado en consecuencia</strong>: un registro de quién ha recibido qué, cuándo, y sobre qué sistemas.</p>
+<p>La ausencia de mínimos es lo que desconcierta a todo el mundo, y es intencionada: el Reglamento está escrito para ser proporcional. La consecuencia práctica es que no puedes cumplir por defecto, pero tampoco hace falta desplegar un máster. Lo que conviene poder enseñar en una inspección es que <strong>has valorado tus usos concretos y has formado en consecuencia</strong>: un registro de quién ha recibido qué, cuándo, y sobre qué sistemas.</p>
 
 <h2 id="que-cuenta">Qué cuenta como alfabetización y qué no</h2>
 
@@ -128,7 +132,7 @@ return [
 </table>
 </figure>
 
-<p>Dos matices que evitan la sobrerreacción. El primero: la obligación de revelar en el cuarto supuesto <strong>decae si una persona revisa el contenido y alguien asume la responsabilidad editorial</strong>. Un blog corporativo con borrador de IA y revisión humana firmada no necesita un aviso en cada entrada. El segundo: el marcado legible por máquina es una obligación del proveedor del sistema generador, no tuya. Lo tuyo es no quitarlo.</p>
+<p>Dos matices que evitan la sobrerreacción. El primero: la obligación de revelar en el cuarto supuesto <strong>decae si una persona revisa el contenido y alguien asume la responsabilidad editorial</strong>. Un blog corporativo con borrador de IA y revisión humana firmada no necesita un aviso en cada entrada. El segundo: el marcado legible por máquina es una obligación del proveedor del sistema generador, no tuya. Lo tuyo es no quitarlo. Los generadores que ya estaban en el mercado antes de agosto de 2026 tenían hasta el 2 de diciembre para empezar a marcar.</p>
 
 <p>Donde sí tienes trabajo directo es en el chatbot. Si tienes uno en la web, ábrelo ahora y comprueba si el primer mensaje deja claro que no es una persona. «Hola, soy Ana, ¿en qué te ayudo?» no lo deja claro. Y en las plantillas de correo automático que firma un nombre humano, tampoco.</p>
 
@@ -141,7 +145,9 @@ return [
     <li><strong>Categorización biométrica</strong> para deducir raza, opiniones políticas, afiliación sindical, creencias, vida sexual u orientación sexual.</li>
 </ul>
 
-<p>Estas dos no se han aplazado, están en vigor desde febrero de 2025 y son las que llevan la sanción más alta del Reglamento.</p>
+<p>Estas dos no se han aplazado y están en vigor desde febrero de 2025. El 2 de diciembre de 2026 se sumaron otras dos: generar o manipular imágenes, vídeos o audios realistas de las partes íntimas o de actividades sexuales de una persona identificable sin su consentimiento, y el material de abuso sexual de menores. A quien solo usa la IA le afectan si la utiliza con ese fin; a quien la fabrica, también si no pone barreras razonables para impedirlo.</p>
+
+<p>Todas las prácticas prohibidas llevan la sanción más alta del Reglamento.</p>
 
 <h2 id="sanciones">Cuánto cuesta no hacerlo</h2>
 

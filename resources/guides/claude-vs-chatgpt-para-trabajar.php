@@ -3,14 +3,14 @@
 return [
     'title' => 'Claude o ChatGPT para trabajar: cuál elegir según la tarea',
     'navTitle' => 'Claude vs ChatGPT',
-    'seoTitle' => 'Claude vs ChatGPT en 2026: cuál elegir para trabajar',
+    'seoTitle' => 'Claude vs ChatGPT en 2027: cuál elegir para trabajar',
     'description' => 'Claude o ChatGPT: cuál rinde mejor en textos largos, documentos, código, hojas de cálculo e imágenes, con una tabla por tarea y criterios para decidir.',
     'excerpt' => 'La pregunta correcta no es cuál es mejor, sino cuál es mejor para lo que tú haces. Comparativa por tarea real y qué señales usar para decidir.',
     'category' => 'Herramientas',
     'published' => '2026-08-23',
-    'updated' => '2026-11-01',
-    'readingMinutes' => 7,
-    'words' => 1254,
+    'updated' => '2027-01-01',
+    'readingMinutes' => 8,
+    'words' => 1349,
     'about' => 'Asistentes de IA',
     'related' => ['claude-max-vs-chatgpt-pro', 'chatgpt-vs-gemini', 'como-usar-claude', 'como-usar-chatgpt', 'herramientas-de-ia-gratis', 'prompts-de-ia-por-profesion', 'como-escribir-prompts-efectivos', 'claude-code-vs-cursor'],
     'toc' => [
@@ -23,14 +23,15 @@ return [
         'decidir' => 'Cómo decidir en tu caso',
     ],
     'faq' => [
+        '¿Cuánto cuestan Claude y ChatGPT?' => 'Según sus páginas oficiales en España el 1 de enero de 2027, Claude Pro cuesta 21,78 € al mes (18,15 € con pago anual) y ChatGPT Plus, 23 €. Los dos tienen plan gratuito: el de ChatGPT no limita los chats de texto, pero sí los archivos y las imágenes, y puede mostrar anuncios; el de Claude tiene un límite cada cinco horas y otro semanal.',
         '¿Merece la pena pagar las dos?' => 'Para la mayoría de perfiles, no. Merece la pena pagar una y usar la gratuita de la otra para las tareas puntuales en las que rinde mejor. Solo tiene sentido pagar ambas si tu trabajo tiene dos bloques grandes y distintos, por ejemplo mucha redacción y mucha generación de imágenes.',
-        '¿Los prompts de ia-skills funcionan en las dos herramientas?' => 'La mayoría sí: son instrucciones en lenguaje natural, no código propietario. Cada ficha indica la herramienta con la que se probó, y las que dependen de una función concreta (como los skills instalables de Claude Code) lo dicen explícitamente.',
+        '¿Los prompts de ia-skills funcionan en las dos herramientas?' => 'La mayoría sí: son instrucciones en lenguaje natural, no código propietario. Cada ficha indica para qué herramienta está pensada, y las que dependen de una función concreta (como los skills instalables de Claude Code) lo dicen explícitamente.',
         '¿Qué pasa con Gemini, Copilot o los modelos abiertos?' => 'Gemini es fuerte cuando tu trabajo vive dentro de Google Workspace, y Copilot cuando vive dentro de Microsoft 365: la integración con tus propios documentos pesa más que la diferencia de modelo. Los modelos abiertos tienen sentido cuando el requisito es que los datos no salgan de tu infraestructura.',
         '¿Puedo usar estas herramientas con información confidencial de clientes?' => 'Depende del plan y de lo que hayas firmado con tu cliente. Los planes de empresa suelen incluir compromisos de no entrenar con tus datos; los gratuitos, no siempre. Antes de pegar un contrato o datos personales, revisa las condiciones de tu plan y tu obligación de confidencialidad.',
         '¿Cada cuánto cambia esta comparación?' => 'Cada pocos meses cambian versiones y funciones, pero las diferencias de carácter que describe esta guía se han mantenido bastante estables. Aun así, si vas a tomar una decisión de compra para un equipo, prueba las dos con tres tareas tuyas antes de firmar.',
     ],
     'ctaTitle' => 'Prompts listos para tu herramienta',
-    'ctaBody' => 'Cada ficha del catálogo indica con qué herramienta se probó el prompt y cuánto tarda en dar resultado. Filtra por herramienta y quédate con lo que funciona en la que ya pagas.',
+    'ctaBody' => 'Cada ficha del catálogo indica para qué herramienta está pensada. Filtra por la tuya y empieza por las de tu profesión.',
     'body' => <<<'HTML'
 <p>Es la pregunta que más se repite en cualquier equipo que empieza a usar IA en serio, y casi siempre se responde mal: con capturas de benchmarks, con la última nota de prensa o con la opinión de alguien que solo ha probado una de las dos.</p>
 
@@ -58,7 +59,7 @@ return [
         <tr><td>Analizar un contrato o documento denso</td><td>Claude</td><td>Sigue mejor referencias cruzadas dentro de un documento largo</td></tr>
         <tr><td>Código y revisión técnica</td><td>Claude</td><td>Razona sobre decisiones de diseño, no solo completa el fragmento</td></tr>
         <tr><td>Generar imágenes</td><td>ChatGPT</td><td>Generación integrada en la propia conversación</td></tr>
-        <tr><td>Análisis de datos con gráficas</td><td>ChatGPT</td><td>Ejecuta código y devuelve la gráfica en el mismo hilo</td></tr>
+        <tr><td>Análisis de datos con gráficas</td><td>Empate</td><td>Los dos ejecutan código y devuelven la gráfica en el mismo chat, también en el plan gratuito, con límites</td></tr>
         <tr><td>Ideas rápidas, textos cortos</td><td>Empate</td><td>Cualquiera sirve; gana la que tengas abierta</td></tr>
         <tr><td>Buscar información reciente</td><td>Empate, con cautela</td><td>Ambas buscan en la web; verifica siempre las fuentes que citen</td></tr>
         <tr><td>Trabajo agéntico en tu propio repositorio</td><td>Claude Code</td><td>Trabaja sobre tus archivos con skills y permisos explícitos</td></tr>
@@ -84,9 +85,9 @@ return [
 
 <h2 id="datos">Datos, hojas de cálculo e imágenes</h2>
 
-<p>Aquí ChatGPT tiene ventaja práctica por integración: subes un CSV, pides el análisis y te devuelve la gráfica en el mismo hilo, con el código que la generó. Para un analista que trabaja en exploraciones rápidas, eso ahorra saltos entre herramientas.</p>
+<p>Con los datos ya no hay un ganador claro. En los dos subes un CSV, pides el análisis y recibes la gráfica en el mismo chat, y los dos crean archivos de Excel que puedes descargar. Elige por lo que tengas alrededor: dónde están tus hojas y qué complementos te deja instalar tu empresa.</p>
 
-<p>Con imágenes la ventaja es más clara todavía: la generación está dentro de la conversación, así que iterar sobre un concepto visual es inmediato. Si tu trabajo es <a href="/profesiones/diseno">diseño</a> o <a href="/profesiones/marketing">marketing</a> con producción de creatividades, cuenta.</p>
+<p>Con las imágenes sí hay diferencia, a favor de ChatGPT: la generación está dentro de la conversación, así que iterar sobre un concepto visual es inmediato. Si tu trabajo es <a href="/profesiones/diseno">diseño</a> o <a href="/profesiones/marketing">marketing</a> con producción de creatividades, cuenta.</p>
 
 <p>Un aviso que vale para las dos: cuando el resultado es un número que va a acabar en un informe, comprueba el cálculo. La herramienta puede razonar bien y equivocarse al sumar, y un error de importe en una presentación cuesta más que las dos horas que ahorraste.</p>
 

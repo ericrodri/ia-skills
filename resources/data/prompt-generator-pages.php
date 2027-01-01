@@ -157,7 +157,7 @@ HTML,
 </p>
 HTML,
         'faq' => [
-            '¿El generador hace el vídeo?' => 'No, escribe el texto que tienes que pegar en un generador de vídeo, como Veo (dentro de Gemini), Kling o Runway. El de «Guion de vídeo» sí se pega en un chat normal, como ChatGPT o Claude.',
+            '¿El generador hace el vídeo?' => 'No, escribe el texto que tienes que pegar en un generador de vídeo, como Gemini (con un plan de pago), Kling o Runway. El de «Guion de vídeo» sí se pega en un chat normal, como ChatGPT o Claude.',
             '¿Se puede usar Sora?' => 'Ya no. OpenAI cerró la web y la aplicación de Sora el 26 de abril de 2026. Los prompts de esta página sirven para otros generadores.',
             '¿Cuánto dura el vídeo que sale?' => 'Unos segundos por clip; el máximo depende de la herramienta y del plan. Para algo más largo se hacen varios planos y se unen.',
             '¿Puedo hacer el prompt a partir de un vídeo que me gusta?' => 'Sí, con una IA que admita vídeos o con una captura. Sube un fotograma, usa «Prompt desde una imagen» en el generador para imágenes y añade tú el movimiento de cámara.',
