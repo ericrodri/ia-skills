@@ -101,7 +101,7 @@ return [
     </li>
     <li><strong>Elige uno y hazlo para un cliente real</strong>, aunque sea a precio de prueba.</li>
     <li><strong>Apunta el tiempo y el resultado.</strong> Ese caso es tu mejor argumento de venta.</li>
-    <li><strong>Convierte lo que repites en instrucciones fijas</strong> para no empezar de cero cada vez. Así funcionan los <a href="/guias/gpts-proyectos-y-skills">GPTs, proyectos y skills</a>.</li>
+    <li><strong>Convierte lo que repites en instrucciones fijas</strong> para no empezar de cero cada vez. Así funcionan los <a href="/guias/gpts-proyectos-y-skills">proyectos y skills</a>.</li>
 </ol>
 
 <p>La IA no sustituye la parte de cualquier negocio que más cuesta: encontrar a alguien con un problema y convencerle de que tú lo resuelves. Lo que sí hace es que, una vez lo encuentras, puedas resolverlo más rápido y mejor que antes.</p>

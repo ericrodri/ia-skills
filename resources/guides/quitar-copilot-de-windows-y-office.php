@@ -12,7 +12,7 @@ return [
     'readingMinutes' => 8,
     'words' => 1379,
     'about' => 'Desinstalar y desactivar Microsoft Copilot en Windows 11 y en las aplicaciones de Microsoft 365',
-    'related' => ['como-usar-copilot', 'desactivar-gemini-en-el-movil', 'quitar-muse-de-whatsapp', 'copilot-vs-chatgpt', 'microsoft-365-copilot-en-el-trabajo', 'ia-local-privada-en-tu-ordenador'],
+    'related' => ['quitar-la-ia-de-google', 'como-usar-copilot', 'desactivar-gemini-en-el-movil', 'quitar-muse-de-whatsapp', 'copilot-vs-chatgpt', 'microsoft-365-copilot-en-el-trabajo', 'ia-local-privada-en-tu-ordenador'],
     'toc' => [
         'donde' => 'Dónde está Copilot y cómo se quita de cada sitio',
         'windows' => 'Quitar Copilot de Windows 11',

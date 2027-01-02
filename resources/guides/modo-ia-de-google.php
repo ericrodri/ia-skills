@@ -12,7 +12,7 @@ return [
     'readingMinutes' => 10,
     'words' => 1696,
     'about' => 'Modo IA de Google (AI Mode)',
-    'related' => ['ai-overviews-caida-de-clics', 'aparecer-en-chatgpt-y-perplexity-geo', 'medir-el-trafico-de-ia', 'google-search-console-guia', 'datos-estructurados-para-ia', 'eeat-experiencia-contenido-con-ia'],
+    'related' => ['quitar-la-ia-de-google', 'ai-overviews-caida-de-clics', 'aparecer-en-chatgpt-y-perplexity-geo', 'medir-el-trafico-de-ia', 'google-search-console-guia', 'datos-estructurados-para-ia', 'eeat-experiencia-contenido-con-ia'],
     'toc' => [
         'que-es' => 'Qué es el Modo IA',
         'como-usarlo' => 'Cómo usarlo',
@@ -48,7 +48,7 @@ return [
 
 <h2 id="como-usarlo">Cómo usarlo</h2>
 
-<p>No hay que activar nada ni pagar: es gratis y viene integrado en el buscador.</p>
+<p>No hay que activar nada ni pagar: es gratis y viene integrado en el buscador. Si lo que quieres es lo contrario, buscar sin que aparezca, los pasos están en <a href="/guias/quitar-la-ia-de-google">cómo quitar la IA de Google</a>.</p>
 
 <ul>
     <li><strong>En el ordenador:</strong> busca algo en google.com y pulsa la pestaña <strong>Modo IA</strong>, junto a Todo, Imágenes o Noticias.</li>

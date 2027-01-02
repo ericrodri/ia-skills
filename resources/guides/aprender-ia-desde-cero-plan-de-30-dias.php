@@ -93,7 +93,7 @@ return [
 <p>Todo el mundo pasa por la misma fase: escribir el mismo contexto cada mañana. Se arregla guardándolo.</p>
 
 <ul>
-    <li><strong>Día 1.</strong> Recupera tu mejor prompt de la semana pasada y guárdalo como proyecto, GPT o skill, según la herramienta que uses. <a href="/guias/gpts-proyectos-y-skills">La guía de GPTs, proyectos y skills</a> explica cuál te toca.</li>
+    <li><strong>Día 1.</strong> Recupera tu mejor prompt de la semana pasada y guárdalo como proyecto o skill, según la herramienta que uses. <a href="/guias/gpts-proyectos-y-skills">La guía de proyectos y skills</a> explica cuál te toca.</li>
     <li><strong>Día 2–3.</strong> Amplía a dos tareas más: una de escribir y una de analizar. Guardar dos más.</li>
     <li><strong>Día 4.</strong> Aprende a <a href="/guias/escribir-correos-con-ia">escribir correos sin que se note el molde</a>. Es la tarea con más volumen y donde más se nota el resultado sintético.</li>
     <li><strong>Día 5.</strong> Prueba a <a href="/guias/ia-para-reuniones-y-actas">sacar el acta de una reunión</a> con transcripción automática. Es el primer ahorro que suele notar el equipo entero.</li>

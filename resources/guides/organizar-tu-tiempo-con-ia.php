@@ -74,7 +74,7 @@ return [
 
 <blockquote>«Este era mi plan de la semana [PEGA EL PLAN]. Esto es lo que hice de verdad y lo que se quedó sin hacer [LISTA]. Analiza en qué me equivoqué al estimar, qué interrupciones se repiten y qué debería cambiar en el plan de la semana que viene.»</blockquote>
 
-<p>Si guardas el plan y la revisión en un proyecto o en un GPT con instrucciones fijas, el asistente recordará tus horarios y tus estimaciones de una semana a otra. En <a href="/guias/gpts-proyectos-y-skills">GPTs, proyectos y skills</a> tienes cómo montarlo. Y si quieres saber si todo esto te ahorra tiempo de verdad, mira <a href="/guias/medir-si-la-ia-ahorra-tiempo">cómo medir si la IA ahorra tiempo</a>.</p>
+<p>Si guardas el plan y la revisión en un proyecto con instrucciones fijas, el asistente recordará tus horarios y tus estimaciones de una semana a otra. En <a href="/guias/gpts-proyectos-y-skills">proyectos y skills</a> tienes cómo montarlo. Y si quieres saber si todo esto te ahorra tiempo de verdad, mira <a href="/guias/medir-si-la-ia-ahorra-tiempo">cómo medir si la IA ahorra tiempo</a>.</p>
 
 <h2 id="errores">Errores habituales</h2>
 

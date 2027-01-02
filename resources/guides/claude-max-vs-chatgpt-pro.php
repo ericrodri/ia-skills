@@ -16,7 +16,7 @@ return [
     'readingMinutes' => 8,
     'words' => 1334,
     'about' => 'Comparativa de los planes de pago Claude Max y ChatGPT Pro: precios, límites de uso y funciones',
-    'related' => ['vale-la-pena-pagar-chatgpt-plus', 'claude-vs-chatgpt-para-trabajar', 'empezar-con-claude-code', 'claude-code-vs-cursor', 'como-usar-claude', 'cual-es-la-mejor-ia'],
+    'related' => ['limites-de-chatgpt-claude-y-gemini', 'vale-la-pena-pagar-chatgpt-plus', 'claude-vs-chatgpt-para-trabajar', 'empezar-con-claude-code', 'claude-code-vs-cursor', 'como-usar-claude', 'cual-es-la-mejor-ia'],
     'toc' => [
         'precios' => 'Precios en España',
         'claude-max' => 'Qué da Claude Max',

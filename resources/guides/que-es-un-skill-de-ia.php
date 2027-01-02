@@ -7,7 +7,7 @@ return [
     // puesto 8 a 17-11-2026. Pregunta tal cual se busca.
     'seoTitle' => '¿Qué es una skill en IA? Diferencia con un prompt',
     'description' => 'Una skill de IA son instrucciones guardadas que el asistente aplica solo cuando reconoce la tarea. Qué es, diferencia con un prompt, ejemplos y cómo empezar.',
-    'excerpt' => 'Un prompt lo pegas tú cada vez. Un skill lo aplica el asistente por su cuenta cuando reconoce la tarea. Qué es exactamente, en qué se diferencia de un GPT, un agente o un servidor MCP, y cómo empezar.',
+    'excerpt' => 'Un prompt lo pegas tú cada vez. Un skill lo aplica el asistente por su cuenta cuando reconoce la tarea. Qué es exactamente, en qué se diferencia de un proyecto, un agente o un servidor MCP, y cómo empezar.',
     'category' => 'Fundamentos',
     'published' => '2026-10-24',
     'updated' => '2026-11-01',
@@ -20,7 +20,7 @@ return [
         'problema' => 'El problema que resuelve',
         'por-dentro' => 'Cómo es un skill por dentro',
         'skill-vs-prompt' => 'Diferencia entre skill y prompt',
-        'diferencias' => 'Skill, GPT, agente y MCP',
+        'diferencias' => 'Skill, proyecto, agente y MCP',
         'donde' => 'Dónde se pueden usar',
         'ejemplos' => 'Ejemplos por profesión',
         'empezar' => 'Cómo empezar hoy',
@@ -114,7 +114,7 @@ Máximo una página. Sin introducción ni conclusiones.</code></pre>
 
 <p>No compiten: casi todos los buenos skills empiezan siendo un prompt que se repetía demasiado. Si todavía no tienes ese prompt afinado, empieza por <a href="/guias/como-escribir-prompts-efectivos">cómo escribir prompts efectivos</a>.</p>
 
-<h2 id="diferencias">Skill, GPT, agente y MCP: en qué se diferencian</h2>
+<h2 id="diferencias">Skill, proyecto, agente y MCP: en qué se diferencian</h2>
 
 <p>Además del prompt, hay otros términos que se usan como sinónimos y no lo son. La forma más rápida de distinguirlos es preguntarse qué guarda cada uno y quién decide cuándo se usa.</p>
 
@@ -126,7 +126,7 @@ Máximo una página. Sin introducción ni conclusiones.</code></pre>
     <tbody>
         <tr><td><strong>Prompt</strong></td><td>Un texto que escribes en el chat</td><td>Tú, cada vez</td><td>Una petición puntual</td></tr>
         <tr><td><strong>Skill</strong></td><td>Un procedimiento escrito que el asistente guarda</td><td>El asistente, al reconocer la tarea</td><td>Hacer una tarea repetida siempre igual</td></tr>
-        <tr><td><strong>GPT o proyecto</strong></td><td>Un asistente configurado con instrucciones fijas</td><td>Tú, al abrirlo</td><td>Un contexto de trabajo estable</td></tr>
+        <tr><td><strong>Proyecto</strong></td><td>Un asistente configurado con instrucciones fijas</td><td>Tú, al abrirlo</td><td>Un contexto de trabajo estable</td></tr>
         <tr><td><strong>Agente</strong></td><td>Una IA que encadena pasos y ejecuta acciones</td><td>Tú, dándole un objetivo</td><td>Tareas de varios pasos</td></tr>
         <tr><td><strong>Servidor MCP</strong></td><td>Una conexión a datos o herramientas externas</td><td>El asistente, cuando necesita esos datos</td><td>Darle acceso a lo que no tiene</td></tr>
     </tbody>
@@ -135,7 +135,7 @@ Máximo una página. Sin introducción ni conclusiones.</code></pre>
 
 <p>La diferencia que más confunde es la de skill y MCP. Un skill le enseña al asistente <em>cómo</em> hacer algo; un servidor MCP le da <em>acceso</em> a algo: un calendario, una base de datos, un catálogo. Se combinan bien, porque un skill puede describir el procedimiento y apoyarse en un MCP para consultar los datos.</p>
 
-<p>Si dudas entre guardar un prompt como GPT, como proyecto o como skill, lo comparamos con detalle en <a href="/guias/gpts-proyectos-y-skills">GPTs, proyectos y skills</a>, y lo que separa a un agente de un chatbot está en <a href="/guias/que-es-un-agente-de-ia">qué es un agente de IA</a>.</p>
+<p>Si dudas entre guardar un prompt como proyecto o como skill, lo comparamos con detalle en <a href="/guias/gpts-proyectos-y-skills">proyectos y skills</a>, y lo que separa a un agente de un chatbot está en <a href="/guias/que-es-un-agente-de-ia">qué es un agente de IA</a>.</p>
 
 <h2 id="donde">Dónde se pueden usar</h2>
 

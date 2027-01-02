@@ -77,7 +77,7 @@ return [
 
 <p>En las cuentas personales, las habilidades sustituyen a los Gems, que Google retiró el 17 de diciembre de 2026. Si usas Gemini con una cuenta de empresa, el cambio está previsto para marzo de 2027; hasta entonces, las mismas instrucciones te sirven para un Gem. Para escribirlas sin empezar de cero, usa el <a href="/skills/prompt-para-crear-una-habilidad-en-gemini-antes-llamada-gem">prompt para crear una habilidad en Gemini</a>.</p>
 
-<p>Es la misma idea que los GPT de ChatGPT o los proyectos y skills de Claude; cuándo conviene cada opción está en <a href="/guias/gpts-proyectos-y-skills">GPTs, proyectos y skills</a>.</p>
+<p>Es la misma idea que los proyectos de ChatGPT o los proyectos y skills de Claude; cuándo conviene cada opción está en <a href="/guias/gpts-proyectos-y-skills">proyectos y skills</a>.</p>
 
 <h2 id="cuando">¿Gemini, ChatGPT o Claude?</h2>
 

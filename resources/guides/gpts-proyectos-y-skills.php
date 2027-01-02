@@ -1,20 +1,23 @@
 <?php
 
 return [
-    'title' => 'GPTs, proyectos y skills: dejar de reescribir el mismo prompt',
-    'navTitle' => 'GPTs, proyectos y skills',
-    'seoTitle' => 'GPT personalizado, proyecto o skill: cuál necesitas',
-    'description' => 'Cuatro formas de guardar un prompt para no repetirlo: instrucciones, proyecto, GPT y skill. Qué resuelve cada una y cuándo se queda corta.',
-    'excerpt' => 'Casi todo el mundo que usa IA a diario tiene el mismo problema: el prompt bueno existe, funcionó, y ahora está enterrado en una conversación de hace tres semanas. El arreglo no es escribir mejor, es guardar mejor.',
+    'title' => 'GPT personalizados retirados: cómo recuperar el tuyo y qué usar ahora',
+    'navTitle' => 'Qué usar en lugar de los GPT',
+    'seoTitle' => 'GPT personalizados retirados: qué usar en su lugar',
+    'description' => 'OpenAI retiró los GPT personalizados el 11 de diciembre de 2026. Cómo recuperar las instrucciones del tuyo y montarlo como proyecto, complemento o skill.',
+    'excerpt' => 'Tu GPT ha desaparecido de la barra lateral de ChatGPT y no lo has borrado tú. OpenAI los retiró en diciembre de 2026. Aquí tienes qué se puede recuperar y dónde montar lo mismo, para que no vuelvas a depender de un solo sitio.',
     'category' => 'Método',
     'published' => '2026-09-05',
-    'updated' => '2026-09-05',
-    'readingMinutes' => 14,
-    'words' => 2391,
-    'about' => 'Reutilización de instrucciones en asistentes de IA mediante GPTs, proyectos y skills',
-    'related' => ['que-es-un-skill-de-ia', 'que-son-los-skills-de-claude-code', 'como-escribir-prompts-efectivos', 'agent-skills-estandar-abierto'],
+    'updated' => '2027-01-02',
+    'readingMinutes' => 18,
+    'words' => 2915,
+    'about' => 'Retirada de los GPT personalizados de ChatGPT y alternativas: proyectos, complementos y skills',
+    'related' => ['que-es-un-skill-de-ia', 'pasar-de-chatgpt-a-claude-o-gemini', 'que-son-los-skills-de-claude-code', 'como-escribir-prompts-efectivos', 'agent-skills-estandar-abierto'],
     'toc' => [
-        'problema' => 'El prompt bueno siempre está en otra conversación',
+        'retirada' => 'Qué ha pasado con los GPT personalizados',
+        'recuperar' => 'Cómo recuperar las instrucciones del tuyo',
+        'sustituir' => 'Con qué sustituirlo',
+        'problema' => 'Si nunca tuviste uno: el prompt bueno siempre está en otra conversación',
         'cuatro-niveles' => 'Cuatro niveles de reutilización',
         'cual' => 'Cuál te toca: tres preguntas',
         'anatomia' => 'Qué contiene una instrucción reutilizable que aguanta',
@@ -24,21 +27,82 @@ return [
         'empezar' => 'Por dónde empezar esta semana',
     ],
     'faq' => [
-        '¿Qué diferencia hay entre un GPT y un proyecto de ChatGPT?' => 'Un GPT es un asistente empaquetado y compartible: tiene nombre, instrucciones fijas, ficheros de referencia y se puede publicar para que otros lo usen tal cual. Un proyecto es un espacio de trabajo: agrupa conversaciones sobre un mismo asunto, con instrucciones e historial propios, y está pensado para que tú vuelvas a él, no para distribuirlo. La regla corta: si el activo lo va a usar mucha gente sin tocarlo, GPT; si lo vas a usar tú durante semanas sobre un tema que evoluciona, proyecto.',
-        '¿Qué es un skill y en qué se diferencia de un GPT?' => 'Un skill es una carpeta con instrucciones en Markdown que el asistente carga solo cuando la tarea lo requiere, y que puede llevar dentro ficheros y scripts. La diferencia práctica está en tres cosas: se activa por contexto en lugar de elegirlo tú en un menú, vive en un repositorio y por tanto se versiona y se revisa como código, y no está atado a un único proveedor desde que el formato es abierto. Un GPT es una entrada en un catálogo; un skill es un artefacto que se despliega.',
-        '¿Cómo hago que la IA recuerde las instrucciones de mi empresa?' => 'Sacándolas de la conversación y poniéndolas donde se apliquen solas. Las instrucciones personalizadas de la cuenta valen para preferencias tuyas de siempre; las de un proyecto, para un contexto concreto; un GPT o un skill, para algo que otros van a usar. Lo que no funciona es pegar el mismo bloque al principio de cada chat: se degrada, cada persona guarda su versión y nadie sabe cuál es la buena. Ese es el síntoma que indica que toca subir un nivel.',
-        '¿Cuántos ficheros debo subir a un GPT o un proyecto?' => 'Menos de los que apetece. El error habitual es cargar veinte documentos «por si acaso»: la recuperación empeora porque hay más material parecido entre sí, y las respuestas empiezan a mezclar versiones antiguas con vigentes. Tres a cinco documentos limpios, vigentes y sin duplicados dan mejor resultado que veinte con tres generaciones del mismo manual. Si un fichero no lo abriría un compañero nuevo en su primera semana, probablemente tampoco debería estar ahí.',
-        '¿Merece la pena crear un GPT personalizado o basta con un prompt guardado?' => 'Depende de cuántas veces al mes se ejecute y de cuánta gente lo use. Para algo que haces tú dos veces al mes, un prompt en una nota es suficiente y montar un activo es sobreingeniería. A partir de una vez por semana, o en cuanto lo usa una segunda persona, el prompt guardado empieza a costar más de lo que ahorra: se copia mal, se edita a mano y nadie sabe qué versión es la buena. Ese cruce es el momento de empaquetarlo.',
-        '¿Se pueden versionar y revisar estos activos como código?' => 'Los skills sí, y esa es su ventaja principal: al ser ficheros de texto en un repositorio, pasan por pull request, tienen historial y se puede saber quién cambió qué y por qué. Los GPTs y los proyectos se editan en una interfaz web sin historial visible ni revisión previa, así que la disciplina hay que ponerla fuera: mantener el texto de las instrucciones en un fichero versionado y tratar la interfaz como el sitio donde se publica, no donde se escribe.',
+        '¿Dónde están mis GPT? No me salen en ChatGPT' => 'OpenAI retiró los GPT personalizados el 11 de diciembre de 2026 en casi todas las cuentas, gratuitas y de pago. Han desaparecido de la barra lateral y, si abres el enlace de uno, lo normal es que salga «No encontrado». Los chats que tuviste con él se pueden seguir leyendo, pero no admiten mensajes nuevos.',
+        '¿Puedo recuperar un GPT que había creado?' => 'El GPT no, pero quizá sí lo que llevaba dentro. Pide la exportación de tus datos de ChatGPT y busca en ella las instrucciones y los archivos. OpenAI avisa de que no garantiza que estén. Si no aparecen, puedes reconstruir las instrucciones a partir de los chats antiguos, que sí se conservan.',
+        '¿Cómo hago que la IA recuerde las instrucciones de mi empresa?' => 'Sacándolas de la conversación y poniéndolas donde se apliquen solas. Las instrucciones personalizadas de la cuenta valen para preferencias tuyas de siempre; las de un proyecto, para un contexto concreto; un skill, para algo que otros van a usar. Lo que no funciona es pegar el mismo bloque al principio de cada chat: se degrada, cada persona guarda su versión y nadie sabe cuál es la buena. Ese es el síntoma que indica que toca subir un nivel.',
+        '¿Cuántos ficheros debo subir a un proyecto?' => 'Menos de los que apetece. El error habitual es cargar veinte documentos «por si acaso»: la recuperación empeora porque hay más material parecido entre sí, y las respuestas empiezan a mezclar versiones antiguas con vigentes. Tres a cinco documentos limpios, vigentes y sin duplicados dan mejor resultado que veinte con tres generaciones del mismo manual. Si un fichero no lo abriría un compañero nuevo en su primera semana, probablemente tampoco debería estar ahí.',
+        '¿Se puede crear todavía un GPT personalizado?' => 'No. OpenAI ya no permite crear ni publicar GPT nuevos en las cuentas personales, tampoco pagando. Para uso propio, lo más parecido es un proyecto, que está en todos los planes. Para repartirlo a otras personas, un complemento, que se puede crear a partir del plan Go, o un skill.',
+        '¿Se pueden versionar y revisar estos activos como código?' => 'Los skills sí, y esa es su ventaja principal: al ser ficheros de texto en un repositorio, pasan por pull request, tienen historial y se puede saber quién cambió qué y por qué. Los proyectos se editan en una interfaz web sin historial visible ni revisión previa, así que la disciplina hay que ponerla fuera: mantener el texto de las instrucciones en un fichero versionado y tratar la interfaz como el sitio donde se publica, no donde se escribe.',
     ],
     'ctaTitle' => 'Mil prompts ya empaquetados por profesión',
     'ctaBody' => 'El catálogo es exactamente esto aplicado a escala: instrucciones ya escritas, listas para pegar en un proyecto o convertir en skill. Empieza por <a href="/profesiones/marketing">Marketing</a>, <a href="/profesiones/desarrollo">Desarrollo</a> o <a href="/profesiones/rrhh">RRHH</a>.',
     'body' => <<<'HTML'
-<p>Hace tres semanas escribiste el prompt que por fin devolvía el informe con el formato correcto. Lo recuerdas: llevaba el contexto de la empresa, dos ejemplos y la instrucción rara que arreglaba el tono. Hoy lo necesitas otra vez y no aparece. Está en alguna conversación de un jueves, entre otras cuarenta.</p>
+<p>Abres ChatGPT, buscas tu GPT en la barra lateral y no está. No lo has borrado tú. OpenAI retiró los GPT personalizados, y con ellos se fueron las instrucciones que tanto te costó afinar. Aquí tienes qué se puede recuperar, dónde montar lo mismo y cómo guardarlo para que la próxima vez no dependa de una sola empresa.</p>
 
-<p>Así que lo reescribes de memoria. Sale peor. Y el mes que viene volverás a reescribirlo, un poco peor todavía.</p>
+<h2 id="retirada">Qué ha pasado con los GPT personalizados</h2>
 
-<h2 id="problema">El prompt bueno siempre está en otra conversación</h2>
+<p>Dejaron de funcionar el <strong>11 de diciembre de 2026</strong> en casi todas las cuentas, gratuitas y de pago. Según la ayuda de OpenAI:</p>
+
+<ul>
+    <li>Ya no salen en la barra lateral. Si su creador no los convirtió a tiempo, el enlace da «No encontrado».</li>
+    <li>Los chats que tuviste con ellos siguen ahí y se pueden leer, pero no admiten mensajes nuevos.</li>
+    <li>En las cuentas personales no se pueden crear GPT nuevos, tampoco pagando.</li>
+    <li>El botón para convertir un GPT en complemento dejó de estar disponible ese mismo día, salvo para empresas con un aplazamiento. Quien administre ChatGPT en una cuenta Enterprise aún puede hacerlo hasta el 28 de febrero de 2027.</li>
+</ul>
+
+<h2 id="recuperar">Cómo recuperar las instrucciones del tuyo</h2>
+
+<p>Por este orden:</p>
+
+<ol>
+    <li><strong>Busca tu copia.</strong> Mucha gente escribió las instrucciones en un documento antes de pegarlas.</li>
+    <li><strong>Pide la exportación de tus datos</strong> en la configuración de ChatGPT y busca dentro las instrucciones y los archivos. OpenAI avisa de que no garantiza que estén. El proceso, paso a paso, está en <a href="/guias/pasar-de-chatgpt-a-claude-o-gemini">cómo pasar de ChatGPT a Claude o Gemini</a>, y te sirve igual aunque te quedes en ChatGPT.</li>
+    <li><strong>Reconstrúyelas con tus chats antiguos.</strong> Abre dos o tres conversaciones en las que tu GPT respondiera bien y usa este prompt:</li>
+</ol>
+
+<pre><code>Tenía un asistente personalizado que ya no existe y quiero reconstruir sus instrucciones.
+
+Servía para: [qué hacía].
+Lo usaba: [yo solo / mi equipo / mis clientes].
+Reglas que recuerdo: [las que te vengan a la cabeza, aunque sean pocas].
+
+Te pego tres ejemplos de lo que yo le pedía y lo que respondía:
+[ejemplo 1]
+[ejemplo 2]
+[ejemplo 3]
+
+Escribe unas instrucciones que produzcan respuestas como esas. Incluye: cuándo usarlas y cuándo no, los datos que necesita antes de empezar, el formato exacto de la respuesta, el tono, qué hacer si falta un dato y qué no debe hacer nunca.
+
+Después, en una lista aparte, dime qué reglas has deducido de los ejemplos y no te he dicho yo, para que las confirme.</code></pre>
+
+<p>Si el GPT era de otra persona, no puedes recuperarlo: pregunta a quien lo hizo si ha publicado un sustituto.</p>
+
+<h2 id="sustituir">Con qué sustituirlo</h2>
+
+<figure>
+<table>
+    <thead>
+        <tr><th>Para qué usabas el GPT</th><th>Qué te conviene ahora</th><th>Dónde está</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Para ti, siempre con las mismas instrucciones y archivos</td><td><strong>Proyecto</strong></td><td>ChatGPT (todos los planes) y Claude (gratis, hasta cinco)</td></tr>
+        <tr><td>Para que lo usen otras personas en ChatGPT</td><td><strong>Complemento</strong></td><td>Se usan en todos los planes; para crear uno hace falta Go o superior</td></tr>
+        <tr><td>Para una tarea que quieres tener en varias IA</td><td><strong>Skill</strong></td><td>Claude, y ChatGPT en las cuentas que tengan la pestaña Habilidades</td></tr>
+        <tr><td>Para algo sencillo en Gemini</td><td><strong>Habilidad</strong>, antes llamada Gem</td><td>La aplicación de <a href="/guias/como-usar-gemini">Gemini</a></td></tr>
+        <tr><td>Para conectarlo con otro programa</td><td>Una aplicación o un <a href="/guias/plugins-y-mcp-en-claude-code">servidor MCP</a></td><td>Las acciones de los GPT no se traspasan: hay que volver a montarlas</td></tr>
+    </tbody>
+</table>
+</figure>
+
+<p>Para la mayoría, la respuesta es un <strong>proyecto</strong>, y se tarda cinco minutos: en ChatGPT, pulsa <strong>Nuevo proyecto</strong> en la barra lateral, pega las instrucciones en la configuración del proyecto, sube los archivos y abre un chat dentro. Los chats que tenías con el GPT no se pueden mover ahí, así que copia lo que quieras conservar.</p>
+
+<p>Con los skills de ChatGPT hay una contradicción que conviene saber: la página de precios los marca en todos los planes, y la ayuda solo habla de los de empresa y educación. Míralo en tu cuenta, en Complementos, pestaña <strong>Habilidades</strong>. Si no te sale, usa un proyecto.</p>
+
+<p>Y una lección barata: guarda las instrucciones en un documento tuyo. Lo que solo vive dentro de una aplicación desaparece con ella.</p>
+
+<h2 id="problema">Si nunca tuviste uno: el prompt bueno siempre está en otra conversación</h2>
+
+<p>Hace tres semanas escribiste el prompt que por fin devolvía el informe con el formato correcto. Hoy lo necesitas otra vez y no aparece. Está en alguna conversación de un jueves, entre otras cuarenta. Así que lo reescribes de memoria, y sale peor.</p>
 
 <p>Este ciclo tiene un nombre poco glamuroso: el trabajo no se acumula. Cada conversación empieza de cero, así que el conocimiento que vas ganando sobre cómo hablarle al modelo se evapora en el historial en lugar de convertirse en algo que puedas usar mañana.</p>
 
@@ -75,9 +139,9 @@ return [
             <td>Cuando hay que distribuirlo a gente que no debe poder editarlo</td>
         </tr>
         <tr>
-            <td><strong>3. GPT o asistente publicado</strong></td>
-            <td>Asistente empaquetado con nombre, instrucciones y ficheros</td>
-            <td>Cualquiera con el enlace</td>
+            <td><strong>3. Complemento o asistente publicado</strong></td>
+            <td>Instrucciones, ficheros y aplicaciones en un paquete con nombre</td>
+            <td>Las personas con las que lo compartes</td>
             <td>Cuando necesitas versionado, revisión o salir de un solo proveedor</td>
         </tr>
         <tr>
@@ -100,9 +164,9 @@ return [
 
 <p><strong>¿Cuántas veces al mes se ejecuta?</strong> Por debajo de dos, no empaquetes nada: una nota con el prompt es suficiente y cualquier otra cosa es sobreingeniería. Entre dos y ocho, un proyecto. Por encima de ocho, o si forma parte de un proceso, merece un activo con nombre.</p>
 
-<p><strong>¿Quién más lo usa?</strong> Solo tú: proyecto. Tu equipo, con permiso para adaptarlo: proyecto compartido. Gente que debe usarlo sin modificarlo, incluida gente que se incorpora: GPT o skill. Esta pregunta pesa más que la anterior, porque es la que decide si hace falta que el activo tenga una versión canónica.</p>
+<p><strong>¿Quién más lo usa?</strong> Solo tú: proyecto. Tu equipo, con permiso para adaptarlo: proyecto compartido. Gente que debe usarlo sin modificarlo, incluida gente que se incorpora: complemento o skill. Esta pregunta pesa más que la anterior, porque es la que decide si hace falta que el activo tenga una versión canónica.</p>
 
-<p><strong>¿Necesita evolucionar con control?</strong> Si el activo codifica algo que cambia —la política de descuentos, el tono de marca, el formato del informe trimestral— y equivocarse tiene coste, necesitas historial y revisión. Eso hoy solo lo dan bien los skills, porque son ficheros en un repositorio. Un GPT editado a mano por cuatro personas en tres meses es una deuda esperando.</p>
+<p><strong>¿Necesita evolucionar con control?</strong> Si el activo codifica algo que cambia —la política de descuentos, el tono de marca, el formato del informe trimestral— y equivocarse tiene coste, necesitas historial y revisión. Eso hoy solo lo dan bien los skills, porque son ficheros en un repositorio. Un asistente editado a mano por cuatro personas en tres meses es una deuda esperando.</p>
 
 <p>Un atajo que funciona en la mayoría de las organizaciones: <strong>los proyectos son para explorar, los skills para lo que ya está decidido</strong>. Trabajas en un proyecto hasta que las instrucciones se estabilizan y entonces lo conviertes en skill.</p>
 
@@ -143,7 +207,7 @@ return [
 
 <p>Compartir un activo es fácil. Mantenerlo vivo es lo que falla, y falla siempre por el mismo sitio: nadie es dueño.</p>
 
-<p>El patrón que se repite: alguien monta un GPT excelente, el equipo lo adopta, funciona tres meses. Cambia la política de precios. El GPT sigue diciendo lo anterior. Nadie lo actualiza porque no está claro de quién es, y como sigue respondiendo con seguridad, tardan seis semanas en darse cuenta. Para entonces la gente ya ha vuelto a escribir sus propios prompts.</p>
+<p>El patrón que se repite: alguien monta un asistente excelente, el equipo lo adopta, funciona tres meses. Cambia la política de precios. El asistente sigue diciendo lo anterior. Nadie lo actualiza porque no está claro de quién es, y como sigue respondiendo con seguridad, tardan seis semanas en darse cuenta. Para entonces la gente ya ha vuelto a escribir sus propios prompts.</p>
 
 <p>Cuatro cosas evitan ese final, y son baratas si se ponen desde el principio:</p>
 
@@ -191,5 +255,7 @@ return [
 <p>La parte que hace que esto funcione es el paso cuatro, y es la que se salta todo el mundo. Un activo se afina con lo que falla en uso real, no con lo que uno imagina al escribirlo. Una semana de anotar correcciones vale más que una tarde entera puliendo el texto en abstracto.</p>
 
 <p>Y la regla que queda por encima de todas: <strong>si has escrito el mismo prompt tres veces, ya no es un prompt, es una herramienta a medio hacer</strong>. Lo único que falta es sacarla de la conversación.</p>
+
+<p><strong>Fuentes oficiales:</strong> ayuda de OpenAI sobre <a href="https://help.openai.com/es-es/articles/20001519-custom-gpt-retirement-and-migration-faq" rel="noopener" target="_blank">la retirada de los GPT personalizados</a>, <a href="https://help.openai.com/es-es/articles/20001256-plugins-in-chatgpt" rel="noopener" target="_blank">los complementos</a> y <a href="https://help.openai.com/es-es/articles/20001066-skills-in-chatgpt" rel="noopener" target="_blank">las habilidades</a>, y <a href="https://chatgpt.com/es-ES/pricing/" rel="noopener" target="_blank">precios de ChatGPT</a>. Consultadas el 2 de enero de 2027.</p>
 HTML,
 ];

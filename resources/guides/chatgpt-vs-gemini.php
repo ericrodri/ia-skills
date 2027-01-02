@@ -6,7 +6,7 @@ return [
     // Las búsquedas piden un veredicto («que ia es mejor chatgpt o gemini»):
     // 1.041 impresiones y 0 clics en el puesto 8-11 a 17-11-2026.
     'seoTitle' => '¿Qué es mejor, ChatGPT o Gemini? Respuesta por tarea',
-    'description' => 'Gemini, si vives en Gmail y Drive o trabajas con documentos largos; ChatGPT, para redactar, hablar por voz y crear GPTs. Comparativa por tarea y precio.',
+    'description' => 'Gemini, si vives en Gmail y Drive o trabajas con documentos largos; ChatGPT, para redactar, hablar por voz y delegar tareas. Comparativa por tarea y precio.',
     'excerpt' => 'Los dos cuestan lo mismo y responden a un nivel parecido. La diferencia está en lo que los rodea: tu correo, tus documentos y las herramientas que ya usas. Así se decide sin perder el tiempo.',
     'category' => 'Herramientas',
     'published' => '2026-10-02',
@@ -42,7 +42,7 @@ return [
 
 <ul>
     <li><strong>Elige Gemini</strong> si tu día pasa por Gmail, Google Drive, Docs y Calendar, si trabajas con documentos muy largos o si necesitas información reciente con frecuencia.</li>
-    <li><strong>Elige ChatGPT</strong> si quieres el asistente más versátil para redactar y conversar, si usas mucho la voz, si te interesan los asistentes personalizados (GPTs) o si trabajas con herramientas que no son de Google.</li>
+    <li><strong>Elige ChatGPT</strong> si quieres el asistente más versátil para redactar y conversar, si usas mucho la voz o si trabajas con herramientas que no son de Google.</li>
     <li><strong>Si dudas,</strong> usa el plan gratuito de los dos durante una semana con tus tareas reales. Al final del artículo tienes cómo hacerlo.</li>
 </ul>
 

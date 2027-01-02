@@ -84,7 +84,7 @@ return [
 
 <ul>
     <li><strong>La memoria del asistente</strong>: ChatGPT, Gemini y Claude pueden recordar datos entre conversaciones. Díselo una vez: «recuerda que en casa no comemos cerdo y que mi hijo es alérgico a los frutos secos».</li>
-    <li><strong>Un proyecto o un GPT</strong> con las instrucciones fijas: así cada semana solo escribes «menú de esta semana, el miércoles comemos fuera». Cómo montarlo está en <a href="/guias/gpts-proyectos-y-skills">GPTs, proyectos y skills</a>.</li>
+    <li><strong>Un proyecto</strong> con las instrucciones fijas: así cada semana solo escribes «menú de esta semana, el miércoles comemos fuera». Cómo montarlo está en <a href="/guias/gpts-proyectos-y-skills">proyectos y skills</a>.</li>
 </ul>
 
 <p>Ninguno de los dos requiere pagar: los planes gratuitos de los asistentes, que repasamos en <a href="/guias/herramientas-de-ia-gratis">herramientas de IA gratis</a>, bastan para esto. Y si quieres saber cuánto te ahorra el menú, cruza el gasto en supermercado con tu <a href="/guias/presupuesto-personal-y-ahorro-con-ia">presupuesto personal hecho con IA</a>. Para encajar la compra y la cocina en el resto de la semana, mira <a href="/guias/organizar-tu-tiempo-con-ia">organizar tu tiempo con IA</a>.</p>

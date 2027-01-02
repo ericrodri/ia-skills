@@ -13,7 +13,7 @@ return [
     'readingMinutes' => 12,
     'words' => 1954,
     'about' => 'Fallos habituales de ChatGPT y cómo resolverlos',
-    'related' => ['como-usar-chatgpt', 'vale-la-pena-pagar-chatgpt-plus', 'ventana-de-contexto-conversaciones-largas', 'gemini-no-genera-imagenes', 'cual-es-la-mejor-ia', 'herramientas-de-ia-gratis'],
+    'related' => ['limites-de-chatgpt-claude-y-gemini', 'como-usar-chatgpt', 'vale-la-pena-pagar-chatgpt-plus', 'ventana-de-contexto-conversaciones-largas', 'gemini-no-genera-imagenes', 'cual-es-la-mejor-ia', 'herramientas-de-ia-gratis'],
     'toc' => [
         'caido' => 'Primero: ¿está caído o es tu cuenta?',
         'no-responde' => 'No responde o da error al generar',
@@ -115,7 +115,7 @@ return [
 <p>Cuando el botón de adjuntar no responde, la subida se queda a medias o aparece un aviso de límite, revisa por este orden:</p>
 
 <ul>
-    <li><strong>El límite de tu plan.</strong> El plan gratuito permite pocos archivos al día; los de pago, muchos más por cada pocas horas. Si has llegado al tope, el aviso suele decir cuándo se renueva.</li>
+    <li><strong>El límite de tu plan.</strong> El plan gratuito permite pocos archivos al día; los de pago, muchos más por cada pocas horas. Si has llegado al tope, el aviso suele decir cuándo se renueva. Qué se limita y qué no en cada plan está en <a href="/guias/limites-de-chatgpt-claude-y-gemini">los límites de ChatGPT, Claude y Gemini</a>.</li>
     <li><strong>El tamaño y el formato.</strong> Hay un tamaño máximo por archivo y límites más bajos para algunos tipos, como hojas de cálculo e imágenes. Un PDF escaneado de cientos de páginas puede pasar el tamaño pero no leerse bien. Divide el documento o expórtalo de nuevo con menos peso.</li>
     <li><strong>La foto viene del móvil en un formato raro.</strong> Algunas fotos del iPhone en formato HEIC dan problemas en el navegador del ordenador. Súbela desde la aplicación del móvil o conviértela a JPG.</li>
     <li><strong>La conexión se corta durante la subida.</strong> Con archivos grandes y un wifi inestable, la subida falla sin dar muchas explicaciones.</li>

@@ -14,7 +14,7 @@ return [
     'readingMinutes' => 9,
     'words' => 1472,
     'about' => 'Desactivar el asistente Gemini en teléfonos Android',
-    'related' => ['quitar-muse-de-whatsapp', 'quitar-copilot-de-windows-y-office', 'como-usar-gemini', 'gemini-no-genera-imagenes', 'chatgpt-vs-gemini', 'hablar-con-chatgpt-por-voz', 'ia-local-privada-en-tu-ordenador', 'memoria-e-historial-de-chatgpt'],
+    'related' => ['quitar-la-ia-de-google', 'quitar-muse-de-whatsapp', 'quitar-copilot-de-windows-y-office', 'como-usar-gemini', 'gemini-no-genera-imagenes', 'chatgpt-vs-gemini', 'hablar-con-chatgpt-por-voz', 'ia-local-privada-en-tu-ordenador', 'memoria-e-historial-de-chatgpt'],
     'toc' => [
         'que-paso' => 'Qué ha pasado con el Asistente de Google',
         'boton' => 'Que no salte al mantener pulsado el botón',

@@ -199,7 +199,7 @@ HTML,
         <tr><td>Se inventa datos</td><td>Pega tú la fuente y añade «usa solo esto; si no está, dilo».</td></tr>
         <tr><td>Se salta una instrucción</td><td>Quita las que sobren y pon esa al final, en una línea sola.</td></tr>
         <tr><td>Cada vez contesta peor</td><td>La conversación es demasiado larga. Abre un chat nuevo y empieza con un resumen: <a href="/guias/ventana-de-contexto-conversaciones-largas">por qué ocurre</a>.</td></tr>
-        <tr><td>Aciertas, pero lo repites cada semana</td><td>Guárdalo como instrucción fija: <a href="/guias/gpts-proyectos-y-skills">GPT, proyecto o skill</a>.</td></tr>
+        <tr><td>Aciertas, pero lo repites cada semana</td><td>Guárdalo como instrucción fija: <a href="/guias/gpts-proyectos-y-skills">proyecto o skill</a>.</td></tr>
     </tbody>
 </table>
 </figure>

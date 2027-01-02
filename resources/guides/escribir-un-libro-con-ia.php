@@ -69,7 +69,7 @@ return [
     <li>Dos o tres páginas tuyas que representen tu voz.</li>
 </ul>
 
-<p>Súbelo a un proyecto del asistente, de forma que todas las conversaciones partan de él. Cómo se monta está en <a href="/guias/gpts-proyectos-y-skills">GPTs, proyectos y skills</a>. Actualiza los resúmenes cada vez que termines un capítulo.</p>
+<p>Súbelo a un proyecto del asistente, de forma que todas las conversaciones partan de él. Cómo se monta está en <a href="/guias/gpts-proyectos-y-skills">proyectos y skills</a>. Actualiza los resúmenes cada vez que termines un capítulo.</p>
 
 <h2 id="borrador">El borrador, capítulo a capítulo</h2>
 

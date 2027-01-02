@@ -77,7 +77,7 @@ return [
 
 <p>Los exámenes tipo test tienen sus propios trucos, sobre todo en las opciones falsas: los explicamos en <a href="/guias/hacer-un-examen-tipo-test-con-ia">hacer un examen tipo test con IA</a>.</p>
 
-<p>Si repites el mismo contexto cada semana, guárdalo en un proyecto o en unas instrucciones fijas. Cómo hacerlo en cada herramienta está en la guía de <a href="/guias/gpts-proyectos-y-skills">GPTs, proyectos y skills</a>.</p>
+<p>Si repites el mismo contexto cada semana, guárdalo en un proyecto o en unas instrucciones fijas. Cómo hacerlo en cada herramienta está en la guía de <a href="/guias/gpts-proyectos-y-skills">proyectos y skills</a>.</p>
 
 <h2 id="prompts">Cinco prompts para el día a día</h2>
 

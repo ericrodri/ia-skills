@@ -49,7 +49,7 @@ return [
         <tr><td>Instrucciones personalizadas</td><td>Sí, copiar y pegar</td><td>Sí, copiar y pegar</td></tr>
         <tr><td>Historial completo de chats</td><td>No hay importador de chats</td><td>No: el importador de Google no funciona en la UE</td></tr>
         <tr><td>Un chat concreto</td><td>Sí, como texto o archivo</td><td>Sí, como texto o archivo</td></tr>
-        <tr><td>Proyectos</td><td>Se rehacen en Proyectos</td><td>Se rehacen en un Gem o un cuaderno</td></tr>
+        <tr><td>Proyectos</td><td>Se rehacen en Proyectos</td><td>Se rehacen en una habilidad o un cuaderno</td></tr>
         <tr><td>GPT que hayas creado</td><td>Solo sus instrucciones y archivos</td><td>Solo sus instrucciones y archivos</td></tr>
     </tbody>
 </table>
@@ -143,10 +143,10 @@ Escríbelo para alguien que empieza de cero. No añadas ideas nuevas.</code></pr
 
 <ul>
     <li><strong>En Claude</strong>, un proyecto. Pega las instrucciones, sube los archivos y añade como documento el resumen de traspaso de los chats que importen.</li>
-    <li><strong>En Gemini</strong>, un Gem si lo que usabas eran sobre todo instrucciones, o un cuaderno de <a href="/guias/gemini-notebook-antes-notebooklm">Gemini Notebook</a> si lo que pesaba eran los documentos.</li>
+    <li><strong>En Gemini</strong>, una habilidad (lo que antes eran los Gems) si lo que usabas eran sobre todo instrucciones, o un cuaderno de <a href="/guias/gemini-notebook-antes-notebooklm">Gemini Notebook</a> si lo que pesaba eran los documentos.</li>
 </ul>
 
-<p>Con los GPT que hayas creado tú, lo mismo: abre el editor y copia su configuración. Los de otras personas no te los puedes llevar. Las diferencias entre unos y otros están en <a href="/guias/gpts-proyectos-y-skills">GPT, proyectos y skills</a>.</p>
+<p>Los GPT personalizados ya no se pueden abrir: OpenAI los retiró el 11 de diciembre de 2026. Si habías creado alguno, sus instrucciones pueden venir en la exportación de datos, aunque OpenAI no lo garantiza. Si no están, se pueden reconstruir a partir de tus chats antiguos: lo explicamos en <a href="/guias/gpts-proyectos-y-skills">qué usar en lugar de los GPT</a>.</p>
 
 <h2 id="cancelar">Antes de cancelar ChatGPT</h2>
 

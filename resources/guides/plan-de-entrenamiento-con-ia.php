@@ -85,7 +85,7 @@ return [
 
 <ul>
     <li><strong>La memoria del asistente</strong>: ChatGPT, Gemini y Claude pueden recordar datos entre conversaciones. Díselo una vez.</li>
-    <li><strong>Un proyecto o un GPT</strong> con tus datos, el plan actual y el registro adjuntos. Así cada semana solo pegas lo nuevo. Cómo montarlo está en <a href="/guias/gpts-proyectos-y-skills">GPTs, proyectos y skills</a>.</li>
+    <li><strong>Un proyecto</strong> con tus datos, el plan actual y el registro adjuntos. Así cada semana solo pegas lo nuevo. Cómo montarlo está en <a href="/guias/gpts-proyectos-y-skills">proyectos y skills</a>.</li>
 </ul>
 
 <p>Si además organizas las comidas con IA, puedes pedir que el <a href="/guias/menu-semanal-con-ia">menú semanal</a> tenga en cuenta los días de entrenamiento: más hidratos antes de una sesión dura, cenas sencillas los días que llegas tarde.</p>

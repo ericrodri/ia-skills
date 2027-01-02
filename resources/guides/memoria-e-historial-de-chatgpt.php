@@ -33,7 +33,7 @@ return [
         '¿Si borro un chat, OpenAI lo borra de verdad?' => 'Desaparece de tu cuenta al momento, y OpenAI dice que lo elimina de sus sistemas en un plazo de unos 30 días, salvo que tenga que conservarlo por motivos legales o de seguridad. Si ese chat ya se usó para entrenar modelos, borrarlo no deshace ese entrenamiento; por eso conviene desactivar la opción de mejorar el modelo antes de compartir información delicada.',
     ],
     'ctaTitle' => 'Instrucciones que no ocupan memoria',
-    'ctaBody' => 'En lugar de que ChatGPT memorice cómo trabajas, guárdalo en un prompt reutilizable. En el <a href="/skills">catálogo de skills</a> tienes instrucciones listas por <a href="/guias/prompts-de-ia-por-profesion">profesión</a>, y en <a href="/guias/gpts-proyectos-y-skills">GPTs, proyectos y skills</a> cómo organizarlas.',
+    'ctaBody' => 'En lugar de que ChatGPT memorice cómo trabajas, guárdalo en un prompt reutilizable. En el <a href="/skills">catálogo de skills</a> tienes instrucciones listas por <a href="/guias/prompts-de-ia-por-profesion">profesión</a>, y en <a href="/guias/gpts-proyectos-y-skills">proyectos y skills</a> cómo organizarlas.',
     'body' => <<<'HTML'
 <p>Un día ChatGPT te saluda por tu nombre, sabe a qué te dedicas y recuerda que no comes carne. Al otro te salta un aviso de que su memoria está llena. Y cuando borras una conversación, descubres que sigue acordándose de lo que le contaste en ella.</p>
 
@@ -83,7 +83,7 @@ return [
     <li><strong>Elimina duplicados.</strong> Es frecuente que guarde lo mismo varias veces con palabras distintas.</li>
     <li><strong>Pídele que los resuma:</strong> «junta mis recuerdos sobre mi trabajo en uno solo y borra los demás». Revisa después la lista para comprobar que lo ha hecho.</li>
     <li><strong>Mueve lo estable a las instrucciones personalizadas.</strong> Tu profesión, tu tono preferido o el formato de respuesta no necesitan ocupar memoria: se escriben una vez en las instrucciones y se aplican siempre.</li>
-    <li><strong>Usa proyectos para el trabajo.</strong> Si trabajas con documentos y contexto de un cliente, es mejor un proyecto con sus archivos que llenar la memoria general; lo contamos en <a href="/guias/gpts-proyectos-y-skills">GPTs, proyectos y skills</a>.</li>
+    <li><strong>Usa proyectos para el trabajo.</strong> Si trabajas con documentos y contexto de un cliente, es mejor un proyecto con sus archivos que llenar la memoria general; lo contamos en <a href="/guias/gpts-proyectos-y-skills">proyectos y skills</a>.</li>
 </ul>
 
 <p>OpenAI ha ido cambiando cómo se gestiona la memoria, y en algunas cuentas ChatGPT ya reorganiza y prioriza los recuerdos por su cuenta, así que el aviso aparece menos. Si te sale, los pasos de arriba siguen siendo la solución.</p>
@@ -119,7 +119,7 @@ return [
 
 <ul>
     <li>Si pagas una suscripción contratada desde el iPhone o desde Android, cancélala en la tienda de aplicaciones: borrar la cuenta no siempre la cancela.</li>
-    <li>Borrar la cuenta elimina chats, memorias, GPTs y proyectos, y no se puede deshacer.</li>
+    <li>Borrar la cuenta elimina chats, memorias y proyectos, y no se puede deshacer.</li>
 </ul>
 
 <p>Para la mayoría de la gente no hace falta llegar a eso. Revisar la memoria cada pocos meses, usar el chat temporal para lo delicado y tener desactivado el entrenamiento cubre casi todo. Si estás empezando con la herramienta, tienes lo básico en <a href="/guias/como-usar-chatgpt">cómo usar ChatGPT</a>.</p>

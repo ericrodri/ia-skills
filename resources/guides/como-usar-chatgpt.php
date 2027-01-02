@@ -25,10 +25,10 @@ return [
         '¿ChatGPT se puede usar sin cuenta?' => 'Sí, se puede usar sin registrarse con funciones más limitadas. Con una cuenta gratuita tienes acceso a más funciones, a un historial de conversaciones y a la memoria, así que para uso habitual compensa registrarse.',
         '¿Qué no debo preguntarle a ChatGPT?' => 'No le confíes datos personales de otras personas, información confidencial de tu empresa ni contraseñas. Y no te fíes sin comprobar de datos, cifras, citas o referencias legales y médicas: ChatGPT puede inventarlos con total seguridad.',
         '¿ChatGPT busca en internet?' => 'Sí. Cuando la pregunta lo requiere, o si se lo pides, busca en la web y cita las páginas que ha consultado. Conviene abrir esas fuentes y comprobar que dicen lo que el resumen afirma.',
-        '¿Qué diferencia hay entre un proyecto y un GPT?' => 'Un proyecto agrupa conversaciones, archivos e instrucciones sobre un mismo tema para tu propio uso. Un GPT es un asistente configurado con unas instrucciones y archivos fijos que puedes reutilizar o compartir con otras personas. Los proyectos son para organizar tu trabajo; los GPT, para repetir una tarea siempre igual.',
+        '¿Qué ha pasado con los GPT personalizados?' => 'OpenAI los retiró el 11 de diciembre de 2026 y ya no se pueden crear. Para tener unas instrucciones y unos archivos fijos, lo más parecido es un proyecto, que está en todos los planes. Para compartirlos con otras personas están los complementos.',
     ],
     'ctaTitle' => 'Prompts de ChatGPT listos para tu profesión',
-    'ctaBody' => 'Tienes los <a href="/herramientas/chatgpt">prompts para ChatGPT</a> reunidos en una página: imágenes, escritura, estudio y trabajo. En el <a href="/skills">catálogo de skills</a> hay cientos más por <a href="/profesiones">profesión</a> que puedes pegar en ChatGPT o convertir en un GPT.',
+    'ctaBody' => 'Tienes los <a href="/herramientas/chatgpt">prompts para ChatGPT</a> reunidos en una página: imágenes, escritura, estudio y trabajo. En el <a href="/skills">catálogo de skills</a> hay cientos más por <a href="/profesiones">profesión</a> que puedes pegar en ChatGPT o guardar en un proyecto.',
     'body' => <<<'HTML'
 <p>ChatGPT se puede usar en dos minutos y se tarda semanas en usarlo bien. La mayoría de gente se queda en la primera fase: pregunta algo, recibe una respuesta genérica y concluye que «está bien, pero no es para tanto». Esta guía recoge lo que marca la diferencia en el uso profesional. Casi todo sirve igual para <a href="/guias/como-usar-claude">Claude</a>, <a href="/guias/como-usar-gemini">Gemini</a> o Copilot. Si aún no has decidido cuál usar, empieza por <a href="/guias/chatgpt-vs-gemini">ChatGPT o Gemini</a>.</p>
 
@@ -68,7 +68,8 @@ return [
 <ul>
     <li><strong>Subir archivos.</strong> Puedes adjuntar PDF, hojas de cálculo, presentaciones o imágenes y pedirle que los resuma, compare o analice. Con una hoja de cálculo, puede hacer cálculos y gráficos de verdad, no a ojo.</li>
     <li><strong>Proyectos.</strong> Agrupan conversaciones, archivos e instrucciones sobre un mismo tema. Si trabajas con un cliente o un producto concreto, crea un proyecto y no tendrás que repetir el contexto cada vez.</li>
-    <li><strong>GPTs.</strong> Asistentes que configuras una vez para una tarea repetitiva. Cuándo compensa cada opción lo explica la guía de <a href="/guias/gpts-proyectos-y-skills">GPTs, proyectos y skills</a>.</li>
+    <li><strong>Complementos.</strong> Paquetes de instrucciones y aplicaciones para una tarea concreta. Han ocupado el sitio de los GPT personalizados, que OpenAI retiró en diciembre de 2026: lo contamos en <a href="/guias/gpts-proyectos-y-skills">qué usar en lugar de los GPT</a>.</li>
+    <li><strong>Dots.</strong> Con Plus o Pro, un asistente que sigue trabajando cuando cierras el chat. Cómo se activa y qué límites ponerle está en <a href="/guias/dots-de-chatgpt">dots de ChatGPT</a>.</li>
     <li><strong>Búsqueda y research.</strong> Para preguntas sobre datos actuales, pídele que busque. Para un informe con muchas fuentes, la <a href="/guias/investigar-con-ia-deep-research">investigación profunda</a> trabaja varios minutos por su cuenta.</li>
     <li><strong>Voz.</strong> En el móvil puedes dictarle o mantener una conversación hablada. Muy útil para ordenar ideas mientras caminas o preparar una presentación en voz alta.</li>
     <li><strong>Imágenes.</strong> Genera y edita imágenes en la misma conversación. Cómo pedirlas está en <a href="/guias/crear-imagenes-con-ia">crear imágenes con IA</a>.</li>

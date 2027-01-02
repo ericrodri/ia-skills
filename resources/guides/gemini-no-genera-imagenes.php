@@ -13,7 +13,7 @@ return [
     'readingMinutes' => 11,
     'words' => 1814,
     'about' => 'Problemas al crear y editar imágenes con Gemini y cómo resolverlos',
-    'related' => ['como-usar-gemini', 'editar-fotos-con-ia', 'prompts-para-editar-fotos-con-ia', 'crear-imagenes-con-ia', 'chatgpt-no-funciona', 'chatgpt-vs-gemini'],
+    'related' => ['limites-de-chatgpt-claude-y-gemini', 'como-usar-gemini', 'editar-fotos-con-ia', 'prompts-para-editar-fotos-con-ia', 'crear-imagenes-con-ia', 'chatgpt-no-funciona', 'chatgpt-vs-gemini'],
     'toc' => [
         'sintomas' => 'Qué te pasa exactamente',
         'mensajes' => 'Los mensajes de Gemini y qué significan',

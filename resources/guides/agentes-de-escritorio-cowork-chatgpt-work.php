@@ -12,7 +12,7 @@ return [
     'readingMinutes' => 16,
     'words' => 2616,
     'about' => 'Agentes de IA de escritorio que operan sobre ficheros y aplicaciones del usuario',
-    'related' => ['que-es-un-agente-de-ia', 'automatizar-tareas-con-ia-en-el-trabajo', 'usar-ia-sin-filtrar-datos-de-clientes'],
+    'related' => ['dots-de-chatgpt', 'que-es-un-agente-de-ia', 'automatizar-tareas-con-ia-en-el-trabajo', 'usar-ia-sin-filtrar-datos-de-clientes'],
     'toc' => [
         'que-cambia' => 'Qué cambia respecto al chat de siempre',
         'los-tres' => 'Cowork, ChatGPT Work y Gemini Spark: dónde vive el material',

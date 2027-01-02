@@ -37,7 +37,7 @@ return [
 
 <ul>
     <li><strong>Copilot</strong> si tu día pasa por <strong>Word, Excel, PowerPoint, Outlook y Teams</strong>: lo tienes dentro del documento, sin copiar y pegar.</li>
-    <li><strong>ChatGPT</strong> para <strong>todo lo demás</strong>: es más versátil, tiene más funciones (proyectos, GPTs, agentes, imágenes) y escribe con más control.</li>
+    <li><strong>ChatGPT</strong> para <strong>todo lo demás</strong>: es más versátil, tiene más funciones (proyectos, complementos, agentes, imágenes) y escribe con más control.</li>
     <li>Si dudas y no pagas nada, empieza por los dos gratis: el chat de Copilot y ChatGPT gratis cubren mucho.</li>
 </ul>
 
@@ -54,7 +54,7 @@ return [
 
 <ul>
     <li><strong>Dónde está.</strong> Copilot ya viene en Windows y en Office; ChatGPT es una aplicación aparte a la que llevas tú el contenido.</li>
-    <li><strong>Funciones.</strong> ChatGPT tiene proyectos con memoria, GPTs personalizados, agentes que navegan y completan tareas, y más control sobre el modelo. Copilot es más sencillo.</li>
+    <li><strong>Funciones.</strong> ChatGPT tiene proyectos con memoria, complementos, agentes que navegan y completan tareas, y más control sobre el modelo. Copilot es más sencillo.</li>
     <li><strong>Escritura y análisis.</strong> En textos largos, razonamiento y programación, ChatGPT suele dar resultados más finos y permite afinar más.</li>
     <li><strong>Búsqueda.</strong> Copilot tira de Bing y cita fuentes; ChatGPT también busca, con sus propias fuentes.</li>
 </ul>

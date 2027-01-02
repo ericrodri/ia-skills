@@ -62,7 +62,7 @@ return [
 
 <h2 id="glosario">Glosario y estilo para textos recurrentes</h2>
 
-<p>Si traduces a menudo el mismo tipo de texto (fichas de producto, informes, respuestas a clientes), prepara un glosario con los términos de tu sector y cómo quieres traducirlos, y guárdalo en un proyecto, un GPT o una habilidad de Gemini junto a estas instrucciones:</p>
+<p>Si traduces a menudo el mismo tipo de texto (fichas de producto, informes, respuestas a clientes), prepara un glosario con los términos de tu sector y cómo quieres traducirlos, y guárdalo en un proyecto o en una habilidad de Gemini junto a estas instrucciones:</p>
 <pre><code>Traduce siempre del español al francés siguiendo este glosario. Si un término del glosario aparece, usa exactamente la traducción indicada. Tratamos de «vous» a los clientes. No traduzcas los nombres de producto. Al final, lista los términos técnicos que no estaban en el glosario para que los revise.
 
 Glosario:
@@ -70,7 +70,7 @@ presupuesto = devis
 plazo de entrega = délai de livraison
 ...</code></pre>
 
-<p>Así evitas que el mismo término salga traducido de tres maneras distintas en el mismo catálogo. Cómo organizar estas instrucciones reutilizables lo explica la guía de <a href="/guias/gpts-proyectos-y-skills">GPTs, proyectos y skills</a>.</p>
+<p>Así evitas que el mismo término salga traducido de tres maneras distintas en el mismo catálogo. Cómo organizar estas instrucciones reutilizables lo explica la guía de <a href="/guias/gpts-proyectos-y-skills">proyectos y skills</a>.</p>
 
 <h2 id="revisar">Cómo revisarla sin saber el idioma</h2>
 

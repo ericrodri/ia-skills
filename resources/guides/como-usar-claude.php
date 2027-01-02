@@ -71,7 +71,7 @@ return [
 <p>Si trabajas de forma continuada en algo (un cliente, una oposición, un libro, una línea de producto), crea un <strong>proyecto</strong>. Le das unas instrucciones fijas y subes los documentos de referencia una sola vez; cada conversación nueva dentro del proyecto ya los conoce. Un ejemplo de instrucciones:</p>
 <pre><code>Este proyecto es para el cliente Hotel Mirador. En la carpeta están su manual de marca, las tarifas de 2026 y las últimas diez reseñas. Escribe siempre con su tono (cercano, sin exclamaciones), no inventes servicios que no aparezcan en el manual y avisa si una petición contradice las tarifas.</code></pre>
 
-<p>Es la misma idea que los GPT de ChatGPT o las habilidades de Gemini; cuándo conviene cada opción está en <a href="/guias/gpts-proyectos-y-skills">GPTs, proyectos y skills</a>.</p>
+<p>Es la misma idea que los proyectos de ChatGPT o las habilidades de Gemini; cuándo conviene cada opción está en <a href="/guias/gpts-proyectos-y-skills">proyectos y skills</a>.</p>
 
 <h2 id="artefactos">Artefactos, conectores y skills</h2>
 

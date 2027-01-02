@@ -98,7 +98,7 @@ return [
     <li><strong>Una sola versión de cada cosa.</strong> Nada de tres borradores parecidos «por si acaso». Son distractores, que es justo la categoría que más daño hace.</li>
     <li><strong>Pide el estado antes de seguir.</strong> «Resume en diez puntos las decisiones que hemos tomado» es un diagnóstico gratuito: si el resumen se deja algo importante, ya sabes que esa parte ha dejado de existir para él.</li>
     <li><strong>Reinicia al notar el primer síntoma, no al tercero.</strong> Seguir insistiendo en un hilo degradado cuesta más tiempo que empezar limpio.</li>
-    <li><strong>Guarda las instrucciones fuera del chat.</strong> Lo que repites en cada conversación no debería escribirse a mano cada vez: eso es exactamente lo que resuelven <a href="/guias/gpts-proyectos-y-skills">los proyectos, los GPTs y los skills</a>.</li>
+    <li><strong>Guarda las instrucciones fuera del chat.</strong> Lo que repites en cada conversación no debería escribirse a mano cada vez: eso es exactamente lo que resuelven <a href="/guias/gpts-proyectos-y-skills">los proyectos y los skills</a>.</li>
 </ol>
 
 <h2 id="reinicio">Cómo reiniciar sin perder el trabajo</h2>

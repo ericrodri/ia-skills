@@ -12,7 +12,7 @@ return [
     'readingMinutes' => 10,
     'words' => 1717,
     'about' => 'Desconectar y limitar Muse, el agente de inteligencia artificial de Meta, dentro de WhatsApp',
-    'related' => ['meta-ai-en-whatsapp', 'que-es-un-agente-de-ia', 'desactivar-gemini-en-el-movil', 'quitar-copilot-de-windows-y-office', 'usar-ia-sin-filtrar-datos-de-clientes', 'estafas-con-ia-deepfakes-y-suplantacion'],
+    'related' => ['meta-ai-en-whatsapp', 'quitar-la-ia-de-google', 'que-es-un-agente-de-ia', 'desactivar-gemini-en-el-movil', 'quitar-copilot-de-windows-y-office', 'usar-ia-sin-filtrar-datos-de-clientes', 'estafas-con-ia-deepfakes-y-suplantacion'],
     'toc' => [
         'respuesta' => 'La respuesta corta',
         'que-es' => 'Qué es ese muñeco y en qué se diferencia de Meta AI',

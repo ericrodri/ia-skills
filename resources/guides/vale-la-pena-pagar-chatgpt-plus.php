@@ -12,7 +12,7 @@ return [
     'readingMinutes' => 8,
     'words' => 1375,
     'about' => 'Planes de pago de asistentes de inteligencia artificial: ChatGPT Plus, Gemini y Claude',
-    'related' => ['cual-es-la-mejor-ia', 'herramientas-de-ia-gratis', 'medir-si-la-ia-ahorra-tiempo', 'como-usar-chatgpt', 'claude-vs-chatgpt-para-trabajar', 'chatgpt-vs-gemini'],
+    'related' => ['limites-de-chatgpt-claude-y-gemini', 'dots-de-chatgpt', 'cual-es-la-mejor-ia', 'herramientas-de-ia-gratis', 'medir-si-la-ia-ahorra-tiempo', 'como-usar-chatgpt', 'claude-vs-chatgpt-para-trabajar', 'chatgpt-vs-gemini'],
     'toc' => [
         'precios' => 'Cuánto cuesta cada plan',
         'que-ganas' => 'Qué ganas pagando',
@@ -69,7 +69,7 @@ return [
     <li><strong>Modelos de razonamiento</strong> con más margen, que piensan antes de responder y fallan menos en análisis, cálculos y problemas complejos.</li>
     <li><strong>Investigación a fondo</strong> (Deep Research): informes con decenas de fuentes. Lo explicamos en <a href="/guias/investigar-con-ia-deep-research">investigar con IA</a>.</li>
     <li><strong>Imágenes más complejas, voz con vídeo en directo</strong> y funciones de agente que completan tareas entre aplicaciones y archivos.</li>
-    <li><strong>Proyectos y GPTs</strong> con más capacidad para guardar tus documentos e instrucciones. Más en <a href="/guias/gpts-proyectos-y-skills">GPTs, proyectos y skills</a>.</li>
+    <li><strong>Proyectos</strong> con más capacidad para guardar tus documentos e instrucciones. Más en <a href="/guias/gpts-proyectos-y-skills">proyectos y skills</a>.</li>
 </ul>
 
 <p>Lo que <strong>no</strong> ganas: respuestas fiables al cien por cien (los modelos de pago también se equivocan) ni la privacidad de un plan de empresa.</p>
