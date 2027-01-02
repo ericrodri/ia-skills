@@ -11,10 +11,10 @@ return [
     // 26-11-2026: «papelera de ChatGPT» en 8 variantes de búsqueda sin
     // respuesta en la guía; se añade la pregunta y el enlace a la ficha.
     'updated' => '2026-11-26',
-    'readingMinutes' => 8,
-    'words' => 1563,
+    'readingMinutes' => 10,
+    'words' => 1582,
     'about' => 'Memoria, historial de conversaciones y privacidad en ChatGPT',
-    'related' => ['como-usar-chatgpt', 'usar-ia-sin-filtrar-datos-de-clientes', 'ventana-de-contexto-conversaciones-largas', 'gpts-proyectos-y-skills', 'chatgpt-no-funciona', 'vale-la-pena-pagar-chatgpt-plus'],
+    'related' => ['pasar-de-chatgpt-a-claude-o-gemini', 'como-usar-chatgpt', 'usar-ia-sin-filtrar-datos-de-clientes', 'ventana-de-contexto-conversaciones-largas', 'gpts-proyectos-y-skills', 'chatgpt-no-funciona', 'vale-la-pena-pagar-chatgpt-plus'],
     'toc' => [
         'dos-memorias' => 'Memoria e historial no son lo mismo',
         'ver' => 'Ver y borrar lo que ChatGPT recuerda',
@@ -113,7 +113,7 @@ return [
 
 <h2 id="cuenta">Descargar tus datos o borrar la cuenta</h2>
 
-<p>En los controles de datos está también la opción de <strong>exportar tus datos</strong>: recibes por correo un archivo con todas tus conversaciones. Conviene hacerlo antes de borrar nada importante.</p>
+<p>En los controles de datos está también la opción de <strong>exportar tus datos</strong>: recibes por correo un archivo con todas tus conversaciones. Conviene hacerlo antes de borrar nada importante. Si lo que buscas es cambiar de asistente, los pasos están en <a href="/guias/pasar-de-chatgpt-a-claude-o-gemini">pasar de ChatGPT a Claude o Gemini</a>.</p>
 
 <p>Si quieres irte del todo, la opción de <strong>eliminar la cuenta</strong> está en los ajustes, en el apartado de la cuenta o de controles de datos según la versión de la aplicación. Antes de hacerlo:</p>
 

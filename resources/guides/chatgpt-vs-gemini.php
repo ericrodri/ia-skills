@@ -12,9 +12,9 @@ return [
     'published' => '2026-10-02',
     'updated' => '2027-01-01',
     'readingMinutes' => 9,
-    'words' => 1429,
+    'words' => 1431,
     'about' => 'Comparativa práctica entre los asistentes de inteligencia artificial ChatGPT y Gemini',
-    'related' => ['cual-es-la-mejor-ia', 'vale-la-pena-pagar-chatgpt-plus', 'como-usar-chatgpt', 'como-usar-gemini', 'claude-vs-chatgpt-para-trabajar', 'herramientas-de-ia-gratis', 'microsoft-365-copilot-en-el-trabajo', 'como-usar-grok'],
+    'related' => ['cual-es-la-mejor-ia', 'pasar-de-chatgpt-a-claude-o-gemini', 'vale-la-pena-pagar-chatgpt-plus', 'como-usar-chatgpt', 'como-usar-gemini', 'claude-vs-chatgpt-para-trabajar', 'herramientas-de-ia-gratis', 'microsoft-365-copilot-en-el-trabajo', 'como-usar-grok'],
     'toc' => [
         'resumen' => 'La respuesta corta',
         'ecosistema' => 'Lo que de verdad decide: dónde trabajas',

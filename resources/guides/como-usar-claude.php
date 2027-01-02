@@ -10,9 +10,9 @@ return [
     'published' => '2026-09-30',
     'updated' => '2026-09-30',
     'readingMinutes' => 9,
-    'words' => 1523,
+    'words' => 1535,
     'about' => 'Uso práctico de Claude, el asistente de IA de Anthropic, en el entorno profesional',
-    'related' => ['conectar-ia-skills-a-claude', 'claude-vs-chatgpt-para-trabajar', 'gpts-proyectos-y-skills', 'que-son-los-skills-de-claude-code', 'como-usar-chatgpt', 'como-usar-gemini', 'como-escribir-prompts-efectivos'],
+    'related' => ['conectar-ia-skills-a-claude', 'pasar-de-chatgpt-a-claude-o-gemini', 'claude-vs-chatgpt-para-trabajar', 'gpts-proyectos-y-skills', 'que-son-los-skills-de-claude-code', 'como-usar-chatgpt', 'como-usar-gemini', 'como-escribir-prompts-efectivos'],
     'toc' => [
         'empezar' => 'Empezar: cuenta, planes y ajustes',
         'pedir' => 'Cómo pedirle las cosas',
@@ -95,7 +95,7 @@ return [
     <li><strong>Gemini</strong>, si tu trabajo vive en Gmail, Docs y Drive; lo contamos en <a href="/guias/como-usar-gemini">cómo usar Gemini</a>.</li>
 </ul>
 
-<p>La comparativa por tareas, con criterios concretos, está en <a href="/guias/claude-vs-chatgpt-para-trabajar">Claude o ChatGPT para trabajar</a>. Lo más fiable sigue siendo hacer tu tarea más habitual en dos asistentes durante una semana y quedarte con el que menos tengas que corregir.</p>
+<p>La comparativa por tareas, con criterios concretos, está en <a href="/guias/claude-vs-chatgpt-para-trabajar">Claude o ChatGPT para trabajar</a>. Lo más fiable sigue siendo hacer tu tarea más habitual en dos asistentes durante una semana y quedarte con el que menos tengas que corregir. Si vienes de ChatGPT, puedes <a href="/guias/pasar-de-chatgpt-a-claude-o-gemini">traerte lo que ya sabe de ti</a>.</p>
 
 <p>Si lo usas a diario, la aplicación de escritorio para Windows o Mac añade Cowork y los conectores con tu ordenador; lo contamos en <a href="/guias/chatgpt-claude-y-gemini-para-ordenador">ChatGPT, Claude y Gemini para el ordenador</a>.</p>
 

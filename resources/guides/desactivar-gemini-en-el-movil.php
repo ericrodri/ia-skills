@@ -11,10 +11,10 @@ return [
     'category' => 'Herramientas',
     'published' => '2026-11-06',
     'updated' => '2026-11-26',
-    'readingMinutes' => 7,
-    'words' => 1445,
+    'readingMinutes' => 9,
+    'words' => 1472,
     'about' => 'Desactivar el asistente Gemini en teléfonos Android',
-    'related' => ['como-usar-gemini', 'gemini-no-genera-imagenes', 'chatgpt-vs-gemini', 'hablar-con-chatgpt-por-voz', 'ia-local-privada-en-tu-ordenador', 'memoria-e-historial-de-chatgpt'],
+    'related' => ['quitar-muse-de-whatsapp', 'quitar-copilot-de-windows-y-office', 'como-usar-gemini', 'gemini-no-genera-imagenes', 'chatgpt-vs-gemini', 'hablar-con-chatgpt-por-voz', 'ia-local-privada-en-tu-ordenador', 'memoria-e-historial-de-chatgpt'],
     'toc' => [
         'que-paso' => 'Qué ha pasado con el Asistente de Google',
         'boton' => 'Que no salte al mantener pulsado el botón',
@@ -127,5 +127,7 @@ return [
 </figure>
 
 <p>Nuestra recomendación para la mayoría: quita Gemini del botón, apaga «Hey Google» y deja la aplicación instalada. No te molestará y, si un día quieres probar a <a href="/guias/hablar-con-chatgpt-por-voz">hablar con la IA por voz</a> o compararlo con ChatGPT en <a href="/guias/chatgpt-vs-gemini">ChatGPT o Gemini</a>, lo tendrás a un toque.</p>
+
+<p>¿Otra IA que no has pedido? Tenemos lo mismo para <a href="/guias/quitar-muse-de-whatsapp">el muñeco de Muse en WhatsApp</a>, <a href="/guias/meta-ai-en-whatsapp">el círculo de Meta AI</a> y <a href="/guias/quitar-copilot-de-windows-y-office">Copilot en Windows y Office</a>.</p>
 HTML,
 ];

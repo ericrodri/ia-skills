@@ -12,7 +12,7 @@ return [
     'readingMinutes' => 13,
     'words' => 2211,
     'about' => 'Microsoft 365 Copilot',
-    'related' => ['como-usar-copilot', 'ia-en-excel-y-google-sheets', 'ia-para-reuniones-y-actas', 'claude-vs-chatgpt-para-trabajar'],
+    'related' => ['como-usar-copilot', 'quitar-copilot-de-windows-y-office', 'ia-en-excel-y-google-sheets', 'ia-para-reuniones-y-actas', 'claude-vs-chatgpt-para-trabajar'],
     'toc' => [
         'que-copilot' => 'Primero: qué Copilot tienes',
         'como-funciona' => 'De dónde saca lo que sabe de tu empresa',

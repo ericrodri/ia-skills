@@ -10,9 +10,9 @@ return [
     'published' => '2026-10-02',
     'updated' => '2026-10-02',
     'readingMinutes' => 7,
-    'words' => 1107,
+    'words' => 1130,
     'about' => 'Uso práctico del asistente de inteligencia artificial Grok de xAI y sus ajustes de privacidad',
-    'related' => ['meta-ai-en-whatsapp', 'como-usar-chatgpt', 'como-usar-perplexity', 'usar-ia-sin-filtrar-datos-de-clientes', 'herramientas-de-ia-gratis', 'como-usar-deepseek', 'alucinaciones-de-la-ia'],
+    'related' => ['meta-ai-en-whatsapp', 'quitar-muse-de-whatsapp', 'como-usar-chatgpt', 'como-usar-perplexity', 'usar-ia-sin-filtrar-datos-de-clientes', 'herramientas-de-ia-gratis', 'como-usar-deepseek', 'alucinaciones-de-la-ia'],
     'toc' => [
         'que-es' => 'Qué es Grok',
         'empezar' => 'Dónde está y cómo empezar',

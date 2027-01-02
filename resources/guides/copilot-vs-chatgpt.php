@@ -12,7 +12,7 @@ return [
     'readingMinutes' => 6,
     'words' => 1072,
     'about' => 'Comparativa entre Microsoft Copilot y ChatGPT para uso personal y profesional',
-    'related' => ['como-usar-copilot', 'microsoft-365-copilot-en-el-trabajo', 'cual-es-la-mejor-ia', 'vale-la-pena-pagar-chatgpt-plus', 'como-usar-chatgpt', 'usar-ia-sin-filtrar-datos-de-clientes'],
+    'related' => ['como-usar-copilot', 'quitar-copilot-de-windows-y-office', 'microsoft-365-copilot-en-el-trabajo', 'cual-es-la-mejor-ia', 'vale-la-pena-pagar-chatgpt-plus', 'como-usar-chatgpt', 'usar-ia-sin-filtrar-datos-de-clientes'],
     'toc' => [
         'resumen' => 'La respuesta corta',
         'parecido' => 'En qué se parecen y en qué no',
